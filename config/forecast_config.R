@@ -1,0 +1,133 @@
+# forecast_config.R
+# -----------------------------------------------------------------------------
+# Configures one JPE forecast run. Edit this file, then run
+# scripts/forecast/run_forecast.R. It replaces Josh's data/For_Input.xlsx.
+# -----------------------------------------------------------------------------
+
+forecast_config <- list(
+  # ── Forecast metadata ────────────────────────────────────────────────────────
+  run_year = 2027, # outmigration season being forecast (e.g. fall 2026-spring 2027 = 2027)
+  forecast_issue_date = Sys.Date(), # must be a date in `schedule` below
+  # JPE model code version (semantic versioning: major = forecast year, minor =
+  # an iteration within it, patch = fixes). 0.0.0 = WY 2027, the beta season;
+  # WY 2028 = 1.0.0. Names the Google Drive folder (jpe-model-output-storage/
+  # <version>/) and every uploaded file (v<version>); tag the GitHub release
+  # of a published forecast with it.
+  jpe_version = "0.0.0",
+
+  # ── tributaries included in forecast ─────────────
+  # One row per tributary; delete a row to leave that tributary out of a run.
+  #
+  #   trib             site code matching SRJPEdata/SRJPEmodel site names
+  #   trib_name        short display name (e.g. "Clear") used in plots/reports
+  #   adult_stream,    the SRJPEdata::annual_adult series (stream, data_type)
+  #   adult_data_type  used as spawner abundance for this trib's stock-recruit
+  #                    model - must be the series the stock-recruit fit was
+  #                    trained on. Spawners are that series' count for brood
+  #                    year run_year - 1.
+  tributaries = tibble::tribble(
+    ~trib         , ~trib_name , ~adult_stream   , ~adult_data_type    ,
+    "ucc"         , "Clear"    , "clear creek"   , "redd"              ,
+    "ubc"         , "Battle"   , "battle creek"  , "redd"              ,
+    "mill creek"  , "Mill"     , "mill creek"    , "redd"              ,
+    "deer creek"  , "Deer"     , "deer creek"    , "holding"           ,
+    "butte creek" , "Butte"    , "butte creek"   , "carcass_estimate"  ,
+    "hallwood"    , "Yuba"     , "yuba river"    , "upstream_estimate" ,
+    "lfc"         , "Feather"  , "feather river" , "broodstock_tag"    ,
+  ),
+
+  # Seed for reproducibility (stock-recruit prior and Stan fits)
+  seed = 123,
+
+  # ── Forecast schedule and settings ───────────────────────────────────────────
+  # Decisions behind each setting: docs/decisions.qmd on branch
+  # integrated-trap-model (3b3614f); it is not on this branch.
+  #
+  # Forecast dates (month-day) and the last Julian week of trap data each one
+  # uses (the week that ended 8 days earlier)
+  schedule = tibble::tribble(
+    ~month_day , ~data_week ,
+    "01-15"    ,  1L        ,
+    "02-19"    ,  6L        ,
+    "03-19"    , 10L        ,
+    "04-16"    , 14L        ,
+    "05-14"    , 18L
+  ),
+
+  # Capture probability scenarios. On every forecast date the abundance to
+  # date is given four ways, and the forecast is made once for each (README,
+  # "Forecast scenarios"). Three are a capture probability from the trap's
+  # past efficiency trials (earlier run years, from SRJPEdata), rescaled to
+  # match past BT-SPAS-X abundance fits. Named by the capture probability, so
+  # "low" gives the MOST fish:
+  #   low      the efficiency_low_quantile of the trap's past trials
+  #   medium   the mean of the trap's past trials
+  #   high     the efficiency_high_quantile of the trap's past trials
+  # The fourth, btspasx, is the season's pCap + abundance fit (decided
+  # 2026-11-30): see inseason_fit_dir.
+  efficiency_low_quantile = 0.1,
+  efficiency_high_quantile = 0.9,
+
+  # The season's pCap + abundance fit (fit_index.csv and <site>_<run year>.csv.gz),
+  # made on every forecast date by step 1 of scripts/forecast/run_forecast.R.
+  # NULL = data/btspasx/abundance_run_<forecast date>, where that script writes it.
+  inseason_fit_dir = NULL,
+
+  # Discharge assumptions for the months ahead, each giving its own Delta JPE.
+  # Dry, average and wet are the 0.16, 0.5 and 0.84 quantiles of each gauge's
+  # monthly maximum over past complete seasons (SRJPEdata); similar past years
+  # samples past seasons weighted by how closely their discharge to date
+  # matches this season's.
+  discharge_lines = c("dry", "average", "wet", "similar past years"),
+  # Survival of fish smaller than the tagged fish (70 mm): "lorenzen" (decided
+  # 2026-11-19), "extrapolate" or "clamp" (see section 2 of scripts/forecast/forecast_functions.R)
+  survival_small_fish = "lorenzen",
+  # Date through which discharge counts as observed. NULL = the forecast
+  # date. TODO: only the complete month's maximum is in SRJPEdata, so the
+  # forecast month's discharge is not yet "observed so far".
+  discharge_as_of = NULL,
+
+  # Tributaries summed into the Delta JPE. NULL = all in `tributaries`
+  # (Deer Creek is in the 2027 trial).
+  delta_tributaries = NULL,
+
+  # The Yuba River's spawner count arrives late: use its latest count from
+  # at most this many brood years back. Other tributaries need the brood
+  # year's own count.
+  spawner_max_lag = c(hallwood = 2),
+  # For a hindcast only: the last brood year whose count was known, by
+  # tributary (e.g. c(hallwood = 2023)). NULL = whatever SRJPEdata holds.
+  spawners_known_through = NULL,
+
+  # Inputs from files
+  #   past_btspasx_dir           past BT-SPAS-X fits (fit_index.csv and one
+  #                              draws CSV per trap-year), for the trap's usual ratio
+  #                              of the BT-SPAS-X total to catch over efficiency
+  #   plad_share_dir             PLAD spring-run share draws,
+  #                              <site>/propSR_<year>.csv.gz (June 2026 PLAD
+  #                              release, converted to CSV)
+  #   fork_length_dir            PLAD weekly median fork length (SRforklength_<trib>.csv)
+  #   survival_export_dir        survival model draws, site tables and discharge
+  #                              seasons (scripts/preseason/survival/)
+  #   stock_recruit_dir          stock_recruit_fits.csv and stock_recruit_draws.csv
+  #                              (scripts/preseason/stockrecruit/)
+  #   timing_file                the in-season timing curves (NULL =
+  #                              data/inseason/timing_<run_year>.csv.gz, from
+  #                              scripts/preseason/inseason/)
+  # INPUT CHECK (2026-11-19): each path below was checked on this branch.
+  #   past_btspasx_dir: abundance_run_2026-11-05/ is not here (only
+  #     abundance_run_2026-09-17/). Regenerate with scripts/preseason/btspasx/01_fit_btspasx.R
+  #     (refit_scope = "all_history") and update the folder date.
+  past_btspasx_dir = here::here("data", "btspasx", "abundance_run_2026-11-05"),
+  plad_share_dir = here::here("data", "plad"),
+  fork_length_dir = here::here("data", "plad"),
+  survival_export_dir = here::here("data", "survival"),
+  stock_recruit_dir = here::here("data", "stockrecruit"),
+  timing_file = NULL,
+
+  # Sampler (cmdstanr) and the number of posterior draws carried to the Delta step
+  chains = 4,
+  iter_warmup = 1000,
+  iter_sampling = 2000,
+  n_delta_draws = 2000
+)
