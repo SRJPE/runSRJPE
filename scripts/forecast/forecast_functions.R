@@ -566,9 +566,9 @@ btspasx_to_date <- function(trib, run_yr, fit_dir, share_draws, weekly_catch, da
 #   Travel time in days, RST to the Sacramento station: the sum over reaches of
 #   exp(rate) * km / 100. Discharge is clamped as in predict_survival().
 #   small_fish: rule for fish smaller than L_ref (70 mm). Identical at L_ref and above.
-#     "extrapolate" (DEFAULT) telemetry size slope extended in a straight line
+#     "clamp"       (DEFAULT) small fish get the 70 mm travel time. A bound.
+#     "extrapolate" telemetry size slope extended in a straight line
 #                   on the log travel-rate scale.
-#     "clamp"       small fish get the 70 mm travel time. A bound.
 #     There is no Lorenzen-type rule for travel time.
 #   Returns x plus cfs_used, clamped and
 #     tt       model travel time (days): the median of individual fish
@@ -657,7 +657,7 @@ predict_surv_fl <- function(x, pars, sites, lz = NULL,
 }
 
 predict_travel_time <- function(x, tt_pars, tt_sites,
-                                small_fish = c("extrapolate", "clamp"), L_ref = 70) {
+                                small_fish = c("clamp", "extrapolate"), L_ref = 70) {
   small_fish <- match.arg(small_fish)
   stopifnot(all(x$site %in% tt_sites$site),
             "x needs t1, t2, t3 (draw_re(..., tt_pars = tt_pars))" = all(c("t1", "t2", "t3") %in% names(x)))
@@ -748,8 +748,8 @@ draw_re <- function(pars, sites, months,
 #   inner_join(re, by = c("site", "month"), relationship = "many-to-many") |>
 #   predict_survival(pars, sites) |>                    # default: extrapolate
 #   # predict_survival(pars, sites, lz = lz, small_fish = "lorenzen") |>   # Lorenzen instead
-#   predict_travel_time(tt_pars, tt_sites)              # default: extrapolate
-#   # predict_travel_time(tt_pars, tt_sites, small_fish = "clamp") # 70 mm bound instead
+#   predict_travel_time(tt_pars, tt_sites)              # default: clamp (70 mm bound)
+#   # predict_travel_time(tt_pars, tt_sites, small_fish = "extrapolate") # telemetry slope instead
 
 # ════════════════════════════════════════════════════════════════════════════
 # 3. DELTA STEP
@@ -1018,12 +1018,14 @@ read_survival_export <- function(dir) {
 #                 months ahead (dry, average or wet); or NULL to sample a past
 #                 season per draw by `year_weights` (water_year, weight)
 #   small_fish    rule for survival below 70 mm: "lorenzen", "extrapolate" or "clamp"
+#   tt_small_fish rule for travel time below 70 mm: "clamp" or "extrapolate"
 # Returns (sdraw, trib, jweek, S, tt, tt_sdlog, ...): tt is the median travel
 # time in days, tt_sdlog the fish-to-fish sd of log travel time. Seeds are
 # fixed, so every discharge assumption uses the same parameter draws and
 # release-group effects.
 survival_by_week <- function(export, forecast_date, tribs, season, fork_length, n_draws, run_year,
-                             scenario = NULL, year_weights = NULL, small_fish = "lorenzen", seed = 3) {
+                             scenario = NULL, year_weights = NULL, small_fish = "lorenzen",
+                             tt_small_fish = "clamp", seed = 3) {
   months <- unique(season$month)
   forecast_month_position <- match(as.integer(format(as.Date(forecast_date), "%m")), months)
   if (is.na(forecast_month_position)) stop("survival_by_week(): the forecast date is outside the season's months")
@@ -1065,7 +1067,7 @@ survival_by_week <- function(export, forecast_date, tribs, season, fork_length, 
     inner_join(draw_re(parameter_draws, sites, months, "month", seed = seed + 1, tt_pars = tt_draws),
                by = c("draw", "site", "month")) |>
     predict_survival(parameter_draws, sites, lz = export$lz, small_fish = small_fish) |>
-    predict_travel_time(tt_draws, filter(export$tt_sites, site %in% sites$site))
+    predict_travel_time(tt_draws, filter(export$tt_sites, site %in% sites$site), small_fish = tt_small_fish)
   if (nrow(survival) != length(tribs) * nrow(season) * n_draws) {
     stop("survival_by_week(): not one row per tributary, week and draw; a fork length or discharge is missing")
   }
@@ -1545,10 +1547,12 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
     if (line == "similar past years") {
       survival_by_week(survival_export, discharge_as_of, delta_tribs, season, fork_length, n_draws, run_year,
                        year_weights = analog_year_weights(run_year, discharge_as_of),
-                       small_fish = forecast_config$survival_small_fish)
+                       small_fish = forecast_config$survival_small_fish,
+                       tt_small_fish = forecast_config$travel_time_small_fish)
     } else {
       survival_by_week(survival_export, discharge_as_of, delta_tribs, season, fork_length, n_draws, run_year,
-                       scenario = filter(scenarios, line == !!line), small_fish = forecast_config$survival_small_fish)
+                       scenario = filter(scenarios, line == !!line), small_fish = forecast_config$survival_small_fish,
+                       tt_small_fish = forecast_config$travel_time_small_fish)
     }
   })
   # the first n_draws posterior draws of each tributary's season total and share passed
@@ -1627,7 +1631,8 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
     spawners = spawners, timing_source = timing$source, discharge_as_of = discharge_as_of,
     plad_share_dir = forecast_config$plad_share_dir, past_btspasx_dir = forecast_config$past_btspasx_dir,
     stock_recruit_dir = forecast_config$stock_recruit_dir, survival_export_dir = forecast_config$survival_export_dir,
-    survival_small_fish = forecast_config$survival_small_fish, discharge_scenarios = scenarios,
+    survival_small_fish = forecast_config$survival_small_fish,
+    travel_time_small_fish = forecast_config$travel_time_small_fish, discharge_scenarios = scenarios,
     seed = forecast_config$seed, chains = forecast_config$chains, iter_warmup = forecast_config$iter_warmup, iter_sampling = forecast_config$iter_sampling,
     run_at = Sys.time(), r_version = as.character(getRversion()),
     package_versions = map_chr(c(cmdstanr = "cmdstanr", SRJPEdata = "SRJPEdata"), \(p) as.character(utils::packageVersion(p))),

@@ -82,6 +82,10 @@ forecast_config <- list(
   # Survival of fish smaller than the tagged fish (70 mm): "lorenzen" (decided
   # 2026-11-19), "extrapolate" or "clamp" (see section 2 of scripts/forecast/forecast_functions.R)
   survival_small_fish = "lorenzen",
+  # Travel time of fish smaller than the tagged fish (70 mm): "clamp" (70 mm
+  # travel time; decided 2026-12-02) or "extrapolate" (telemetry size slope)
+  # (see predict_travel_time() in section 2 of scripts/forecast/forecast_functions.R)
+  travel_time_small_fish = "clamp",
   # Date through which discharge counts as observed. NULL = the forecast
   # date. TODO: only the complete month's maximum is in SRJPEdata, so the
   # forecast month's discharge is not yet "observed so far".
