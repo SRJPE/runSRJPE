@@ -791,7 +791,8 @@ draw_re <- function(pars, sites, months,
 #   past_shares(), future_shares(), combine_shares()
 #                                     the weekly shares s_w and p_w
 #   read_survival_export(dir)         the survival model's draws and site tables
-#   season_flows(), scenario_flows()  monthly maximum discharge by gauge
+#   season_flows(), observed_flows(),
+#   scenario_flows()                  monthly maximum discharge by gauge
 #   analog_year_weights()             weights on past water years by similarity
 #                                     of discharge to date
 #   survival_by_week()                S_w and travel time by tributary, week and draw
@@ -943,6 +944,24 @@ season_flows <- function(water_years) {
   flows
 }
 
+# The run year's observed monthly maximum discharge, (series, month,
+# q_observed), for the months SRJPEdata has. In a live season the later months
+# are not there yet: only `months_before` (the months before the forecast
+# month) must be there at every gauge. The forecast month itself may be
+# missing, or a maximum so far.
+observed_flows <- function(run_year, months_before) {
+  observed <- monthly_max_flow() |>
+    filter(water_year == run_year, is.finite(q)) |>
+    select(series, month, q_observed = q)
+  needed <- expand_grid(series = unique(unname(gauge_series)), month = as.integer(months_before))
+  missing <- anti_join(needed, observed, by = c("series", "month"))
+  if (nrow(missing)) {
+    stop("observed_flows(): water year ", run_year, " has no monthly maximum discharge for ",
+         paste(missing$series, month.abb[missing$month], collapse = ", "), "; update SRJPEdata")
+  }
+  observed
+}
+
 # Dry, average and wet discharge: for each gauge and month, the quantiles of
 # that month's maximum over the water years before `before` that have all
 # seven months (November to May) at that gauge. Returns (series, month, line, q).
@@ -1010,8 +1029,9 @@ read_survival_export <- function(dir) {
 # the season and draw.
 #   export        read_survival_export()'s list
 #   forecast_date the forecast date; months before its month take the run
-#                 year's observed discharge, its own month the larger of the
-#                 observed and the assumed discharge, later months the assumed
+#                 year's observed discharge (required), its own month the larger
+#                 of the observed so far (if any) and the assumed discharge,
+#                 later months the assumed
 #   fork_length   (trib, jweek, fl_mm): the PLAD weekly median fork length
 #   n_draws       number of survival draws (paired by index with posterior draws)
 #   scenario      (series, month, q): one fixed discharge assumption for the
@@ -1042,23 +1062,21 @@ survival_by_week <- function(export, forecast_date, tribs, season, fork_length, 
     year_weights <- arrange(year_weights, water_year)
     stopifnot(abs(sum(year_weights$weight) - 1) < 1e-8)
     picked <- pmin(findInterval(runif(n_draws), cumsum(year_weights$weight)) + 1L, nrow(year_weights))
-    flows <- season_flows(c(run_year, year_weights$water_year))
+    flows <- season_flows(year_weights$water_year)
     assumed <- tibble(sdraw = seq_len(n_draws), draw = parameter_draws$draw,
                       water_year = year_weights$water_year[picked]) |>
       inner_join(flows, by = "water_year", relationship = "many-to-many")
   } else {
-    flows <- season_flows(run_year)
     assumed <- tibble(sdraw = seq_len(n_draws), draw = parameter_draws$draw, water_year = NA_integer_) |>
       cross_join(select(scenario, series, month, q))
   }
-  observed <- flows |>
-    filter(water_year == run_year) |>
-    select(series, month, q_observed = q)
+  # the run year's discharge so far: required before the forecast month, optional in it
+  observed <- observed_flows(run_year, months[seq_len(forecast_month_position - 1L)])
   discharge <- assumed |>
-    inner_join(observed, by = c("series", "month")) |>
+    left_join(observed, by = c("series", "month")) |>
     mutate(month_position = match(month, months),
            cfs = case_when(month_position < forecast_month_position ~ q_observed,
-                           month_position == forecast_month_position ~ pmax(q_observed, q),
+                           month_position == forecast_month_position ~ pmax(q_observed, q, na.rm = TRUE),
                            TRUE ~ q)) |>
     select(sdraw, draw, water_year, series, month, cfs)
 
