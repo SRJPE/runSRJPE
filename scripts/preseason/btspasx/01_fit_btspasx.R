@@ -182,11 +182,13 @@ gd_upload(pcap_tisdale, file.path(gd_btspasx_dir, gd_file_name(run_date, "btspas
 
 # 1b. Fit abundance models -----------------------------------------------
 
-# Completed seasons: rst_model_years (in SRJPEdata v1.1.0), minus the
-# site-years it excludes
+# Completed seasons: rst_model_years, minus the site-years it excludes for
+# spring run. The table has one row per site-year for each
+# apply_to ("all runs", "spring"); the spring rows carry the all-runs
+# exclusions plus the spring-specific ones (tisdale 2013, herringer riffle 2008)
 history <- SRJPEdata::rst_model_years |>
   ungroup() |>
-  filter(!exclude, run_year != forecast_config$run_year) |>
+  filter(apply_to == "spring", !exclude, run_year != forecast_config$run_year) |>
   distinct(site, run_year) |>
   mutate(in_progress = FALSE)
 
