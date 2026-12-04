@@ -1577,13 +1577,18 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
                        re_mode = forecast_config$release_group_effect)
     }
   })
-  # the first n_draws posterior draws of each tributary's season total and share passed
+  # n_draws posterior draws of each tributary's season total and share passed,
+  # evenly spaced over all draws (every fourth of 4 x 2000), so every chain is used:
+  # the draws are stacked chain by chain, and the first n_draws would be chain 1 only
   abundance_by_version <- map(fits, function(fit) {
+    n_total <- nrow(fit$draws)
+    if (n_draws > n_total) stop("run_jpe_forecast(): n_delta_draws (", n_draws, ") is more than the fit's ", n_total, " draws")
+    rows <- seq(1L, by = n_total %/% n_draws, length.out = n_draws)
     map(delta_tribs, function(trib) {
       i <- match(trib, tribs)
       tibble(trib = trib, draw = seq_len(n_draws),
-             pred_Ntot = exp(fit$draws[[sprintf("pred_lgNtot[%d,1]", i)]][seq_len(n_draws)]),
-             cp = plogis(fit$draws[[sprintf("lt_cp[%d,1]", i)]][seq_len(n_draws)]))
+             pred_Ntot = exp(fit$draws[[sprintf("pred_lgNtot[%d,1]", i)]][rows]),
+             cp = plogis(fit$draws[[sprintf("lt_cp[%d,1]", i)]][rows]))
     }) |>
       list_rbind()
   })
