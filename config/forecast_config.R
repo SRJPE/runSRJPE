@@ -7,7 +7,11 @@
 forecast_config <- list(
   # ── Forecast metadata ────────────────────────────────────────────────────────
   run_year = 2027, # outmigration season being forecast (e.g. fall 2026-spring 2027 = 2027)
-  forecast_issue_date = Sys.Date(), # must be a date in `schedule` below
+  # The forecast date, typed (not Sys.Date()): it must be a date in `schedule`
+  # below. Step 1's BT-SPAS-X season fit folders are named by it and step 2
+  # looks for them by it, so the steps can run on different days (e.g. step 1
+  # the day before). Change it before each forecast date.
+  forecast_issue_date = as.Date("2027-01-15"),
   # JPE model code version (semantic versioning: major = forecast year, minor =
   # an iteration within it, patch = fixes). 0.0.0 = WY 2027, the beta season;
   # WY 2028 = 1.0.0. Names the Google Drive folder (jpe-model-output-storage/
