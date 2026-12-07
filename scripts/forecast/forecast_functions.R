@@ -1390,6 +1390,48 @@ schedule_entry <- function(schedule, forecast_date) {
   entry
 }
 
+# The last data SRJPEdata holds, for the run's metadata: how far the data went
+# when the forecast ran (the forecast itself uses catch only through the
+# schedule's data week). Returns a list of three tables:
+#   rst_catch         per tributary: the last catch date in SRJPEdata::rst_catch
+#                     (daily, any run year), and the run year's last week with
+#                     catch in weekly_juvenile_abundance_catch_data and the date
+#                     that week ends
+#   discharge_monthly per gauge series: the last month with a monthly maximum
+#                     (forecast_covariates; used by the dry, average and wet
+#                     lines and the observed months). The last month may be a
+#                     maximum so far: SRJPEdata does not say through which day.
+#   discharge_weekly  per gauge and site group: the last week with a weekly mean
+#                     (flow_data; used by "similar past years") and the date it ends
+data_through <- function(run_year, tribs) {
+  daily <- SRJPEdata::rst_catch |>
+    filter(site %in% trap_site[tribs]) |>
+    summarise(last_catch_date = max(as.Date(date), na.rm = TRUE), .by = site)
+  weekly <- SRJPEdata::weekly_juvenile_abundance_catch_data |>
+    filter(site %in% trap_site[tribs], run_year == !!run_year, !is.na(count)) |>
+    mutate(week_end = julian_week_end_date(week, !!run_year)) |>
+    slice_max(week_end, n = 1, with_ties = FALSE, by = site) |>
+    select(site, run_year_last_week = week, run_year_last_week_ends = week_end)
+  rst_catch <- tibble(trib = tribs, site = unname(trap_site[tribs])) |>
+    left_join(daily, by = "site") |>
+    left_join(weekly, by = "site")
+
+  discharge_monthly <- monthly_max_flow() |>
+    filter(is.finite(q)) |>
+    mutate(year = if_else(month >= 9L, water_year - 1L, water_year)) |>
+    slice_max(year * 100L + month, n = 1, with_ties = FALSE, by = series) |>
+    transmute(series, last_month = sprintf("%d-%02d", year, month))
+
+  discharge_weekly <- SRJPEdata::flow_data |>
+    filter(parameter == "flow", statistic == "mean", site_group %in% analog_gauge_groups$site_group, value > 0) |>
+    slice_max(year * 100 + week, n = 1, with_ties = FALSE, by = site_group) |>
+    mutate(week_ends = pmin(as.Date(paste0(year, "-01-01")) + 7 * week - 1, as.Date(paste0(year, "-12-31")))) |>
+    inner_join(analog_gauge_groups, by = "site_group") |>
+    transmute(gauge, site_group, last_week = as.integer(week), year = as.integer(year), week_ends)
+
+  list(rst_catch = rst_catch, discharge_monthly = discharge_monthly, discharge_weekly = discharge_weekly)
+}
+
 #' Make the forecast of one forecast date
 #'
 #' @param forecast_config A forecast configuration (config/forecast_config.R).
@@ -1661,6 +1703,7 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
     survival_small_fish = forecast_config$survival_small_fish,
     travel_time_small_fish = forecast_config$travel_time_small_fish,
     release_group_effect = forecast_config$release_group_effect, discharge_scenarios = scenarios,
+    data_through = data_through(run_year, tribs),
     seed = forecast_config$seed, chains = forecast_config$chains, iter_warmup = forecast_config$iter_warmup, iter_sampling = forecast_config$iter_sampling,
     run_at = Sys.time(), r_version = as.character(getRversion()),
     package_versions = map_chr(c(cmdstanr = "cmdstanr", SRJPEdata = "SRJPEdata"), \(p) as.character(utils::packageVersion(p))),
