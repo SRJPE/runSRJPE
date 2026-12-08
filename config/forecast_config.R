@@ -7,7 +7,11 @@
 forecast_config <- list(
   # ── Forecast metadata ────────────────────────────────────────────────────────
   run_year = 2027, # outmigration season being forecast (e.g. fall 2026-spring 2027 = 2027)
-  forecast_issue_date = Sys.Date(), # must be a date in `schedule` below
+  # The forecast date, typed (not Sys.Date()): it must be a date in `schedule`
+  # below. Step 1's BT-SPAS-X season fit folders are named by it and step 2
+  # looks for them by it, so the steps can run on different days (e.g. step 1
+  # the day before). Change it before each forecast date.
+  forecast_issue_date = as.Date("2027-01-15"),
   # JPE model code version (semantic versioning: major = forecast year, minor =
   # an iteration within it, patch = fixes). 0.0.0 = WY 2027, the beta season;
   # WY 2028 = 1.0.0. Names the Google Drive folder (jpe-model-output-storage/
@@ -82,6 +86,17 @@ forecast_config <- list(
   # Survival of fish smaller than the tagged fish (70 mm): "lorenzen" (decided
   # 2026-11-19), "extrapolate" or "clamp" (see section 2 of scripts/forecast/forecast_functions.R)
   survival_small_fish = "lorenzen",
+  # Travel time of fish smaller than the tagged fish (70 mm): "clamp" (70 mm
+  # travel time; decided 2026-12-02) or "extrapolate" (telemetry size slope)
+  # (see predict_travel_time() in section 2 of scripts/forecast/forecast_functions.R)
+  travel_time_small_fish = "clamp",
+  # Release-group effects on survival (e1-e3) and travel time (t1-t3), one
+  # effect drawn per: "month" (draw x month x re_group: mainstem RSTs share a
+  # month's effect, Butte and Feather their own; recommended in the
+  # survival-travel-time handoff), "season" (one for the whole season, as the
+  # stm does), "month_site" (every site and month) or "none" (no effect)
+  # (see draw_re() in section 2 of scripts/forecast/forecast_functions.R)
+  release_group_effect = "month",
   # Date through which discharge counts as observed. NULL = the forecast
   # date. TODO: only the complete month's maximum is in SRJPEdata, so the
   # forecast month's discharge is not yet "observed so far".
