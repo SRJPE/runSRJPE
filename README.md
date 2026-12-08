@@ -21,8 +21,8 @@ The [SR JPE Independent Peer Review](https://deltacouncil.ca.gov/delta-science-p
 | PLAD | No changes from the peer review report. |
 | Stock-recruit | A no-covariate model. |
 | JPE.stan | The model that pulls it all together. Its only change is the removal of survival, which moved into R for a cleaner workflow. |
-| Forecasting covariates | For survival: low, medium and high flows plus an "analog" weighting of historical years. The low, medium and high flows are updated with actual flow data up to the forecast date. For abundance: low, medium and high capture probabilities plus the season's BT-SPAS-X fit. See "Forecast scenarios" below. |
-| BT-SPAS-X (pCap and abundance models) | No changes since the manuscript was submitted. pCap and abundance are fit to all past years before the season. On every forecast date, pCap is refit with the season's efficiency trials so far and abundance is fit to the season so far; this is the fourth capture probability result, `btspasx`. |
+| Forecasting covariates | For survival: wet and dry discharge scenarios plus a "similar to past years" weighting of historical years. The wet and dry scenarios are updated with actual discharge data up to the forecast date. |
+| BT-SPAS-X (pCap and abundance models) | No changes since the manuscript was submitted. pCap and abundance are fit to all past years before the season. On every forecast date, pCap is refit with the season's efficiency trials so far and abundance is fit to the season so far. |
 
 **V2** covers everything exploratory, conceptual or in progress, including:
 
@@ -36,15 +36,30 @@ For each tributary, `scripts/forecast/stan/JPE.stan` combines three inputs to es
 
 - a **stock-recruit prior** on the season total, from spawner counts and the stock-recruit model;
 - a **timing prior** on the share of the run passed so far, from the in-season timing model (past seasons only);
-- the **abundance to date** using the season's pCap and abundance (BT-SPAS-X) fit. The option to run under three different capture probability conditions is available (low, medium, high). 
+- the **abundance to date** using the season's pCap and abundance (BT-SPAS-X) fit. Note that there is an option to run under three different capture probability conditions is available (low, medium, high). This is currently not being utilized. 
 
-Survival from the RST to the Delta is then applied week by week to the posterior draws, under four discharge scenarios. This gives the Delta JPE. Travel time spreads it over the weeks it arrives.
+Survival from the RST to the Delta is then applied week by week to the posterior draws, under three discharge scenarios. This gives the Delta JPE. Travel time spreads it over the weeks it arrives.
 
 Forecasts are made on five dates: January 15, February 19, March 19, April 16 and May 14.
 
 ## Forecast scenarios
 
-Each forecast date gives **16 results**: 4 capture probability results × 4 discharge scenarios. Every forecast date produces all 16, with the same names in every results table (`capture_probability_scenario`, `discharge_scenario`; see `results/results.md`).
+Each forecast date gives **3 results**: 3 discharge scenarios. Every forecast date produces all 3, with the same names in every results table (`discharge_scenario`; see `results/results.md`).
+
+**Discharge (survival to the Delta).** Applied to each of the four model fits after fitting.
+
+| `discharge_scenario` | Monthly maximum discharge for the months ahead |
+|---|---|
+| `dry` | The 16th percentile of each gauge's monthly maximum over past complete seasons. |
+| `average` | The 50th percentile. |
+| `wet` | The 84th percentile. |
+| `similar past years` | A past season, sampled per draw, weighted by how closely its discharge to date matches this season's. |
+
+Months before the forecast month use the season's observed discharge.
+
+## Other sensitivity scenarios
+
+*Note that this is not currently utilized*
 
 **Capture probability (abundance to date at the trap).** `JPE.stan` is fit once for each.
 
@@ -58,27 +73,6 @@ Each forecast date gives **16 results**: 4 capture probability results × 4 disc
 `low`, `medium` and `high` use only earlier run years' efficiency trials. The season's own trials enter only through `btspasx`.
 
 A trap with no abundance to date is forecast from its stock-recruit and timing priors alone. In `low`, `medium` and `high` this means no catch yet. In `btspasx` it means no BT-SPAS-X fit for the trap this season (for example too few weeks or efficiency trials early in the season). `btspasx` never borrows a number from the other three, so it is purely the fit (decided 2026-11-30). `observed` in `trap_forecasts.csv` and `summary.csv` says which traps were forecast from priors alone in each version.
-
-**Discharge (survival to the Delta).** Applied to each of the four model fits after fitting.
-
-| `discharge_scenario` | Monthly maximum discharge for the months ahead |
-|---|---|
-| `dry` | The 16th percentile of each gauge's monthly maximum over past complete seasons. |
-| `average` | The 50th percentile. |
-| `wet` | The 84th percentile. |
-| `similar past years` | A past season, sampled per draw, weighted by how closely its discharge to date matches this season's. |
-
-Months before the forecast month use the season's observed discharge.
-
-**This produces 16 results per forecast date** (one row each in `delta_headline.csv`):
-
-| | `dry` | `average` | `wet` | `similar past years` |
-|---|---|---|---|---|
-| **`low`** | low · dry | low · average | low · wet | low · similar |
-| **`medium`** | medium · dry | medium · average | medium · wet | medium · similar |
-| **`high`** | high · dry | high · average | high · wet | high · similar |
-| **`btspasx`** | btspasx · dry | btspasx · average | btspasx · wet | btspasx · similar |
-
 
 ## How to run a forecast
 
