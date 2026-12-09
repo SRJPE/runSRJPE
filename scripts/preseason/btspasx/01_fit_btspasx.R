@@ -5,7 +5,9 @@
 # data/btspasx/abundance_run_<date>/.
 #
 # Run once before the season with every past year (refit_scope = "all_history",
-# the default here). On every forecast date, scripts/forecast/run_forecast.R (step 1)
+# the default here). That run is preseason: it uses no data from the season
+# being forecast (forecast_config$run_year), neither its catch nor its
+# efficiency trials. On every forecast date, scripts/forecast/run_forecast.R (step 1)
 # runs this script for the current season only (refit_scope = "current_year"),
 # and the output folders are dated by forecast_config$forecast_issue_date
 # rather than the day it runs.
@@ -145,9 +147,23 @@ btspas_site_to_trib <- function(site) {
 
 # 1a. Fit pCap models -----------------------------------------------------
 
+# The pCap models' data. The all-history run leaves out the season being
+# forecast; a season fit (current_year) uses every trial, this season's
+# included. prepare_pCap_inputs() only joins the catch data onto the
+# efficiency trials (for flow), so filtering the trials alone would do;
+# the catch data are filtered too to make the cut explicit.
+pcap_catch <- SRJPEdata::weekly_juvenile_abundance_catch_data
+pcap_efficiency <- SRJPEdata::weekly_juvenile_abundance_efficiency_data
+if (refit_scope == "all_history") {
+  pcap_catch <- filter(pcap_catch, run_year < forecast_config$run_year)
+  pcap_efficiency <- filter(pcap_efficiency, run_year < forecast_config$run_year)
+}
+
 # all sites
 pCap_inputs_all_sites <- prepare_pCap_inputs(
-  model_type = "all_sites"
+  model_type = "all_sites",
+  input_catch_data = pcap_catch,
+  input_efficiency_data = pcap_efficiency
 )
 pcap_all_sites <- fit_pCap_model(pCap_inputs_all_sites)
 gd_upload(pcap_all_sites, file.path(gd_btspasx_dir, gd_file_name(run_date, "btspasx", "pcapall")))
@@ -156,7 +172,9 @@ gd_upload(pcap_all_sites, file.path(gd_btspasx_dir, gd_file_name(run_date, "btsp
 pCap_inputs_kl <- prepare_pCap_inputs(
   model_type = "one_site",
   site_selection = "knights landing",
-  skew = TRUE
+  skew = TRUE,
+  input_catch_data = pcap_catch,
+  input_efficiency_data = pcap_efficiency
 )
 pcap_kl <- fit_pCap_model(pCap_inputs_kl)
 gd_upload(pcap_kl, file.path(gd_btspasx_dir, gd_file_name(run_date, "btspasx", "pcapkl")))
@@ -174,7 +192,9 @@ write_csv(
 pCap_inputs_tisdale <- prepare_pCap_inputs(
   model_type = "one_site",
   skew = TRUE,
-  site_selection = "tisdale"
+  site_selection = "tisdale",
+  input_catch_data = pcap_catch,
+  input_efficiency_data = pcap_efficiency
 )
 pcap_tisdale <- fit_pCap_model(pCap_inputs_tisdale)
 gd_upload(pcap_tisdale, file.path(gd_btspasx_dir, gd_file_name(run_date, "btspasx", "pcaptis")))
@@ -220,8 +240,30 @@ if (refit_scope == "current_year") {
     )
   }
 } else {
-  site_run_years <- bind_rows(history, in_progress)
+  # preseason: completed seasons only
+  site_run_years <- history
 }
+
+# The dates of the data this run fits: the pCap models' efficiency trials and
+# the abundance fits' catch (31-week window). SRJPEdata's weekly tables have
+# a calendar year and week; week k is days 7(k - 1) + 1 to 7k of its year.
+data_dates <- function(d) {
+  jan1 <- as.Date(paste0(d$year, "-01-01"))
+  c(first = min(jan1 + 7 * (d$week - 1)),
+    last = max(pmin(jan1 + 7 * d$week - 1, as.Date(paste0(d$year, "-12-31")))))
+}
+pcap_dates <- pcap_efficiency |>
+  filter(!is.na(number_released), !is.na(number_recaptured)) |>
+  data_dates()
+abundance_dates <- SRJPEdata::weekly_juvenile_abundance_catch_data |>
+  filter(week %in% plad_weeks, !is.na(count)) |>
+  semi_join(site_run_years, by = c("site", "run_year")) |>
+  data_dates()
+cli::cli_alert_info(paste0(
+  "BT-SPAS-X ", refit_scope, " run (run_year ", forecast_config$run_year, "): ",
+  "pCap efficiency trials ", pcap_dates["first"], " to ", pcap_dates["last"], "; ",
+  "abundance catch ", abundance_dates["first"], " to ", abundance_dates["last"]
+))
 
 # attach the right pCap fit/model type per row so each row is self-contained for pmap
 site_run_years <- site_run_years |>
