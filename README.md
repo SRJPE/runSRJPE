@@ -100,7 +100,11 @@ The one input V1 still takes from outside this repository is PLAD's output (the 
 
 - R 4.4 or later.
 - Packages: `SRJPEdata`, `SRJPEmodel`, `cmdstanr` (with CmdStan), `posterior`, `rstan`, `R2WinBUGS`, `googledrive`, `here`, `tidyverse`. Versions are not pinned (no `renv.lock` yet).
-- Google Drive: requires access to the `jpe-model-output-storage` folder. Add a shortcut to the folder in your "My Drive". The fitting scripts sign in with `gd_auth()` (a browser the first time; the token is cached). Add `GDRIVE_EMAIL=<your Google account>` to `~/.Renviron` so `Rscript` runs pick the account without a prompt.
+- Google Drive: requires access to the `jpe-model-output-storage` folder. Add two lines to `~/.Renviron` and restart R:
+  - `GDRIVE_EMAIL=<your Google account>`, so `Rscript` runs pick the account without a prompt.
+  - `GDRIVE_ROOT_ID=<folder ID>`, the ID of the `jpe-model-output-storage` folder: open the folder in Google Drive and copy the part of its URL after `/folders/`. The scripts find every subfolder from this ID, so a shortcut in "My Drive" is not needed (it is still handy for browsing).
+
+  The fitting scripts sign in with `gd_auth()` (a browser the first time; the token is cached).
 - WinBUGS 1.4.3, for BT-SPAS-X (preseason step 1, and step 1 of `forecast/run_forecast.R` on every forecast date). To install it:
   1. Download WinBUGS 1.4.3 and the free immortality key from the BUGS Project pages of the MRC Biostatistics Unit (mrc-bsu.cam.ac.uk).
   2. Install it, then open WinBUGS and apply the key (open the key file, then `Tools > Decode > Decode All`).
