@@ -1,0 +1,8 @@
+trib,am,adult_stream,adult_data_type,model,n_draws,n_years,brood_years,sampler_tier,drive_file,source,created_on
+ucc,us,clear creek,upstream_estimate,null,8000,19,2003-2025,strict,12092026-stockrecruit-rickernull-clear_creek-ucc-v0.0.0.rds,runSRJPE scripts/preseason/stockrecruit/02_fit_stock_recruit.R; SRJPEdata 2.0.0; CmdStan 2.40.0,2026-12-09
+ubc,us,battle creek,upstream_estimate,null,8000,24,1998-2024,strict,12092026-stockrecruit-rickernull-battle_creek-ubc-v0.0.0.rds,runSRJPE scripts/preseason/stockrecruit/02_fit_stock_recruit.R; SRJPEdata 2.0.0; CmdStan 2.40.0,2026-12-09
+mill creek,rd,mill creek,redd,mu,4000,12,1999-2023,moderate,12092026-stockrecruit-rickermu-mill_creek-mill_creek-v0.0.0.rds,runSRJPE scripts/preseason/stockrecruit/02_fit_stock_recruit.R; SRJPEdata 2.0.0; CmdStan 2.40.0,2026-12-09
+deer creek,hd,deer creek,holding,mu,4000,10,1995-2023,moderate,12092026-stockrecruit-rickermu-deer_creek-deer_creek-v0.0.0.rds,runSRJPE scripts/preseason/stockrecruit/02_fit_stock_recruit.R; SRJPEdata 2.0.0; CmdStan 2.40.0,2026-12-09
+butte creek,cs,butte creek,carcass_estimate,null,4000,15,2001-2024,moderate,12092026-stockrecruit-rickernull-butte_creek-butte_creek-v0.0.0.rds,runSRJPE scripts/preseason/stockrecruit/02_fit_stock_recruit.R; SRJPEdata 2.0.0; CmdStan 2.40.0,2026-12-09
+hallwood,us,yuba river,upstream_estimate,mu,8000,8,2004-2024,strict,12092026-stockrecruit-rickermu-yuba_river-hallwood-v0.0.0.rds,runSRJPE scripts/preseason/stockrecruit/02_fit_stock_recruit.R; SRJPEdata 2.0.0; CmdStan 2.40.0,2026-12-09
+lfc,bt,feather river,broodstock_tag,null,8000,16,2004-2023,strict,12092026-stockrecruit-rickernull-feather_river-lfc-v0.0.0.rds,runSRJPE scripts/preseason/stockrecruit/02_fit_stock_recruit.R; SRJPEdata 2.0.0; CmdStan 2.40.0,2026-12-09
