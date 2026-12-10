@@ -1,6 +1,6 @@
 # Stock-recruit model (preseason)
 
-A Bayesian Ricker model of log juveniles per spawner with no covariates: `mu` (density-independent) or `null` (with spawners, `beta ≤ 0`). One model is fit per tributary (`data/stockrecruit/model_choice.csv`). Its draws give the forecast's prior on each trap's season total (`stock_recruit_prior()` in section 1 of `scripts/forecast/forecast_functions.R`).
+A Bayesian Ricker model of log juveniles per spawner with no covariates: `mu` (density-independent) or `null` (with spawners, `beta ≤ 0`). One model is fit per tributary, for the adult series the config names (`adult_data_type` in `forecast_config$tributaries`); `data/stockrecruit/model_choice.csv` holds the selected model for each tributary and adult series, so a tributary can have more than one row. Its draws give the forecast's prior on each trap's season total (`stock_recruit_prior()` in section 1 of `scripts/forecast/forecast_functions.R`).
 
 Ported from `SRJPE/stock-recruit` (main, `d06b9e2`): the Stan models (unchanged), the observation moments, inits, diagnostic screen and sampler tiers (`R/workflow_helpers.R`), and the WY 2027 forecast fits (`data-raw/wy_2027_forecast/`), with cmdstanr in place of rstan. Not ported: covariate models, leave-one-out cross-validation and model selection. The model choice is fixed from the stock-recruit team's selection of 2026-11-06 (commit `569c228`); where it chose a covariate model, its `mu`/`null` baseline is used.
 

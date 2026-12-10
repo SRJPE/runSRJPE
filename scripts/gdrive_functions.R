@@ -15,12 +15,23 @@
 # fields separated by "-", spaces within a field written as "_"
 # (gd_file_name()).
 #
-# Access: the jpe-model-output-storage folder is shared by its owner; add a
-# shortcut to it in your "My Drive". gd_auth() signs in (a browser the first
-# time; googledrive caches the token). Set GDRIVE_EMAIL in ~/.Renviron to
-# skip the account prompt.
+# Access: the jpe-model-output-storage folder is shared by its owner. Set two
+# variables in ~/.Renviron (README, "Setup"):
+#   GDRIVE_EMAIL    your Google account, so Rscript runs skip the account prompt
+#   GDRIVE_ROOT_ID  the ID of the jpe-model-output-storage folder (the part of
+#                   its Drive URL after /folders/)
+# gd_auth() signs in (a browser the first time; googledrive caches the token).
 #
-# The gd_* helpers below are from model-output-storage-helpers.R, unchanged.
+# Finding folders: every path under gd_root is found by starting from the
+# folder GDRIVE_ROOT_ID names and opening one subfolder at a time
+# (gd_folder()). googledrive's own path lookup, drive_get("a/b/c"), searches
+# the whole Drive for items named "c" and can end up listing every folder you
+# can see, which takes minutes on an account with many model fits. Each folder
+# found is remembered for the rest of the R session.
+#
+# The gd_* helpers below are from model-output-storage-helpers.R, with
+# gd_folder(), gd_ensure_folder() and gd_pull() changed to find folders from
+# GDRIVE_ROOT_ID.
 # -----------------------------------------------------------------------------
 
 library(googledrive)
@@ -30,7 +41,8 @@ library(googledrive)
 if (!exists("forecast_config")) source(here::here("config", "forecast_config.R"))
 jpe_version <- forecast_config$jpe_version
 if (is.null(jpe_version)) stop("config/forecast_config.R has no jpe_version")
-gd_root <- file.path("jpe-model-output-storage", jpe_version)
+gd_root_name <- "jpe-model-output-storage"   # the folder GDRIVE_ROOT_ID names
+gd_root <- file.path(gd_root_name, jpe_version)
 
 # A Drive path under gd_root, e.g. gd_path("survivaltt", name)
 gd_path <- function(...) file.path(gd_root, ...)
@@ -75,6 +87,7 @@ gd_stream <- function(site) {
 # Sign in to Google Drive. Set GDRIVE_EMAIL in ~/.Renviron to pick the account
 # without a prompt (needed when running with Rscript).
 gd_auth <- function() {
+  gd_root_id()   # stops now if GDRIVE_ROOT_ID is not set
   email <- Sys.getenv("GDRIVE_EMAIL")
   if (nzchar(email)) drive_auth(email = email) else drive_auth()
 }
@@ -127,31 +140,66 @@ gd_report_failures <- function() {
 
 is_root <- function(folder) folder %in% c("", ".", "~", "~/", "/")
 
-# Resolve a folder path to exactly one Drive folder
-gd_folder <- function(folder) {
-  if (is_root(folder)) {
-    return(drive_get("~/"))
+# The ID of the jpe-model-output-storage folder, from GDRIVE_ROOT_ID in ~/.Renviron
+gd_root_id <- function() {
+  id <- Sys.getenv("GDRIVE_ROOT_ID")
+  if (!nzchar(id)) {
+    stop("GDRIVE_ROOT_ID is not set. Add the ID of the ", gd_root_name, " folder ",
+         "(the part of its Drive URL after /folders/) to ~/.Renviron and restart R (README, \"Setup\").",
+         call. = FALSE)
   }
-  d <- drive_get(sub("/?$", "/", folder)) # trailing "/" = must be a folder
-  if (nrow(d) != 1) {
-    stop(sprintf("Expected 1 folder at '%s', found %d", folder, nrow(d)))
-  }
-  d
+  id
 }
 
-# Get a folder, creating it if it doesn't exist (parent must already exist)
-gd_ensure_folder <- function(folder) {
+# The one item named `name` directly inside the Drive folder `parent` (a
+# dribble), as a dribble with 0 rows if there is none. `type = "folder"` looks
+# only at folders.
+gd_child <- function(parent, name, type = NULL) {
+  name_query <- sprintf("name = '%s'", gsub("'", "\\\\'", name))
+  hits <- drive_ls(parent, type = type, q = name_query)
+  if (nrow(hits) > 1) {
+    stop(sprintf("Expected 1 item named '%s' in Drive folder '%s', found %d", name, parent$name, nrow(hits)))
+  }
+  hits
+}
+
+# Folders already found this session, by path
+gd_folder_cache <- new.env()
+
+# Resolve a folder path under gd_root, e.g. gd_path("preseason-btspasx"), to
+# exactly one Drive folder: start at the GDRIVE_ROOT_ID folder and open one
+# subfolder at a time. create = TRUE makes any folder on the path that is
+# missing; otherwise a missing folder stops with its path.
+gd_folder <- function(folder, create = FALSE) {
   if (is_root(folder)) {
     return(drive_get("~/"))
   }
-  d <- drive_get(sub("/?$", "/", folder))
-  if (nrow(d) == 0) {
-    d <- drive_mkdir(basename(folder), path = gd_folder(dirname(folder)))
+  folder <- sub("/+$", "", folder)
+  if (!is.null(gd_folder_cache[[folder]])) {
+    return(gd_folder_cache[[folder]])
   }
-  if (nrow(d) != 1) {
-    stop(sprintf("Expected 1 folder at '%s', found %d", folder, nrow(d)))
+  parts <- strsplit(folder, "/", fixed = TRUE)[[1]]
+  if (parts[1] != gd_root_name) {
+    stop(sprintf("'%s' is not under %s/ (use gd_path() to build Drive paths)", folder, gd_root_name))
   }
-  d
+  current <- drive_get(as_id(gd_root_id()))
+  for (part in parts[-1]) {
+    child <- gd_child(current, part, type = "folder")
+    if (nrow(child) == 0 && create) {
+      child <- drive_mkdir(part, path = current)
+    }
+    if (nrow(child) == 0) {
+      stop(sprintf("No Drive folder '%s' in '%s' (looking for '%s')", part, current$name, folder))
+    }
+    current <- child
+  }
+  gd_folder_cache[[folder]] <- current
+  current
+}
+
+# Get a folder, creating any folder on its path that doesn't exist yet
+gd_ensure_folder <- function(folder) {
+  gd_folder(folder, create = TRUE)
 }
 
 # ---- Helpers -----------------------------------------------------------------
@@ -167,9 +215,9 @@ gd_pull <- function(
   local_path = basename(remote_path),
   overwrite = TRUE
 ) {
-  f <- drive_get(remote_path)
+  f <- gd_child(gd_folder(dirname(remote_path)), basename(remote_path))
   if (nrow(f) != 1) {
-    stop(sprintf("Expected 1 file at '%s', found %d", remote_path, nrow(f)))
+    stop(sprintf("No file at '%s'", remote_path))
   }
   dir.create(dirname(local_path), recursive = TRUE, showWarnings = FALSE)
   drive_download(f, path = local_path, overwrite = overwrite)

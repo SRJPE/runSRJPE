@@ -314,14 +314,17 @@ dir.create(bridge_output_dir, recursive = TRUE, showWarnings = FALSE)
 # ── Build file index ─────────────────────────────────────────────────────────
 
 # The run's fits, from its fit_index.csv (read_btspasx_index(),
-# shared_functions.R): each fit's draws file, site and run year
+# shared_functions.R): each fit's draws file, site and run year. Only
+# completed seasons: the preseason models use no data from the season being
+# forecast (forecast_config$run_year), even if the run folder holds a fit of it
 file_index <- read_btspasx_index(abundance_run_filepath) |>
   transmute(
     source_file = file.path(abundance_run_filepath, file),
     model = sub("[.]csv[.]gz$", "", file),
     btspas_site,
     run_year = as.integer(run_year)
-  )
+  ) |>
+  filter(run_year < forecast_config$run_year)
 
 if (nrow(file_index) == 0) {
   stop("No BT-SPAS-X fits in ", file.path(abundance_run_filepath, "fit_index.csv"))

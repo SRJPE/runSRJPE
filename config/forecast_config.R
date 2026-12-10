@@ -31,8 +31,8 @@ forecast_config <- list(
   #                    year run_year - 1.
   tributaries = tibble::tribble(
     ~trib         , ~trib_name , ~adult_stream   , ~adult_data_type    ,
-    "ucc"         , "Clear"    , "clear creek"   , "redd"              ,
-    "ubc"         , "Battle"   , "battle creek"  , "redd"              ,
+    "ucc"         , "Clear"    , "clear creek"   , "upstream_estimate" ,
+    "ubc"         , "Battle"   , "battle creek"  , "upstream_estimate" ,
     "mill creek"  , "Mill"     , "mill creek"    , "redd"              ,
     "deer creek"  , "Deer"     , "deer creek"    , "holding"           ,
     "butte creek" , "Butte"    , "butte creek"   , "carcass_estimate"  ,

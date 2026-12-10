@@ -1,6 +1,8 @@
 trib,am,adult_stream,adult_data_type,model,selected_by_loo,source
 ucc,rd,clear creek,redd,null,null,"stock-recruit results/final_model_selection/site_model_selection_summary.csv, commit 569c228 (2026-11-06)"
+ucc,us,clear creek,upstream_estimate,null,null,"stock-recruit results/final_model_selection/site_model_selection_summary.csv, commit 569c228 (2026-11-06)"
 ubc,rd,battle creek,redd,mu,mu,"stock-recruit results/final_model_selection/site_model_selection_summary.csv, commit 569c228 (2026-11-06)"
+ubc,us,battle creek,upstream_estimate,null,null,"stock-recruit results/final_model_selection/site_model_selection_summary.csv, commit 569c228 (2026-11-06)"
 mill creek,rd,mill creek,redd,mu,si_weekly_max_temp_median,"stock-recruit results/final_model_selection/site_model_selection_summary.csv, commit 569c228 (2026-11-06); covariate model selected, so its mu/null baseline"
 deer creek,hd,deer creek,holding,mu,mu,"stock-recruit results/final_model_selection/site_model_selection_summary.csv, commit 569c228 (2026-11-06)"
 butte creek,cs,butte creek,carcass_estimate,null,WYb,"stock-recruit results/final_model_selection/site_model_selection_summary.csv, commit 569c228 (2026-11-06); covariate model selected, so its mu/null baseline"
