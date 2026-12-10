@@ -8,6 +8,21 @@ For WY 2027, we internally have been calling this **JPE version 1 (V1)**. The go
 
 Other SRJPE repositories (stock-recruit, in-season, survival, PLAD, and other branches of this one) may hold additional exploratory work that is not part of V1.
 
+## WY 2027 preseason run (frozen)
+
+The preseason fits below are the ones every WY 2027 forecast uses. Do not rerun `scripts/preseason/run_preseason_models.R` for WY 2027: a rerun writes new fits and draws over these. `past_btspasx_dir` in `config/forecast_config.R` points to the BT-SPAS-X run below.
+
+- **Data:** [SRJPEdata v2.0.0](https://github.com/SRJPE/SRJPEdata/tree/v2.0.0) (commit `35f3a99`), with PLAD's June 2026 release (`data/plad/`). BT-SPAS-X ran on [SRJPEmodel](https://github.com/SRJPE/SRJPEmodel) commit `5b6233b`; stock-recruit and in-season on CmdStan 2.40.0.
+- **Fits:** stored as `.rds` on the model output Google Drive, `jpe-model-output-storage/0.0.0/`, in the folder listed for each model. They are not in git.
+- **Draws:** the posterior draws the forecast reads are `.csv` files in git.
+
+| Model | Run on | Fits (Google Drive, `jpe-model-output-storage/0.0.0/`) | Draws (CSVs stored in this repository) | Committed |
+|---|---|---|---|---|
+| BT-SPAS-X pCap and abundance fit to historical data | 2026-12-09 | `preseason-btspasx/12092026-btspasx-*.rds` | Abundance: `data/btspasx/abundance_run_2026-12-09/`. Has one `.csv.gz` per site and run year and are listed in `fit_index.csv`. pCap prior: `data/btspasx/pcap_run_2026-12-09/kl_pcap_prior.csv`. Summaries: `data/btspasx/btspasx_{annual or weekly}_2026-12-09.csv` | `7feb9ce`, `f8b1459` |
+| Stock-recruit | 2026-12-10 | `stockrecruit/12102026-stockrecruit-*.rds` | `data/stockrecruit/stock_recruit_draws.csv`; the model used for each tributary is in `stock_recruit_fits.csv`. Juvenile estimates it was fit to (BT-SPAS-X 2026-12-09 × PLAD): `data/stockrecruit/juvenile_estimates/` | `e1b0113` |
+| In-season timing (checkpoint) | 2026-12-10 | `inseason/12102026-inseason-checkpoint-2027-*.rds` | `data/inseason/checkpoint_draws_2027.csv.gz`. Joined into the timing curves the forecast reads: `data/inseason/timing_2027.csv.gz` | `e1b0113` |
+| Survival and travel time | Not rerun: Bill Pine's fits, delivered 2026-11-19 (SRJPEdata 1.1.0) | `survivaltt/` (`.Rdata`, as delivered) | `data/survival/survival_pars.csv.gz`, `travel_time_pars.csv.gz`, `lorenzen_pars.csv.gz` | |
+
 ## V1: the WY 2027 modeling suite
 
 The version of the JPE modeling suite we will run for WY 2027 is set and currently referred to as **V1**.
