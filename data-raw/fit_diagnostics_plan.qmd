@@ -1,0 +1,66 @@
+---
+title: "Fit diagnostics: standardization plan"
+date: 2026-12-07
+format: html
+---
+
+## Current state
+
+| Submodel | Calculated | Gate | Stored |
+|---|---|---|---|
+| BT-SPAS-X | nothing | none | nothing |
+| In-season timing | max R-hat, divergences, chains | R-hat ≤ 1.01, 0 div; stops | `data/inseason/checkpoint_diagnostics_<year>.csv` |
+| Stock-recruit | R-hat, ESS/chain, div, treedepth, E-BFMI | `assess_fit()`; stops | `data/stockrecruit/stock_recruit_diagnostics.csv` |
+| Survival | R-hat, ESS, sampler, LOO | none (printed) | `results/survival/tables/` (key parameters only) |
+| JPE forecast | R-hat, ESS, div, treedepth, E-BFMI | none (printed) | `results/<run>/summary.csv`, `diagnostics.csv` |
+
+No traceplots or other diagnostic plots are saved anywhere.
+
+## Standard
+
+**One function**, `fit_diagnostics(fit)`, built from stock-recruit's `assess_fit()`. It works on cmdstanr, rstan and WinBUGS fits:
+
+- R-hat and ESS from `posterior` on the draws for every engine, so all fits use the same rank-normalized R-hat.
+- Divergences, treedepth hits and E-BFMI for Stan fits; `NA` for WinBUGS.
+
+**Two outputs per submodel**, written beside its other CSVs:
+
+- `<submodel>_fit_diagnostics.csv`: one row per fit, with the worst value of each check, `pass` and `flag_reasons`.
+- `<submodel>_parameter_diagnostics.csv`: one row per screened parameter, with rhat, ess_bulk and ess_tail.
+
+**One threshold list** in the config:
+
+```r
+diagnostic_thresholds <- list(max_rhat = 1.01, min_ess_per_chain = 100,
+                              max_divergences = 0, max_treedepth_hits = 0, min_ebfmi = 0.3)
+```
+
+## Changes by submodel
+
+- **⚑ BT-SPAS-X (SRJPEmodel):** return diagnostics from `fit_pCap_model()` and `fit_abundance_model_BUGS()`; confirm the BUGS fit keeps `sims.array`. Add `max_rhat`, `pass` and `flag_reasons` to `fit_index.csv`.
+- **In-season:** use the shared function inside `fit_issue_week()`. The new checks (ESS, E-BFMI, treedepth) may fail some weeks, so test before switching.
+- **Stock-recruit:** `assess_fit()` becomes the shared function; add the parameter-level output.
+- **⚑ Survival:** not refit for V1. Run the function once on the handoff fits and commit the tables to `data/survival/`.
+- **JPE forecast:** add the fit-level row per scenario and record `pass` and `flag_reasons` in `run_metadata.json`.
+
+## Visuals (one PDF per submodel run)
+
+1. **Scorecard heatmap:** fits × checks, colored pass / near the threshold / fail.
+2. **R-hat and ESS histograms** over all screened parameters, with the threshold marked.
+3. **Worst 6 parameters per fit:** rank-overlay plots and traceplots.
+4. **Diagnostics over forecast dates** (BT-SPAS-X `current_year`, JPE forecast), made from the stored CSVs.
+5. **Energy and divergence plots** (Stan fits only).
+
+## Open decisions
+
+- ⚑ **Where the function lives:** SRJPEmodel now (recommended) or `shared_functions.R` first.
+- ⚑ **What a failure does:** stop for preseason fits; warn and flag for fits made on a forecast date?
+- ⚑ **Which parameters the big models screen** (BT-SPAS-X, survival).
+
+## Order
+
+1. Shared function, stock-recruit, in-season
+2. Forecast
+3. BT-SPAS-X (SRJPEmodel)
+4. Plots
+5. Survival record
