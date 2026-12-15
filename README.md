@@ -55,7 +55,7 @@ For each tributary, `scripts/forecast/stan/JPE.stan` combines three inputs to es
 
 Survival from the RST to the Delta is then applied week by week to the posterior draws, under three discharge scenarios. This gives the Delta JPE. Travel time spreads it over the weeks it arrives.
 
-Forecasts are made on five dates: January 15, February 19, March 19, April 16 and May 14.
+Forecasts are made on six dates: December 17 (of the year before the run year), January 15, February 19, March 19, April 16 and May 14.
 
 ## Forecast scenarios
 
@@ -100,7 +100,7 @@ Two control scripts run everything, and the settings for each run are in `config
 
 **For each forecast date:**
 
-1. Edit `config/forecast_config.R`: `run_year`, `forecast_issue_date` (one of the five dates) and `tributaries`.
+1. Edit `config/forecast_config.R`: `run_year`, `forecast_issue_date` (one of the six dates) and `tributaries`.
 2. Run `source("scripts/forecast/run_forecast.R")`. Step 1 refits pCap and fits abundance to the season so far (Windows with WinBUGS; see "Setup"), writing `data/btspasx/pcap_run_<forecast date>/` and `abundance_run_<forecast date>/`, named by `forecast_issue_date`. Step 2 makes the forecast from that folder (or the one `inseason_fit_dir` in the config names) and stops if it is missing. Each step has a switch in `.run` at the top of the script, so the season fit can run the day before (step 2 off), or the forecast can be rerun without refitting (step 1 off). Set `.run$upload_to_drive <- FALSE` for a hindcast or test run.
 
 Outputs go to `results/<run_year>_<forecast_issue_date>/` (see `results/results.md`). `scripts/scripts.md` gives an overview of the scripts, and each `scripts/preseason/` folder's README describes its steps.

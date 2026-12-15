@@ -42,7 +42,7 @@ Run on each forecast date. Like `run_preseason_models.R`, a switch for each step
 
 Step 1 is the `btspasx` capture probability result. It fits whatever `SRJPEdata` holds when it runs, not cut at the data week (README, "Forecast scenarios", known V1 limitation).
 
-Step 2 makes the forecast for `forecast_issue_date` in the config (January 15, February 19, March 19, April 16 or May 14) by calling `run_jpe_forecast()` (section 5 of `forecast_functions.R`):
+Step 2 makes the forecast for `forecast_issue_date` in the config (December 17, January 15, February 19, March 19, April 16 or May 14) by calling `run_jpe_forecast()` (section 5 of `forecast_functions.R`):
 
 1. Stock-recruit prior on each trap's season total and the timing prior (share of the run passed by the data week).
 2. Abundance to date with four versions on every date: catch × PLAD spring-run share ÷ the low, medium and high capture probability scenarios and the season's BT-SPAS-X fit × PLAD share (`btspasx`; a trap with no fit is forecast from its priors alone). See README, "Forecast scenarios".
