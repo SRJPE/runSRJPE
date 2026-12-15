@@ -2,8 +2,8 @@
 # -----------------------------------------------------------------------------
 # This script runs the JPE forecast for one forecast date:
 # forecast_config$forecast_issue_date, which must be one of the forecast dates
-# in forecast_config$schedule: January 15, February 19, March 19, April 16
-# or May 14. Run it from the repo root on each forecast date, after editing
+# in forecast_config$schedule: December 17, January 15, February 19, March 19,
+# April 16 or May 14. Run it from the repo root on each forecast date, after editing
 # config/forecast_config.R.
 #
 # The steps, each switched on or off in .run below:
