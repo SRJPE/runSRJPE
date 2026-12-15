@@ -36,6 +36,8 @@
 #                         total and logit share passed, by tributary)
 #   summary.csv           median, 80% interval, R-hat, effective sample size
 #   diagnostics.csv       divergences, tree-depth hits, E-BFMI by chain
+#   fit_diagnostics.csv   one row per fit: worst R-hat and ESS, sampler checks,
+#                         pass and flag_reasons (flagged fits don't stop the run)
 #   trap_forecasts.csv    season total at each trap, fish
 #   delta_jpe.csv         Delta JPE by capture probability scenario, discharge
 #                         scenario and tributary
@@ -97,11 +99,9 @@ if (.run$forecast) {
 
   # console summary
   options(width = 200)
-  cat("\nSampler, worst case over tributaries:\n")
-  forecast$summary |>
-    dplyr::summarise(max_rhat = max(rhat, na.rm = TRUE), min_ess_bulk = min(ess_bulk, na.rm = TRUE), .by = capture_probability_scenario) |>
-    dplyr::left_join(dplyr::summarise(forecast$diagnostics, divergences = sum(num_divergent), .by = capture_probability_scenario),
-                     by = "capture_probability_scenario") |>
+  cat("\nFit diagnostics, worst case over every parameter:\n")
+  forecast$fit_diagnostics |>
+    dplyr::select(capture_probability_scenario, max_rhat, min_ess_per_chain, n_divergent, pass, flag_reasons) |>
     as.data.frame() |>
     print()
   cat("\nDelta JPE, spring-run juveniles: median (80% interval)\n")

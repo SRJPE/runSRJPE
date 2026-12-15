@@ -22,6 +22,7 @@ library(here)
 library(loo)
 
 source(here::here("scripts", "preseason", "survival", "refit", "02_get_data.R"))
+source(here("config", "forecast_config.R")) # seed
 source(here("scripts", "gdrive_functions.R")) # gd_write_rds(), gd_path(), gd_file_name()
 
 # Change this block when generating predictions from a different CJS fit.
@@ -79,7 +80,7 @@ TTRE_sdT  <- post$TTRE_sdT
 
 # Seed for the new-release-group draws below (s_re*, tt_re*). Without it every run of this
 # script gave slightly different SurvForecast* / TTForecast* arrays (_nore arrays unaffected).
-set.seed(20261007)
+set.seed(forecast_config$seed)
 
 # --- Define forecast variables ---
 mux <- flow_mu_sac # FIX A2: reference scale from 02 (was mean across fish)

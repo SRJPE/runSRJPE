@@ -9,6 +9,7 @@ results/
 │   ├── stan_data_<capture_probability_scenario>.json # the data each fit was given (Stan JSON)
 │   ├── summary.csv               # median, 80% interval, R-hat, ESS
 │   ├── diagnostics.csv           # divergences, tree-depth hits, E-BFMI by chain
+│   ├── fit_diagnostics.csv       # one row per fit: worst R-hat and ESS, sampler checks, pass or flagged
 │   ├── trap_forecasts.csv        # season total at each trap (fish)
 │   ├── delta_jpe.csv             # Delta JPE by capture probability scenario, discharge scenario and tributary
 │   ├── delta_draws.csv.gz        # draws of the Delta JPE total
@@ -73,11 +74,13 @@ One row per scenario pair, for the headline numbers. `jpe_median`, `jpe_lo80`, `
 | `marked_weeks` | `btspasx` rows only: weeks where BT-SPAS-X abundance sits at the model's upper bound. |
 | `marked_share` | `btspasx` rows only: share of the abundance to date in those weeks. |
 
-### summary.csv, diagnostics.csv
+### summary.csv, diagnostics.csv, fit_diagnostics.csv
 
 `summary.csv`: one row per scenario, model parameter and tributary. `parameter`: `pred_lgNtot` log season total at the trap (log fish), `lt_cp` logit share of the run passed by the trap by the data week. `rhat`, `ess_bulk`, `ess_tail`: convergence (R-hat should be under 1.01) and effective sample sizes. `observed` as in `trap_forecasts.csv` (by scenario).
 
 `diagnostics.csv`: one row per scenario and MCMC chain. `num_divergent` divergent transitions, `num_max_treedepth` iterations that hit the maximum tree depth (both should be 0), `ebfmi` energy Bayesian fraction of missing information (under 0.3 is a problem).
+
+`fit_diagnostics.csv`: one row per scenario, from `SRJPEmodel::compute_diagnostics()`, over every parameter of the fit. `max_rhat` and `min_ess_per_chain` are the worst values (`rhat_variable` and `ess_variable` name the parameter), `n_divergent`, `n_max_treedepth` and `min_ebfmi` the sampler checks. `pass` is TRUE if R-hat is at most 1.01, ESS at least 100 per chain, there are no divergences or tree-depth hits, and E-BFMI is at least 0.3; otherwise `flag_reasons` says why. A flagged fit does not stop the run.
 
 ### survival_flags.csv
 
