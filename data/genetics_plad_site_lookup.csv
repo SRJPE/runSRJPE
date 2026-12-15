@@ -1,0 +1,19 @@
+genetics_code,genetics_location,stream,plad_site,plad_share_folder,notes
+BTC,Battle,battle creek,ubc,ubc,Upper Battle Creek RST
+BUT,Butte,butte creek,butte creek,okie dam,PLAD share folder is named for the trap (Okie Dam)
+CLR,Clear,clear creek,ucc,,grunID has one code for both Clear Creek RSTs; upper trap RM 8.4
+CLR,Clear,clear creek,lcc,,grunID has one code for both Clear Creek RSTs; lower trap RM 1.7
+DER,Deer,deer creek,deer creek,deer creek,
+MIL,Mill,mill creek,mill creek,mill creek,
+YUR,Yuba,yuba river,hallwood,hallwood,Yuba River RST at Hallwood
+F61,Feather-RM61,feather river,lfc,eye riffle,Feather low flow channel; PLAD shares are by riffle
+F61,Feather-RM61,feather river,lfc,steep riffle,Feather low flow channel; PLAD shares are by riffle
+F61,Feather-RM61,feather river,lfc,gateway riffle,Feather low flow channel; PLAD shares are by riffle
+FTH_RM61,Feather-RM61,feather river,lfc,eye riffle,Older code for F61
+FTH_RM61,Feather-RM61,feather river,lfc,steep riffle,Older code for F61
+FTH_RM61,Feather-RM61,feather river,lfc,gateway riffle,Older code for F61
+F17,Feather-RM17,feather river,,,Lower Feather RST (RM 17); no PLAD site
+FTH_RM17,Feather-RM17,feather river,,,Older code for F17; no PLAD site
+KNL,Sac-KNL,sacramento river,knights landing,knights landing,Knights Landing RM 88.5
+TIS,Sac-Tisdale,sacramento river,tisdale,,Tisdale RM 119.5
+DEL,Sac-Delta Entry,sacramento river,delta entry,,Delta Entry RM 75
