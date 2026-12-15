@@ -272,7 +272,7 @@ past_ratio_by_week <- function(history) {
 # each draw takes a year at random, then one of that year's draws (decided
 # 2026-11-10). Upper Clear Creek is all spring run.
 #   plad_share_dir  folder with <site>/propSR_<year>.csv.gz (data/plad/)
-plad_share_draws <- function(trib, run_year, plad_share_dir, n_draws = 4000, seed = 20260828) {
+plad_share_draws <- function(trib, run_year, plad_share_dir, seed, n_draws = 4000) {
   if (!trib %in% names(plad_share_site)) return(matrix(1, n_draws, length(season_weeks)))
   site_dir <- file.path(plad_share_dir, plad_share_site[[trib]])
   # one year's file as [week x draw], or NULL if it lacks a week of the season
@@ -397,7 +397,7 @@ latest_spawner_counts <- function(tributaries, brood_year, max_lag = c(hallwood 
 # process error), in fish. The seed is reset for each trap, as the
 # existing pipeline does. Returns (trib, srNtot_mu, srNtot_sd): mean and sd of
 # the log season total.
-stock_recruit_prior <- function(stock_recruit_dir, spawners, seed = 123) {
+stock_recruit_prior <- function(stock_recruit_dir, spawners, seed) {
   fits <- read_csv(file.path(stock_recruit_dir, "stock_recruit_fits.csv"), show_col_types = FALSE)
   draws <- read_csv(file.path(stock_recruit_dir, "stock_recruit_draws.csv"), show_col_types = FALSE) |>
     semi_join(fits, by = c("trib", "am", "model"))
@@ -473,7 +473,7 @@ btspasx_upper_bound_efficiency <- function(tribs, run_yr, data_week, catch_data,
 #               the share of draws at it, marked, and the median abundance
 #   cumulative  (jweek, cum): median cumulative spring-run abundance by week
 #               of the season, for the weekly shares of the Delta step
-btspasx_to_date <- function(trib, run_yr, fit_dir, share_draws, weekly_catch, data_week, bound_efficiency, seed = 20260828) {
+btspasx_to_date <- function(trib, run_yr, fit_dir, share_draws, weekly_catch, data_week, bound_efficiency, seed) {
   site_name <- trap_site[[trib]]
   if (is.null(fit_dir) || !file.exists(file.path(fit_dir, "fit_index.csv"))) return(NULL)
   fit_row <- read.csv(file.path(fit_dir, "fit_index.csv"), colClasses = "character") |>
@@ -693,7 +693,7 @@ predict_travel_time <- function(x, tt_pars, tt_sites,
 }
 
 draw_re <- function(pars, sites, months,
-                    mode = c("none", "season", "month", "month_site"), seed = 1,
+                    mode = c("none", "season", "month", "month_site"), seed,
                     tt_pars = NULL) {
   mode <- match.arg(mode)
   grid <- expand_grid(draw = pars$draw, month = months, site = sites$site) |>
@@ -740,7 +740,7 @@ draw_re <- function(pars, sites, months,
 # tt_pars  <- readr::read_csv(file.path(ex, "travel_time_pars.csv.gz"))
 # tt_sites <- readr::read_csv(file.path(ex, "travel_time_sites.csv"))
 # lz       <- readr::read_csv(file.path(ex, "lorenzen_pars.csv.gz"))   # only for "lorenzen"
-# re <- draw_re(pars, sites, months = c(11, 12, 1:5), mode = "month", tt_pars = tt_pars)
+# re <- draw_re(pars, sites, months = c(11, 12, 1:5), mode = "month", seed = forecast_config$seed, tt_pars = tt_pars)
 # wk: one row per site x week, with month, fl_mm (PLAD) and cfs (that month's max:
 #     observed for past months, the sampled analog year for future ones; if the
 #     analog year is sampled per draw, wk also has draw and you join by it)
@@ -1045,9 +1045,9 @@ read_survival_export <- function(dir) {
 # time in days, tt_sdlog the fish-to-fish sd of log travel time. Seeds are
 # fixed, so every discharge assumption uses the same parameter draws and
 # release-group effects.
-survival_by_week <- function(export, forecast_date, tribs, season, fork_length, n_draws, run_year,
+survival_by_week <- function(export, forecast_date, tribs, season, fork_length, n_draws, run_year, seed,
                              scenario = NULL, year_weights = NULL, small_fish = "lorenzen",
-                             tt_small_fish = "clamp", re_mode = "month", seed = 3) {
+                             tt_small_fish = "clamp", re_mode = "month") {
   months <- unique(season$month)
   forecast_month_position <- match(as.integer(format(as.Date(forecast_date), "%m")), months)
   if (is.na(forecast_month_position)) stop("survival_by_week(): the forecast date is outside the season's months")
@@ -1304,7 +1304,7 @@ chains_finished <- function(fit) {
 #   draws        posterior draws of the kept parameters (a posterior draws_df)
 #   diagnostics  divergences, tree-depth hits and E-BFMI by chain
 #   fit          the cmdstanr fit (run_jpe_forecast() uploads it to Google Drive)
-fit_jpe <- function(stan_data, model, seed = 123, chains = 4, iter_warmup = 1000,
+fit_jpe <- function(stan_data, model, seed, chains = 4, iter_warmup = 1000,
                        iter_sampling = 2000, adapt_delta = 0.95) {
   # A chain's process can end early for reasons outside the model (seen once on
   # a busy Windows machine). The same call is then made again with the same
@@ -1331,7 +1331,7 @@ fit_jpe <- function(stan_data, model, seed = 123, chains = 4, iter_warmup = 1000
 #   n_draws   number of draws (the same as the Stan fit's, so they bind by row)
 # Returns a tibble with one column per parameter and tributary, named as Stan
 # names them ("pred_lgNtot[3,1]").
-prior_only_draws <- function(rows, sr_mu, sr_sd, cp_mu, cp_sd, n_draws, seed = 123) {
+prior_only_draws <- function(rows, sr_mu, sr_sd, cp_mu, cp_sd, n_draws, seed) {
   set.seed(seed)
   columns <- list()
   for (row in rows) {
@@ -1364,11 +1364,11 @@ label_cells <- function(summary, tribs, dates) {
 # in that version).
 # Writes btspasx_weeks.csv (the fit's weeks, marked at the upper bound) and
 # returns list(cells, cumulative).
-inseason_fit_to_date <- function(fit_dir, tribs, run_year, data_week, catch_data, share_draws, weekly_catch, results_dir) {
+inseason_fit_to_date <- function(fit_dir, tribs, run_year, data_week, catch_data, share_draws, weekly_catch, results_dir, seed) {
   bound_efficiency <- btspasx_upper_bound_efficiency(tribs, run_year, data_week, catch_data,
                                                      SRJPEdata::weekly_juvenile_abundance_efficiency_data)
   from_fit <- map(set_names(tribs), function(trib) {
-    btspasx_to_date(trib, run_year, fit_dir, share_draws[[trib]], weekly_catch[[trib]], data_week, bound_efficiency[[trib]])
+    btspasx_to_date(trib, run_year, fit_dir, share_draws[[trib]], weekly_catch[[trib]], data_week, bound_efficiency[[trib]], seed)
   }) |>
     compact()
   if (!length(from_fit)) {
@@ -1476,7 +1476,7 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
   trials <- SRJPEdata::weekly_juvenile_abundance_efficiency_data |>
     filter(number_released > 0, site %in% trap_site[tribs], run_year < !!run_year)
   weekly_catch <- map(set_names(tribs), \(trib) weekly_standard_catch(trap_site[[trib]], run_year, catch_data, through_week = data_week))
-  share_draws <- map(set_names(tribs), \(trib) plad_share_draws(trib, run_year, forecast_config$plad_share_dir))
+  share_draws <- map(set_names(tribs), \(trib) plad_share_draws(trib, run_year, forecast_config$plad_share_dir, seed = forecast_config$seed))
   catch_cells <- map(tribs, \(trib) catch_to_date(weekly_catch[[trib]], share_draws[[trib]], data_week)) |>
     list_rbind() |>
     mutate(trib = tribs, .before = 1)
@@ -1499,7 +1499,8 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
   # from the fit: a trap with no fit is forecast from its priors alone in
   # this version (decided 2026-11-30).
   fit_dir <- forecast_config$inseason_fit_dir %||% here("data", "btspasx", paste0("abundance_run_", forecast_date))
-  from_fit <- inseason_fit_to_date(fit_dir, tribs, run_year, data_week, catch_data, share_draws, weekly_catch, results_dir)
+  from_fit <- inseason_fit_to_date(fit_dir, tribs, run_year, data_week, catch_data, share_draws, weekly_catch, results_dir,
+                                   seed = forecast_config$seed)
   cells <- cells |>
     left_join(from_fit$cells, by = "trib") |>
     mutate(has_btspasx_fit = is.finite(btspasx_mu))
@@ -1607,13 +1608,13 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
   scenarios <- scenario_flows(before = run_year)
   survival <- map(set_names(forecast_config$discharge_lines), function(line) {
     if (line == "similar past years") {
-      survival_by_week(survival_export, discharge_as_of, delta_tribs, season, fork_length, n_draws, run_year,
+      survival_by_week(survival_export, discharge_as_of, delta_tribs, season, fork_length, n_draws, run_year, seed = forecast_config$seed,
                        year_weights = analog_year_weights(run_year, discharge_as_of),
                        small_fish = forecast_config$survival_small_fish,
                        tt_small_fish = forecast_config$travel_time_small_fish,
                        re_mode = forecast_config$release_group_effect)
     } else {
-      survival_by_week(survival_export, discharge_as_of, delta_tribs, season, fork_length, n_draws, run_year,
+      survival_by_week(survival_export, discharge_as_of, delta_tribs, season, fork_length, n_draws, run_year, seed = forecast_config$seed,
                        scenario = filter(scenarios, line == !!line), small_fish = forecast_config$survival_small_fish,
                        tt_small_fish = forecast_config$travel_time_small_fish,
                        re_mode = forecast_config$release_group_effect)

@@ -9,7 +9,7 @@
 # Ported from SRJPE/in-season (main, 4c48404; the code that made the 2027
 # hand-off, 3ec41bc): scripts/03_inseason/jpe_handoff.R (timing step),
 # scripts/01_data_prep/paired_draws.R and prop_checkpoint_moment.R. Same
-# seeds, censoring, retries and convergence gate. Not ported: fit caching,
+# censoring, retries and convergence gate; the seeds are the config's. Not ported: fit caching,
 # discharge scenarios, pace updates, shadow fits, and the Tisdale and Knights
 # Landing curves, which V1 does not use.
 #
@@ -36,13 +36,13 @@ checkpoint_traps <- list(ucc = "ucc", ubc = "ubc", `mill creek` = "mill creek", 
 all_spring_run <- "ucc"                       # no PLAD file: every fish is spring run
 excluded_seasons <- c("mill creek 2025" = "median total 0.5 fish, its shares are noise (decided 2026-11-06)")
 issue_weeks <- 10:39                          # model weeks; 40 closes the window
-pairing_seed <- 20260828                      # BT-SPAS-X x PLAD draw pairing
+pairing_seed <- forecast_config$seed          # BT-SPAS-X x PLAD draw pairing; source the config first
 share_eps <- 1e-4                             # shares clamped to [eps, 1 - eps] before the logit
 share_sd_floor <- 0.05                        # floor on a season's logit sd
 min_years <- 3                                # seasons a week needs
 timing_gate <- list(max_rhat = 1.01, divergences = 0)
 sampler <- list(chains = 4L, iter_warmup = 1000L, iter_sampling = 1000L,
-                adapt_delta = 0.95, max_treedepth = 10L, seed = 12345L)
+                adapt_delta = 0.95, max_treedepth = 10L, seed = forecast_config$seed)
 
 # ── Season inputs: paired BT-SPAS-X x PLAD draws ────────────────────────────
 

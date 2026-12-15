@@ -165,7 +165,7 @@ pCap_inputs_all_sites <- prepare_pCap_inputs(
   input_catch_data = pcap_catch,
   input_efficiency_data = pcap_efficiency
 )
-pcap_all_sites <- fit_pCap_model(pCap_inputs_all_sites)
+pcap_all_sites <- fit_pCap_model(pCap_inputs_all_sites, seed = forecast_config$seed)
 gd_upload(pcap_all_sites, file.path(gd_btspasx_dir, gd_file_name(run_date, "btspasx", "pcapall")))
 
 # knights landing
@@ -176,7 +176,7 @@ pCap_inputs_kl <- prepare_pCap_inputs(
   input_catch_data = pcap_catch,
   input_efficiency_data = pcap_efficiency
 )
-pcap_kl <- fit_pCap_model(pCap_inputs_kl)
+pcap_kl <- fit_pCap_model(pCap_inputs_kl, seed = forecast_config$seed)
 gd_upload(pcap_kl, file.path(gd_btspasx_dir, gd_file_name(run_date, "btspasx", "pcapkl")))
 # The survival model's pooled pCap prior
 # (scripts/preseason/survival/refit/05_fit_cwt_weekly.R): every logit_pCap
@@ -196,7 +196,7 @@ pCap_inputs_tisdale <- prepare_pCap_inputs(
   input_catch_data = pcap_catch,
   input_efficiency_data = pcap_efficiency
 )
-pcap_tisdale <- fit_pCap_model(pCap_inputs_tisdale)
+pcap_tisdale <- fit_pCap_model(pCap_inputs_tisdale, seed = forecast_config$seed)
 gd_upload(pcap_tisdale, file.path(gd_btspasx_dir, gd_file_name(run_date, "btspasx", "pcaptis")))
 
 
@@ -293,6 +293,9 @@ fit_and_save_abundance <- function(
   # A season in progress can be too short to fit yet (SRJPEmodel skips fewer
   # than 4 weeks, and refuses a site with a single efficiency trial), so its
   # failures skip that site-year; a completed season's still stop the run
+  # prepare_abundance_inputs() simulates the pCap priors. Seeded for each
+  # site-year, so a fit doesn't depend on which ones ran before it
+  set.seed(forecast_config$seed)
   abundance_inputs <- tryCatch(
     prepare_abundance_inputs(
       site = site,
@@ -322,7 +325,7 @@ fit_and_save_abundance <- function(
     )
   }
 
-  abundance_fit <- fit_abundance_model_BUGS(abundance_inputs, winbugs_filepath)
+  abundance_fit <- fit_abundance_model_BUGS(abundance_inputs, winbugs_filepath, seed = forecast_config$seed)
 
   drive_file <- gd_file_name(run_date, "btspasx", "abundance", run_year = run_year,
                              stream = gd_stream(site), site = site)

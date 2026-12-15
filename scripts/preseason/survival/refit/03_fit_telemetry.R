@@ -28,6 +28,7 @@ library("here")
 rm(list = ls())
 
 source(here("scripts", "preseason", "survival", "refit", "02_get_data.R"))
+source(here("config", "forecast_config.R")) # seed
 source(here("scripts", "gdrive_functions.R")) # gd_write_rds(), gd_path(), gd_file_name()
 
 nchains <- 4
@@ -83,7 +84,7 @@ inits <- rep(list(inits1), nchains)
 
 # ============================================================
 # CHANGE 2: fit with cmdstanr (was rstan::stan()).
-# 4 chains, 2000 warmup + 2000 sampling, seed 1234, default
+# 4 chains, 2000 warmup + 2000 sampling, the config's seed, default
 # adapt_delta (0.8) and max_treedepth (10).
 # ============================================================
 
@@ -101,7 +102,7 @@ dir.create(cs_dir, recursive = TRUE, showWarnings = FALSE)
 fit_cs <- mod$sample(data = model_data_cs, init = inits, chains = nchains,
                      parallel_chains = nchains,
                      iter_warmup = niter/2, iter_sampling = niter/2,
-                     seed = 1234, refresh = 50,
+                     seed = forecast_config$seed, refresh = 50,
                      output_dir = cs_dir)   # CSVs kept on disk, not in temp
 
 fit_cs$diagnostic_summary()   # divergences, treedepth hits, E-BFMI per chain

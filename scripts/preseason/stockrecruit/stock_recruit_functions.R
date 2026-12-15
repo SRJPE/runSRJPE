@@ -27,7 +27,7 @@ library(tibble)
 # ── Settings (stock-recruit config/settings.R) ──────────────────────────────
 min_years <- 4               # brood years a series needs
 n_chains <- 4
-seed_base <- 123
+seed_base <- forecast_config$seed   # source the config first
 # Sampler tiers, tried in order until a fit is clean
 fit_tiers <- list(
   moderate    = list(iter = 2000L, warmup = 1000L, adapt_delta = 0.95,  max_treedepth = 12L),
