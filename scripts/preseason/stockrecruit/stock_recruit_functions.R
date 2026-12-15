@@ -35,11 +35,6 @@ fit_tiers <- list(
   very_strict = list(iter = 4000L, warmup = 2000L, adapt_delta = 0.995, max_treedepth = 15L),
   diagnostic  = list(iter = 6000L, warmup = 3000L, adapt_delta = 0.999, max_treedepth = 15L)
 )
-# A clean fit: R-hat <= 1.01, min(bulk, tail ESS) >= 100 per chain, no
-# divergences, no chain with E-BFMI < 0.3, no max-treedepth hits
-rhat_threshold <- 1.01
-min_ess_per_chain <- 100
-bfmi_threshold <- 0.30
 
 # annual_adult data_type -> the series' adult-method code
 adult_method_codes <- c(redd = "rd", holding = "hd", carcass_estimate = "cs",
@@ -106,33 +101,21 @@ build_model_spec <- function(d, model) {
 
 # ── The diagnostic screen ───────────────────────────────────────────────────
 
-# One row: R-hat and ESS over every variable, divergences, max-treedepth hits,
-# E-BFMI by chain, and whether the fit is clean
+# One row: SRJPEmodel::compute_diagnostics() over every variable, and whether
+# the fit is clean (R-hat <= 1.01, bulk and tail ESS >= 100 per chain, no
+# divergences or max-treedepth hits, E-BFMI >= 0.3)
 assess_fit <- function(fit) {
-  s <- fit$summary(NULL, "rhat", "ess_bulk", "ess_tail")
-  d <- fit$diagnostic_summary(quiet = TRUE)
-  max_rhat <- max(s$rhat, na.rm = TRUE)
-  ess_per_chain <- min(c(s$ess_bulk, s$ess_tail), na.rm = TRUE) / fit$num_chains()
-  n_divergent <- sum(d$num_divergent)
-  n_max_treedepth <- sum(d$num_max_treedepth)
-  n_low_bfmi <- sum(d$ebfmi < bfmi_threshold, na.rm = TRUE)
-  reasons <- c(
-    if (!is.finite(max_rhat) || max_rhat > rhat_threshold) sprintf("R-hat %.3f > %.2f", max_rhat, rhat_threshold),
-    if (!is.finite(ess_per_chain) || ess_per_chain < min_ess_per_chain) sprintf("min ESS/chain %.0f < %d", ess_per_chain, min_ess_per_chain),
-    if (n_divergent > 0) paste(n_divergent, "divergences"),
-    if (n_low_bfmi > 0) paste(n_low_bfmi, "chain(s) with E-BFMI <", bfmi_threshold),
-    if (n_max_treedepth > 0) paste(n_max_treedepth, "max-treedepth hits")
-  )
-  tibble(max_rhat = max_rhat, min_ess_per_chain = ess_per_chain, n_divergent = n_divergent,
-         n_max_treedepth = n_max_treedepth, min_bfmi = min(d$ebfmi, na.rm = TRUE),
-         clean = !length(reasons), flag_reasons = paste(reasons, collapse = "; "))
+  SRJPEmodel::compute_diagnostics(fit, "stan")$fit |>
+    transmute(max_rhat, min_ess_per_chain, n_divergent, n_max_treedepth, min_bfmi = min_ebfmi,
+              clean = pass, flag_reasons)
 }
 
 # Sample through the tiers, stopping at the first clean fit. Returns
-# list(fit, clean, tier, attempts): the accepted fit, or the last one.
+# list(fit, clean, flag_reasons, tier, attempts): the first clean fit, or the
+# last one that sampled, flagged.
 fit_with_escalation <- function(spec, seed, label) {
   model <- cmdstanr::cmdstan_model(spec$stan_file)
-  attempts <- NULL; fit <- NULL
+  attempts <- NULL; fit <- NULL; fit_tier <- NA_character_; fit_diag <- NULL
   for (tier in names(fit_tiers)) {
     t <- fit_tiers[[tier]]
     this <- tryCatch(model$sample(data = spec$data, init = spec$inits, chains = n_chains, parallel_chains = n_chains,
@@ -144,11 +127,13 @@ fit_with_escalation <- function(spec, seed, label) {
       tibble(clean = FALSE, flag_reasons = paste("sampling error:", conditionMessage(this)))
     } else {
       fit <- this
-      assess_fit(this)
+      fit_tier <- tier
+      fit_diag <- assess_fit(this)
+      fit_diag
     }
     attempts <- bind_rows(attempts, bind_cols(tibble(tier = tier, adapt_delta = t$adapt_delta, iter = t$iter), diag))
     message("  ", label, " | ", tier, ": ", if (diag$clean) "clean" else paste("not clean:", diag$flag_reasons))
     if (diag$clean) break
   }
-  list(fit = fit, clean = isTRUE(diag$clean), tier = tier, attempts = attempts)
+  list(fit = fit, clean = isTRUE(fit_diag$clean), flag_reasons = fit_diag$flag_reasons, tier = fit_tier, attempts = attempts)
 }

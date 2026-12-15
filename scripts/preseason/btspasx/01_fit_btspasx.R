@@ -23,6 +23,9 @@
 #     kl_pcap_prior.csv         the survival model's pooled pCap prior
 #                               (survival/refit/05): mean and sd of every
 #                               logit_pCap draw of the Knights Landing pCap fit
+#     pcap_diagnostics.csv      one row per pCap fit: R-hat, ESS, divergences,
+#                               treedepth hits, E-BFMI, pass and flag_reasons
+#                               (SRJPEmodel::compute_diagnostics())
 #   abundance_run_<date>/
 #     <fit's Drive name>.csv.gz one per site/run_year, named as the fit's .rds
 #                               on the Drive, e.g.
@@ -36,7 +39,11 @@
 #                               draws CSV), md5, weeks_fit (the Julian week of
 #                               each column), weeks_catch (those with catch
 #                               data; the rest are imputed), draw count,
-#                               SRJPEdata version and GitHub commit
+#                               SRJPEdata version and GitHub commit, and its
+#                               diagnostics: max_rhat, min_ess_per_chain, the
+#                               parameter with each, pass and flag_reasons. A
+#                               fit that misses a threshold is flagged, not stopped
+#     parameter_diagnostics.csv R-hat and ESS of every screened parameter, by fit
 #     kl_weekly_pcap.csv        Knights Landing weekly pCap (see the end)
 #
 # Nothing is saved as .rds here: the fit objects stay in memory, and each one
@@ -116,6 +123,11 @@ winbugs_filepath <- normalizePath(winbugs_filepath, winslash = "/")
 dir.create(pcap_output_filepath, recursive = TRUE, showWarnings = FALSE)
 dir.create(abundance_output_filepath, recursive = TRUE, showWarnings = FALSE)
 
+
+# The abundance parameters screened for convergence: the totals and weekly
+# abundance the forecast uses, capture probability, and the spline and
+# process-error terms
+abundance_screened <- c("Ntot", "N", "lt_pCap_U", "sd.N", "sd.Ne", "Usp")
 
 # Helper functions -------------------------------------------------------
 
@@ -198,6 +210,15 @@ pCap_inputs_tisdale <- prepare_pCap_inputs(
 )
 pcap_tisdale <- fit_pCap_model(pCap_inputs_tisdale, seed = forecast_config$seed)
 gd_upload(pcap_tisdale, file.path(gd_btspasx_dir, gd_file_name(run_date, "btspasx", "pcaptis")))
+
+pcap_diagnostics <- list(pcapall = pcap_all_sites, pcapkl = pcap_kl, pcaptis = pcap_tisdale) |>
+  map(\(fit) compute_diagnostics(fit, "stan")$fit) |>
+  list_rbind(names_to = "pcap_fit")
+write_csv(pcap_diagnostics, file.path(pcap_output_filepath, "pcap_diagnostics.csv"))
+pcap_flagged <- filter(pcap_diagnostics, !pass)
+if (nrow(pcap_flagged)) {
+  message("pCap fits flagged:\n", paste0("  ", pcap_flagged$pcap_fit, ": ", pcap_flagged$flag_reasons, collapse = "\n"))
+}
 
 
 # 1b. Fit abundance models -----------------------------------------------
@@ -338,6 +359,8 @@ fit_and_save_abundance <- function(
   draws_path <- file.path(abundance_output_filepath, sub("[.]rds$", ".csv.gz", drive_file))
   write_btspasx_draws(abundance_fit$sims.list$N, abundance_inputs$weeks_fit, draws_path)
 
+  diagnostics <- compute_diagnostics(abundance_fit, "bugs", variables = abundance_screened)
+
   # weeks_fit says which column of sims.list$N is which Julian week; only
   # N and lt_pCap_U (for kl_weekly_pcap.csv below) are kept from the fit
   list(
@@ -348,7 +371,8 @@ fit_and_save_abundance <- function(
     N = abundance_fit$sims.list$N,
     lt_pCap_U = abundance_fit$sims.list$lt_pCap_U,
     weeks_fit = abundance_inputs$weeks_fit,
-    weeks_catch = weeks_catch
+    weeks_catch = weeks_catch,
+    diagnostics = diagnostics
   )
 }
 
@@ -374,6 +398,7 @@ fit_index <- abundance_results |>
       weeks_fit = paste(result$weeks_fit, collapse = ";"),
       weeks_catch = paste(result$weeks_catch, collapse = ";"),
       n_draws = nrow(result$N),
+      select(result$diagnostics$fit, max_rhat, rhat_variable, min_ess_per_chain, ess_variable, pass, flag_reasons),
       srjpedata_version = as.character(packageVersion("SRJPEdata")),
       # the version string isn't bumped when the data are refreshed; the
       # GitHub commit it was installed from is
@@ -387,6 +412,14 @@ fit_index <- abundance_results |>
     )
   })
 write_csv(fit_index, file.path(abundance_output_filepath, "fit_index.csv"))
+
+abundance_results |>
+  map(\(result) mutate(result$diagnostics$parameters, btspas_site = result$site, run_year = result$run_year, .before = 1)) |>
+  list_rbind() |>
+  write_csv(file.path(abundance_output_filepath, "parameter_diagnostics.csv"))
+flagged <- filter(fit_index, !pass)
+message(nrow(flagged), " of ", nrow(fit_index), " abundance fits flagged by the diagnostics (fit_index.csv)")
+if (nrow(flagged)) message(paste0("  ", flagged$btspas_site, " ", flagged$run_year, ": ", flagged$flag_reasons, collapse = "\n"))
 
 # Knights Landing weekly capture probability, for the survival model's CWT fits
 # (scripts/preseason/survival/refit/05 and 06). One row per Knights Landing fit

@@ -1303,6 +1303,8 @@ chains_finished <- function(fit) {
 # Returns a list:
 #   draws        posterior draws of the kept parameters (a posterior draws_df)
 #   diagnostics  divergences, tree-depth hits and E-BFMI by chain
+#   fit_diagnostics  one row: worst R-hat and ESS over every parameter, the
+#                sampler checks, pass and flag_reasons
 #   fit          the cmdstanr fit (run_jpe_forecast() uploads it to Google Drive)
 fit_jpe <- function(stan_data, model, seed, chains = 4, iter_warmup = 1000,
                        iter_sampling = 2000, adapt_delta = 0.95) {
@@ -1312,7 +1314,10 @@ fit_jpe <- function(stan_data, model, seed, chains = 4, iter_warmup = 1000,
   for (attempt in seq_len(max_fit_attempts)) {
     fit <- model$sample(data = stan_data, chains = chains, parallel_chains = chains,
                         iter_warmup = iter_warmup, iter_sampling = iter_sampling, seed = seed,
-                        adapt_delta = adapt_delta, refresh = 0, show_messages = FALSE)
+                        adapt_delta = adapt_delta, refresh = 0, show_messages = FALSE,
+                        # cmdstanr names its files with R's random numbers, so after a
+                        # set.seed() two fits in one minute would share (and delete) files
+                        output_basename = basename(tempfile("JPE-")))
     if (chains_finished(fit) == chains) break
     if (attempt == max_fit_attempts) stop("fit_jpe(): a chain did not finish in ", max_fit_attempts, " attempts")
     message("fit_jpe(): a chain did not finish; fitting again (attempt ", attempt + 1, ")")
@@ -1320,6 +1325,7 @@ fit_jpe <- function(stan_data, model, seed, chains = 4, iter_warmup = 1000,
   list(
     draws = fit$draws(variables = kept_parameters, format = "draws_df"),
     diagnostics = bind_cols(chain = seq_len(chains), as_tibble(fit$diagnostic_summary(quiet = TRUE))),
+    fit_diagnostics = SRJPEmodel::compute_diagnostics(fit, "stan")$fit,
     fit = fit
   )
 }
@@ -1562,7 +1568,8 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
       gd_upload(list(fit = gd_load_cmdstan(fit$fit), stan_data = stan_data, draws = draws),
                 file.path(drive_dir, version, drive_name("fit", version)))
     }
-    list(draws = draws, summary = summarise_jpe_draws(draws), diagnostics = fit$diagnostics)
+    list(draws = draws, summary = summarise_jpe_draws(draws), diagnostics = fit$diagnostics,
+         fit_diagnostics = fit$fit_diagnostics)
   })
   summary <- imap(fits, \(fit, version) mutate(label_cells(fit$summary, tribs, date_label), capture_probability_scenario = version,
                                                observed = observed_by_version[[version]][match(trib, tribs)], .before = 1)) |>
@@ -1572,6 +1579,10 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
     list_rbind()
   write_csv(summary, file.path(results_dir, "summary.csv"))
   write_csv(diagnostics, file.path(results_dir, "diagnostics.csv"))
+  # one row per scenario: pass and flag_reasons. A flagged fit does not stop the run
+  fit_diagnostics <- map(fits, "fit_diagnostics") |>
+    list_rbind(names_to = "capture_probability_scenario")
+  write_csv(fit_diagnostics, file.path(results_dir, "fit_diagnostics.csv"))
 
   # season total at the trap, spring-run juveniles
   trap_forecasts <- summary |>
@@ -1706,8 +1717,9 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
     release_group_effect = forecast_config$release_group_effect, discharge_scenarios = scenarios,
     data_through = data_through(run_year, tribs),
     seed = forecast_config$seed, chains = forecast_config$chains, iter_warmup = forecast_config$iter_warmup, iter_sampling = forecast_config$iter_sampling,
+    fit_diagnostics = select(fit_diagnostics, capture_probability_scenario, pass, flag_reasons),
     run_at = Sys.time(), r_version = as.character(getRversion()),
-    package_versions = map_chr(c(cmdstanr = "cmdstanr", SRJPEdata = "SRJPEdata"), \(p) as.character(utils::packageVersion(p))),
+    package_versions = map_chr(c(cmdstanr = "cmdstanr", SRJPEdata = "SRJPEdata", SRJPEmodel = "SRJPEmodel"), \(p) as.character(utils::packageVersion(p))),
     cmdstan_version = cmdstanr::cmdstan_version(),
     runsrjpe_git_commit = tryCatch(system("git rev-parse HEAD", intern = TRUE), error = function(e) NA_character_),
     jpe_version = forecast_config$jpe_version, drive_dir = drive_dir %||% NA_character_)
@@ -1719,7 +1731,7 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
     message("Uploaded the fits to ", drive_dir)
     gd_report_failures()
   }
-  invisible(list(cells = cells, summary = summary, diagnostics = diagnostics,
+  invisible(list(cells = cells, summary = summary, diagnostics = diagnostics, fit_diagnostics = fit_diagnostics,
                  trap_forecasts = trap_forecasts, delta = delta_summary, headline = delta_headline,
                  arrivals = arrival_summary, arrivals_cumulative = arrival_cumulative, arrival_timing = arrival_timing))
 }

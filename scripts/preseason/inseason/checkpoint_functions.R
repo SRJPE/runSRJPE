@@ -40,7 +40,7 @@ pairing_seed <- forecast_config$seed          # BT-SPAS-X x PLAD draw pairing; s
 share_eps <- 1e-4                             # shares clamped to [eps, 1 - eps] before the logit
 share_sd_floor <- 0.05                        # floor on a season's logit sd
 min_years <- 3                                # seasons a week needs
-timing_gate <- list(max_rhat = 1.01, divergences = 0)
+timing_gate <- list(max_rhat = 1.01, divergences = 0)   # a fit that misses it is retried
 sampler <- list(chains = 4L, iter_warmup = 1000L, iter_sampling = 1000L,
                 adapt_delta = 0.95, max_treedepth = 10L, seed = forecast_config$seed)
 
@@ -166,16 +166,17 @@ fit_issue_week <- function(week_inputs, model) {
       fit <- tryCatch(model$sample(data = data, chains = sampler$chains, parallel_chains = sampler$chains,
                                    iter_warmup = sampler$iter_warmup * try$thin, iter_sampling = sampler$iter_sampling * try$thin,
                                    thin = try$thin, adapt_delta = try$adapt_delta, max_treedepth = sampler$max_treedepth,
-                                   seed = sampler$seed + crash, init = inits, refresh = 0, show_messages = FALSE),
+                                   seed = sampler$seed + crash, init = inits, refresh = 0, show_messages = FALSE,
+                                   # cmdstanr names its files with R's random numbers, so after a
+                                   # set.seed() two fits in one minute would share (and delete) files
+                                   output_basename = basename(tempfile("checkpoint-"))),
                       error = function(e) NULL)
       chains <- tryCatch(posterior::nchains(fit$draws("prop_forecast")), error = function(e) 0L)
       if (chains == sampler$chains) break
     }
-    divergences <- tryCatch(sum(fit$diagnostic_summary(quiet = TRUE)$num_divergent), error = function(e) NA)
-    max_rhat <- tryCatch(max(fit$summary(NULL, posterior::default_convergence_measures())$rhat, na.rm = TRUE),
-                         error = function(e) NA)
-    if (isTRUE(divergences <= timing_gate$divergences) && isTRUE(max_rhat <= timing_gate$max_rhat) &&
-        chains == sampler$chains) break
+    if (chains < sampler$chains) next
+    diagnostics <- SRJPEmodel::compute_diagnostics(fit, "stan")$fit
+    if (diagnostics$n_divergent <= timing_gate$divergences && isTRUE(diagnostics$max_rhat <= timing_gate$max_rhat)) break
   }
   if (chains < sampler$chains) stop(week_inputs$trib[1], " model week ", week, ": ", chains, " of ",
                                     sampler$chains, " chains finished after every retry")
@@ -183,8 +184,9 @@ fit_issue_week <- function(week_inputs, model) {
        draws = as.numeric(fit$draws("prop_forecast", format = "draws_matrix")[, 1]),
        diagnostics = tibble(trib = week_inputs$trib[1], model_week = week, n_years = nrow(week_inputs),
                             n_censored = sum(week_inputs$cens != 0), adapt_delta = try$adapt_delta,
-                            censoring_clipped = try$clip, thin = try$thin, chains = chains, max_rhat = max_rhat,
-                            divergences = divergences))
+                            censoring_clipped = try$clip, thin = try$thin, chains = chains, max_rhat = diagnostics$max_rhat,
+                            divergences = diagnostics$n_divergent,
+                            select(diagnostics, min_ess_per_chain, n_max_treedepth, min_ebfmi, pass, flag_reasons)))
 }
 
 # ── Timing curves ───────────────────────────────────────────────────────────
