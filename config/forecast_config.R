@@ -48,9 +48,11 @@ forecast_config <- list(
   # integrated-trap-model (3b3614f); it is not on this branch.
   #
   # Forecast dates (month-day) and the last Julian week of trap data each one
-  # uses (the week that ended 8 days earlier)
+  # uses (the week that ended 8 days earlier). December dates fall in
+  # run_year - 1 (e.g. 2026-12-17 for run_year 2027).
   schedule = tibble::tribble(
     ~month_day , ~data_week ,
+    "12-17"    , 49L        ,
     "01-15"    ,  1L        ,
     "02-19"    ,  6L        ,
     "03-19"    , 10L        ,
