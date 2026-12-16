@@ -44,6 +44,7 @@ library(rstan)
 library(cmdstanr)
 
 source(here("scripts", "preseason", "survival", "refit", "02_get_data.R"))
+source(here("config", "forecast_config.R")) # seed
 source(here("scripts", "gdrive_functions.R")) # gd_write_rds(), gd_path(), gd_file_name()
 
 # Settings (as in 06) -----------------------------------------------------------------
@@ -52,7 +53,7 @@ nchains <- 4
 nwarmup <- 2000
 nsamp <- 2000
 adapt_delta <- 0.99
-seed <- 123
+seed <- forecast_config$seed
 
 release_distance_km <- c(Battle = 300.443064082, RBDD = 240.3631)
 inv_logit <- function(x) exp(x) / (1 + exp(x))

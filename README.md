@@ -12,15 +12,15 @@ Other SRJPE repositories (stock-recruit, in-season, survival, PLAD, and other br
 
 The preseason fits below are the ones every WY 2027 forecast uses. Do not rerun `scripts/preseason/run_preseason_models.R` for WY 2027: a rerun writes new fits and draws over these. `past_btspasx_dir` in `config/forecast_config.R` points to the BT-SPAS-X run below.
 
-- **Data:** [SRJPEdata v2.0.0](https://github.com/SRJPE/SRJPEdata/tree/v2.0.0) (commit `35f3a99`), with PLAD's June 2026 release (`data/plad/`). BT-SPAS-X ran on [SRJPEmodel](https://github.com/SRJPE/SRJPEmodel) commit `5b6233b`; stock-recruit and in-season on CmdStan 2.40.0.
+- **Data:** [SRJPEdata v2.1.0](https://github.com/SRJPE/SRJPEdata/tree/8deb437) (commit `8deb437`), with PLAD's June 2026 release (`data/plad/`). BT-SPAS-X ran on [SRJPEmodel](https://github.com/SRJPE/SRJPEmodel) commit `86fae08`, with rstan 2.39.1 and StanHeaders 2.39.2; stock-recruit and in-season on CmdStan 2.40.0. Every fit uses the one seed in `config/forecast_config.R` (`seed = 123`).
 - **Fits:** stored as `.rds` on the model output Google Drive, `jpe-model-output-storage/0.0.0/`, in the folder listed for each model. They are not in git.
 - **Draws:** the posterior draws the forecast reads are `.csv` files in git.
 
 | Model | Run on | Fits (Google Drive, `jpe-model-output-storage/0.0.0/`) | Draws (CSVs stored in this repository) | Committed |
 |---|---|---|---|---|
-| BT-SPAS-X pCap and abundance fit to historical data | 2026-12-09 | `preseason-btspasx/12092026-btspasx-*.rds` | Abundance: `data/btspasx/abundance_run_2026-12-09/`. Has one `.csv.gz` per site and run year and are listed in `fit_index.csv`. pCap prior: `data/btspasx/pcap_run_2026-12-09/kl_pcap_prior.csv`. Summaries: `data/btspasx/btspasx_{annual or weekly}_2026-12-09.csv` | `7feb9ce`, `f8b1459` |
-| Stock-recruit | 2026-12-10 | `stockrecruit/12102026-stockrecruit-*.rds` | `data/stockrecruit/stock_recruit_draws.csv`; the model used for each tributary is in `stock_recruit_fits.csv`. Juvenile estimates it was fit to (BT-SPAS-X 2026-12-09 × PLAD): `data/stockrecruit/juvenile_estimates/` | `e1b0113` |
-| In-season timing (checkpoint) | 2026-12-10 | `inseason/12102026-inseason-checkpoint-2027-*.rds` | `data/inseason/checkpoint_draws_2027.csv.gz`. Joined into the timing curves the forecast reads: `data/inseason/timing_2027.csv.gz` | `e1b0113` |
+| BT-SPAS-X pCap and abundance fit to historical data | 2026-12-15 | `preseason-btspasx/12152026-btspasx-*.rds` | Abundance: `data/btspasx/abundance_run_2026-12-15/`. Has one `.csv.gz` per site and run year and are listed in `fit_index.csv`. Diagnostics: `fit_index.csv` (per fit), `parameter_diagnostics.csv`, and `data/btspasx/pcap_run_2026-12-15/pcap_diagnostics.csv`. pCap prior: `data/btspasx/pcap_run_2026-12-15/kl_pcap_prior.csv`. Summaries: `data/btspasx/btspasx_{annual or weekly}_2026-12-15.csv` | `c9e61a9` |
+| Stock-recruit | 2026-12-15 | `stockrecruit/12152026-stockrecruit-*.rds` | `data/stockrecruit/stock_recruit_draws.csv`; the model used for each tributary is in `stock_recruit_fits.csv`. Juvenile estimates it was fit to (BT-SPAS-X 2026-12-15 × PLAD): `data/stockrecruit/juvenile_estimates/` | `0ba64c4` |
+| In-season timing (checkpoint) | 2026-12-15 | `inseason/12152026-inseason-checkpoint-2027-*.rds` | `data/inseason/checkpoint_draws_2027.csv.gz`. Joined into the timing curves the forecast reads: `data/inseason/timing_2027.csv.gz` | `0ba64c4` |
 | Survival and travel time | Not rerun: Bill Pine's fits, delivered 2026-11-19 (SRJPEdata 1.1.0) | `survivaltt/` (`.Rdata`, as delivered) | `data/survival/survival_pars.csv.gz`, `travel_time_pars.csv.gz`, `lorenzen_pars.csv.gz` | |
 
 ## V1: the WY 2027 modeling suite
