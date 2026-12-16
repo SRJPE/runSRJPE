@@ -1,0 +1,8 @@
+trib,seasons,first_season,last_season,traps,max_rhat,divergences,weeks_retried,draws,run_year,btspasx_run,plad_dir,srjpedata,runsrjpe_commit,written
+ucc,22,2004,2026,ucc,1.0051828546164925,0,1,4000,2027,abundance_run_2026-12-09,data/plad,2.0.0,f8b1459,2026-12-10 12:59
+ubc,26,1999,2026,ubc,1.0044476129218134,0,0,4000,2027,abundance_run_2026-12-09,data/plad,2.0.0,f8b1459,2026-12-10 12:59
+mill creek,14,1996,2026,mill creek,1.0094550405963576,0,1,4000,2027,abundance_run_2026-12-09,data/plad,2.0.0,f8b1459,2026-12-10 12:59
+deer creek,12,1996,2026,deer creek,1.009539813355475,0,1,4000,2027,abundance_run_2026-12-09,data/plad,2.0.0,f8b1459,2026-12-10 12:59
+butte creek,22,1996,2026,okie dam,1.005423703468106,0,1,4000,2027,abundance_run_2026-12-09,data/plad,2.0.0,f8b1459,2026-12-10 12:59
+hallwood,13,2000,2026,hallwood,1.004329114299423,0,0,4000,2027,abundance_run_2026-12-09,data/plad,2.0.0,f8b1459,2026-12-10 12:59
+lfc,25,1998,2026,eye riffle;steep riffle;gateway riffle,1.0073663908357484,0,0,4000,2027,abundance_run_2026-12-09,data/plad,2.0.0,f8b1459,2026-12-10 12:59

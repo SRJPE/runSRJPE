@@ -9,6 +9,6 @@ Run once before the season from the repo root after the `all_history` BT-SPAS-X 
 | Step | What | Writes (`data/stockrecruit/`) |
 |---|---|---|
 | `01_prepare_juvenile_estimates.R` | Annual spring-run juveniles by site and brood year: BT-SPAS-X × PLAD draws, summed over the season | `juvenile_estimates/juv_estimates.csv` and QA files |
-| `02_fit_stock_recruit.R` | Pairs juveniles with `SRJPEdata::annual_adult` spawners (the config's adult series) and fits each tributary's model, escalating the sampler until clean (R-hat ≤ 1.01, ESS ≥ 100 per chain, no divergences, E-BFMI ≥ 0.3, no treedepth hits) | `stock_recruit_draws.csv`, `stock_recruit_fits.csv`, `stock_recruit_diagnostics.csv`, `stock_recruit_data.csv` |
+| `02_fit_stock_recruit.R` | Pairs juveniles with `SRJPEdata::annual_adult` spawners (the config's adult series) and fits each tributary's model, escalating the sampler until clean (R-hat ≤ 1.01, ESS ≥ 100 per chain, no divergences, E-BFMI ≥ 0.3, no treedepth hits); a series that never gets a clean fit is flagged (`pass`, `flag_reasons` in `stock_recruit_fits.csv`), not stopped | `stock_recruit_draws.csv`, `stock_recruit_fits.csv`, `stock_recruit_diagnostics.csv`, `stock_recruit_data.csv` |
 
 Functions are in `stock_recruit_functions.R`. Step 01 reproduces the stock-recruit repository's juvenile estimates exactly from the same BT-SPAS-X run and PLAD release except that `muJuv` is in fish whereas previous work was in thousands of fish.

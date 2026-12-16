@@ -40,7 +40,9 @@ forecast_config <- list(
     "lfc"         , "Feather"  , "feather river" , "broodstock_tag"    ,
   ),
 
-  # Seed for reproducibility (stock-recruit prior and Stan fits)
+  # The one seed for every random process in this repository: R's random
+  # numbers, Stan and WinBUGS. Where several fits or draws must differ from each
+  # other, a script adds a fixed offset to it (e.g. the model week).
   seed = 123,
 
   # ── Forecast schedule and settings ───────────────────────────────────────────

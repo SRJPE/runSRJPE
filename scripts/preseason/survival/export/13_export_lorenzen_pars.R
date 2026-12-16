@@ -40,12 +40,13 @@
 
 library(tidyverse)
 library(here)
+source(here("config", "forecast_config.R")) # seed
 
 g1_file   <- here("results", "survival", "fit_CWT_gamma_G1.Rdata")
 pars_file <- here("results", "survival", "survival_export", "survival_pars.csv.gz")
 out_file  <- here("results", "survival", "survival_export", "lorenzen_pars.csv.gz")
 L_ref <- 70
-seed  <- 20261118
+seed  <- forecast_config$seed
 
 stopifnot("Copy fit_CWT_gamma_G1.Rdata from the thumb drive (cwt_gamma/results/) into results/" =
             file.exists(g1_file),

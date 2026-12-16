@@ -1,0 +1,211 @@
+trib,model_week,n_years,n_censored,adapt_delta,censoring_clipped,thin,chains,max_rhat,divergences,drive_file
+butte creek,10,22,20,0.99,FALSE,1,4,1.0042376889263747,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,11,22,17,0.95,FALSE,1,4,1.0024005226613868,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,12,22,15,0.95,FALSE,1,4,1.0021077891186188,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,13,22,12,0.95,FALSE,1,4,1.0007724240115676,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,14,22,5,0.95,FALSE,1,4,1.0024591381978738,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,15,22,3,0.95,FALSE,1,4,1.0022786875843144,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,16,22,1,0.95,FALSE,1,4,1.0015782581362687,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,17,22,1,0.95,FALSE,1,4,1.0024257419897808,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,18,22,1,0.95,FALSE,1,4,1.0032632559807597,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,19,22,0,0.95,FALSE,1,4,1.0024161829814584,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,20,22,0,0.95,FALSE,1,4,1.0026981336031864,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,21,22,0,0.95,FALSE,1,4,1.0022490031545335,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,22,22,0,0.95,FALSE,1,4,1.0038980101523627,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,23,22,0,0.95,FALSE,1,4,1.0023782618459571,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,24,22,0,0.95,FALSE,1,4,1.0006715664619699,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,25,22,0,0.95,FALSE,1,4,1.0023182367630243,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,26,22,0,0.95,FALSE,1,4,1.003293483026394,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,27,22,0,0.95,FALSE,1,4,1.0022373808895086,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,28,22,0,0.95,FALSE,1,4,1.0036462774162482,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,29,22,0,0.95,FALSE,1,4,1.0024969937815174,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,30,22,0,0.95,FALSE,1,4,1.002547083439055,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,31,22,0,0.95,FALSE,1,4,1.003468500421204,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,32,22,0,0.95,FALSE,1,4,1.005423703468106,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,33,22,0,0.95,FALSE,1,4,1.000198759958854,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,34,22,0,0.95,FALSE,1,4,1.0031026603777087,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,35,22,0,0.95,FALSE,1,4,1.0041485927418126,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,36,22,0,0.95,FALSE,1,4,1.0031630081253873,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,37,22,2,0.95,FALSE,1,4,1.0008265007467283,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,38,22,2,0.95,FALSE,1,4,1.0031402195939485,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+butte creek,39,22,6,0.95,FALSE,1,4,1.0025953688032894,0,12102026-inseason-checkpoint-2027-butte_creek-butte_creek-v0.0.0.rds
+deer creek,10,12,10,0.99,FALSE,1,4,1.0048479747625805,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,11,12,8,0.95,FALSE,1,4,1.006514842166523,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,12,12,6,0.95,FALSE,1,4,1.0020820554028962,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,13,12,5,0.95,FALSE,1,4,1.0023897922533442,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,14,12,4,0.95,FALSE,1,4,1.0046910443929844,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,15,12,2,0.95,FALSE,1,4,1.0032814289617138,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,16,12,0,0.95,FALSE,1,4,1.002847930422713,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,17,12,0,0.95,FALSE,1,4,1.0036139921973646,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,18,12,0,0.95,FALSE,1,4,1.0034441769626998,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,19,12,0,0.95,FALSE,1,4,1.0069609781212747,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,20,12,0,0.95,FALSE,1,4,1.0064700551371322,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,21,12,0,0.95,FALSE,1,4,1.0043759414427593,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,22,12,0,0.95,FALSE,1,4,1.0035828460081002,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,23,12,0,0.95,FALSE,1,4,1.0030054228289202,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,24,12,0,0.95,FALSE,1,4,1.0067646845384266,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,25,12,0,0.95,FALSE,1,4,1.0068910817305718,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,26,12,0,0.95,FALSE,1,4,1.005003867334271,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,27,12,0,0.95,FALSE,1,4,1.0030513205882021,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,28,12,0,0.95,FALSE,1,4,1.0040405989423118,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,29,12,0,0.95,FALSE,1,4,1.0064982809254386,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,30,12,0,0.95,FALSE,1,4,1.0041439792223288,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,31,12,0,0.95,FALSE,1,4,1.0023912191441036,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,32,12,0,0.95,FALSE,1,4,1.0041566995362983,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,33,12,0,0.95,FALSE,1,4,1.009539813355475,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,34,12,0,0.95,FALSE,1,4,1.0043006000574037,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,35,12,0,0.95,FALSE,1,4,1.0046333847966564,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,36,12,0,0.95,FALSE,1,4,1.0044603392186147,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,37,12,0,0.95,FALSE,1,4,1.0051812218960272,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,38,12,0,0.95,FALSE,1,4,1.0050214264818451,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+deer creek,39,12,0,0.95,FALSE,1,4,1.0045330783005124,0,12102026-inseason-checkpoint-2027-deer_creek-deer_creek-v0.0.0.rds
+hallwood,10,13,13,0.95,FALSE,1,4,1.0035878790262946,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,11,13,8,0.95,FALSE,1,4,1.0020599863661162,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,12,13,2,0.95,FALSE,1,4,1.0023513668157114,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,13,13,1,0.95,FALSE,1,4,1.0019434934053357,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,14,13,0,0.95,FALSE,1,4,1.0015735113804876,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,15,13,0,0.95,FALSE,1,4,1.0022400912423166,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,16,13,0,0.95,FALSE,1,4,1.004329114299423,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,17,13,0,0.95,FALSE,1,4,1.0028770300018037,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,18,13,0,0.95,FALSE,1,4,1.0038062147511384,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,19,13,0,0.95,FALSE,1,4,1.0019405610125185,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,20,13,0,0.95,FALSE,1,4,1.0025341905136784,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,21,13,0,0.95,FALSE,1,4,1.0036762509256127,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,22,13,0,0.95,FALSE,1,4,1.0029220610971568,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,23,13,0,0.95,FALSE,1,4,1.0032435642160342,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,24,13,0,0.95,FALSE,1,4,1.0016893110192138,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,25,13,0,0.95,FALSE,1,4,1.0017619062006515,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,26,13,0,0.95,FALSE,1,4,1.0024447844239481,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,27,13,0,0.95,FALSE,1,4,1.00333859362918,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,28,13,0,0.95,FALSE,1,4,1.0024294330944805,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,29,13,0,0.95,FALSE,1,4,1.0019805278052565,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,30,13,0,0.95,FALSE,1,4,1.0011268918794949,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,31,13,0,0.95,FALSE,1,4,1.003045097222564,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,32,13,0,0.95,FALSE,1,4,1.0016112466755798,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,33,13,0,0.95,FALSE,1,4,1.0023355383308394,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,34,13,0,0.95,FALSE,1,4,1.0012860764677733,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,35,13,0,0.95,FALSE,1,4,1.0023010987641698,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,36,13,0,0.95,FALSE,1,4,1.0013846257000418,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,37,13,0,0.95,FALSE,1,4,1.001637329222017,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,38,13,3,0.95,FALSE,1,4,1.0025462708491164,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+hallwood,39,13,5,0.95,FALSE,1,4,1.0009007775467735,0,12102026-inseason-checkpoint-2027-yuba_river-hallwood-v0.0.0.rds
+lfc,10,25,23,0.95,FALSE,1,4,1.0050060165385388,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,11,25,16,0.95,FALSE,1,4,1.0073663908357484,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,12,25,9,0.95,FALSE,1,4,1.0038160218452707,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,13,25,2,0.95,FALSE,1,4,1.0011185497532833,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,14,25,0,0.95,FALSE,1,4,1.0044047238339022,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,15,25,0,0.95,FALSE,1,4,1.0035171487558514,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,16,25,0,0.95,FALSE,1,4,1.0035236470082036,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,17,25,0,0.95,FALSE,1,4,1.00246450609623,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,18,25,0,0.95,FALSE,1,4,1.0020525319809916,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,19,25,0,0.95,FALSE,1,4,1.0031381282248208,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,20,25,0,0.95,FALSE,1,4,1.002197502209222,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,21,25,0,0.95,FALSE,1,4,1.0023927331465825,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,22,25,0,0.95,FALSE,1,4,1.0005173459899526,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,23,25,0,0.95,FALSE,1,4,1.0025932819118126,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,24,25,0,0.95,FALSE,1,4,1.0027992679402564,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,25,25,0,0.95,FALSE,1,4,1.0018791008710008,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,26,25,0,0.95,FALSE,1,4,1.001255958885878,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,27,25,0,0.95,FALSE,1,4,1.0015927382397833,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,28,25,0,0.95,FALSE,1,4,1.001313227623235,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,29,25,0,0.95,FALSE,1,4,1.0021072547069212,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,30,25,0,0.95,FALSE,1,4,1.0037587150837959,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,31,25,0,0.95,FALSE,1,4,1.0037458375722044,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,32,25,3,0.95,FALSE,1,4,1.001997336521334,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,33,25,5,0.95,FALSE,1,4,1.001310214708406,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,34,25,7,0.95,FALSE,1,4,1.00154146578778,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,35,25,8,0.95,FALSE,1,4,1.001418798488892,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,36,25,8,0.95,FALSE,1,4,1.0013930702624478,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,37,25,9,0.95,FALSE,1,4,1.0029023522145464,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,38,25,13,0.95,FALSE,1,4,1.003711214450925,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+lfc,39,25,22,0.95,FALSE,1,4,1.002255233796044,0,12102026-inseason-checkpoint-2027-feather_river-lfc-v0.0.0.rds
+mill creek,10,14,9,0.95,FALSE,1,4,1.009445472551884,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,11,14,8,0.99,FALSE,1,4,1.003195699274007,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,12,14,7,0.95,FALSE,1,4,1.002793283651174,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,13,14,6,0.95,FALSE,1,4,1.0014288698420581,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,14,14,5,0.95,FALSE,1,4,1.0009751046271012,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,15,14,3,0.95,FALSE,1,4,1.0027194972854558,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,16,14,2,0.95,FALSE,1,4,1.0033625943227296,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,17,14,1,0.95,FALSE,1,4,1.0015577944090097,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,18,14,0,0.95,FALSE,1,4,1.0019076105665368,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,19,14,0,0.95,FALSE,1,4,1.0031384146661808,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,20,14,0,0.95,FALSE,1,4,1.007023770270678,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,21,14,0,0.95,FALSE,1,4,1.0094550405963576,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,22,14,0,0.95,FALSE,1,4,1.0068978767621783,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,23,14,0,0.95,FALSE,1,4,1.0069066048331596,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,24,14,0,0.95,FALSE,1,4,1.0051419535337263,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,25,14,0,0.95,FALSE,1,4,1.0039261665335375,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,26,14,0,0.95,FALSE,1,4,1.0067437677043978,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,27,14,0,0.95,FALSE,1,4,1.006829493398941,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,28,14,0,0.95,FALSE,1,4,1.0049977847021736,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,29,14,0,0.95,FALSE,1,4,1.0015506372925562,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,30,14,0,0.95,FALSE,1,4,1.0046631397711427,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,31,14,0,0.95,FALSE,1,4,1.0086691740868332,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,32,14,0,0.95,FALSE,1,4,1.0012071635839475,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,33,14,0,0.95,FALSE,1,4,1.0037022572734902,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,34,14,0,0.95,FALSE,1,4,1.0022131806038113,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,35,14,0,0.95,FALSE,1,4,1.0054205910652303,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,36,14,0,0.95,FALSE,1,4,1.003200766932672,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,37,14,0,0.95,FALSE,1,4,1.0022510088814693,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,38,14,0,0.95,FALSE,1,4,1.004834351614775,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+mill creek,39,14,3,0.95,FALSE,1,4,1.0022036375053265,0,12102026-inseason-checkpoint-2027-mill_creek-mill_creek-v0.0.0.rds
+ubc,10,26,19,0.95,FALSE,1,4,1.001624428678667,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,11,26,13,0.95,FALSE,1,4,1.002823059365956,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,12,26,5,0.95,FALSE,1,4,1.0025681423910218,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,13,26,2,0.95,FALSE,1,4,1.0026277590536636,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,14,26,1,0.95,FALSE,1,4,1.0037482601455023,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,15,26,0,0.95,FALSE,1,4,1.002087044902654,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,16,26,0,0.95,FALSE,1,4,1.0044356625093072,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,17,26,0,0.95,FALSE,1,4,1.0038463397582362,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,18,26,0,0.95,FALSE,1,4,1.0013079165958998,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,19,26,0,0.95,FALSE,1,4,1.0031730831539225,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,20,26,0,0.95,FALSE,1,4,1.0008601285991197,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,21,26,0,0.95,FALSE,1,4,1.0028811830187616,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,22,26,0,0.95,FALSE,1,4,1.0044476129218134,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,23,26,0,0.95,FALSE,1,4,1.0010123868286334,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,24,26,0,0.95,FALSE,1,4,1.0024772924910739,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,25,26,0,0.95,FALSE,1,4,1.0033054363567897,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,26,26,0,0.95,FALSE,1,4,1.0032091872211568,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,27,26,0,0.95,FALSE,1,4,1.0020005822666174,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,28,26,0,0.95,FALSE,1,4,1.0012787793219322,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,29,26,0,0.95,FALSE,1,4,1.002956023404916,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,30,26,0,0.95,FALSE,1,4,1.0019512824941297,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,31,26,0,0.95,FALSE,1,4,1.001144779446441,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,32,26,1,0.95,FALSE,1,4,1.0017125477628173,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,33,26,1,0.95,FALSE,1,4,1.004443121253902,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,34,26,1,0.95,FALSE,1,4,1.0016121341412296,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,35,26,1,0.95,FALSE,1,4,1.0026384646084754,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,36,26,1,0.95,FALSE,1,4,1.0025234651158976,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,37,26,3,0.95,FALSE,1,4,1.0021662802288909,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,38,26,4,0.95,FALSE,1,4,1.0032336987510428,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ubc,39,26,8,0.95,FALSE,1,4,1.0004588275003128,0,12102026-inseason-checkpoint-2027-battle_creek-ubc-v0.0.0.rds
+ucc,10,22,8,0.95,FALSE,1,4,1.0023090154049326,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,11,22,4,0.95,FALSE,1,4,1.001119823193541,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,12,22,0,0.95,FALSE,1,4,1.0031734336915976,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,13,22,0,0.95,FALSE,1,4,1.0020689793409545,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,14,22,0,0.95,FALSE,1,4,1.0009246734594188,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,15,22,0,0.95,FALSE,1,4,1.0020025204496879,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,16,22,0,0.95,FALSE,1,4,1.0027167243417006,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,17,22,0,0.95,FALSE,1,4,1.001542680464265,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,18,22,0,0.95,FALSE,1,4,1.0022906583767415,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,19,22,0,0.95,FALSE,1,4,1.0022741766475651,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,20,22,0,0.95,FALSE,1,4,1.0022257228145282,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,21,22,0,0.95,FALSE,1,4,1.0028156254394844,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,22,22,0,0.95,FALSE,1,4,1.0015773629961504,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,23,22,0,0.95,FALSE,1,4,1.003739556720306,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,24,22,0,0.95,FALSE,1,4,1.002880709463041,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,25,22,1,0.95,FALSE,1,4,1.0025373846414056,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,26,22,1,0.95,FALSE,1,4,1.0019984477232051,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,27,22,1,0.95,FALSE,1,4,1.0018320756569623,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,28,22,2,0.95,FALSE,1,4,1.0023295609827376,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,29,22,2,0.95,FALSE,1,4,1.0028020274407343,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,30,22,3,0.95,FALSE,1,4,1.0025973272867095,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,31,22,4,0.95,FALSE,1,4,1.003484553282945,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,32,22,4,0.95,FALSE,1,4,1.0022133579529062,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,33,22,4,0.95,FALSE,1,4,1.0043359306245698,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,34,22,4,0.95,FALSE,1,4,1.0017243541828256,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,35,22,5,0.95,FALSE,1,4,1.0047601956674699,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,36,22,8,0.95,FALSE,1,4,1.0043386052882493,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,37,22,11,0.95,FALSE,1,4,1.0019897424556616,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,38,22,14,0.99,FALSE,1,4,1.004680288538825,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
+ucc,39,22,20,0.95,FALSE,1,4,1.0051828546164925,0,12102026-inseason-checkpoint-2027-clear_creek-ucc-v0.0.0.rds
