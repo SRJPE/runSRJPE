@@ -44,13 +44,14 @@ library(rstan)
 library(cmdstanr)
 
 source(here("scripts", "preseason", "survival", "refit", "02_get_data.R"))
+source(here("config", "forecast_config.R")) # seed
 source(here("scripts", "gdrive_functions.R")) # gd_write_rds(), gd_path(), gd_file_name()
 
 nchains <- 4
 nwarmup <- 1000
 nsamp <- 1000
 adapt_delta <- 0.95
-seed <- 123
+seed <- forecast_config$seed
 L_r <- 70                       # reference length (mm)
 c_prior <- c(mu = 1, sd = 0.25) # Lorenzen exponent, about 0.5 to 1.5
 use_offset <- 1L

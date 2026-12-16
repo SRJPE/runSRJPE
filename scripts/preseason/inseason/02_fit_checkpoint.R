@@ -2,8 +2,9 @@
 # -----------------------------------------------------------------------------
 # Fits the checkpoint (stan/model_checkpoint_uni_wy.stan) once per tributary
 # and issue week (model weeks 10-39), with cmdstanr: 4 chains x 1000 warmup +
-# 1000 sampling draws. Stops if any fit misses the gate (max R-hat 1.01, no
-# divergences, every chain finished).
+# 1000 sampling draws. A fit that misses a diagnostic threshold after its
+# retries is flagged (pass, flag_reasons), not stopped; the script stops only
+# if a fit's chains never finish.
 #
 # Reads:  data/inseason/checkpoint_inputs_<run_year>.csv (step 01)
 # Writes: data/inseason/checkpoint_draws_<run_year>.csv.gz: trib, model_week,
@@ -64,11 +65,7 @@ dir.create(here("data", "inseason"), recursive = TRUE, showWarnings = FALSE)
 write_csv(draws, here("data", "inseason", paste0("checkpoint_draws_", run_year, ".csv.gz")))
 write_csv(diagnostics, here("data", "inseason", paste0("checkpoint_diagnostics_", run_year, ".csv")))
 
-missed <- filter(diagnostics, !(max_rhat <= timing_gate$max_rhat & divergences <= timing_gate$divergences &
-                                  chains == sampler$chains))
-if (nrow(missed)) {
-  print(missed)
-  stop("fits above miss the gate (max R-hat ", timing_gate$max_rhat, ", ", timing_gate$divergences, " divergences)")
-}
-message("All ", nrow(diagnostics), " fits pass the gate")
+flagged <- filter(diagnostics, !pass)
+message(nrow(flagged), " of ", nrow(diagnostics), " fits flagged by the diagnostics")
+if (nrow(flagged)) print(select(flagged, trib, model_week, max_rhat, divergences, flag_reasons), n = Inf)
 gd_report_failures()

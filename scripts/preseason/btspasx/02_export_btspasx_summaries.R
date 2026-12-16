@@ -14,7 +14,8 @@
 # All runs, not spring run: the spring-run share (PLAD) is applied downstream. Weeks are Julian weeks (week k = days 7(k-1)+1 to 7k).
 #
 #   "C:\Program Files\R\R-4.5.2\bin\Rscript.exe" scripts/preseason/btspasx/02_export_btspasx_summaries.R [fit folder]
-#   default: data/btspasx/abundance_run_2026-11-05
+#   default: forecast_config$past_btspasx_dir, the all-history run folder
+#   01_fit_btspasx.R writes (data/btspasx/abundance_run_<date>/)
 # -----------------------------------------------------------------------------
 
 suppressPackageStartupMessages({
@@ -22,13 +23,18 @@ suppressPackageStartupMessages({
   library(dplyr)
   library(readr)
 })
+source(here("config", "forecast_config.R"))   # past_btspasx_dir
 source(here("scripts", "shared_functions.R")) # read_btspasx_draws()
 
+# The fit folder: a command-line argument, else the all-history run the config
+# names (run_preseason_models.R stops after 01_fit_btspasx.R until
+# past_btspasx_dir is that run's abundance_run_<date>/ folder)
 fit_dir <- commandArgs(trailingOnly = TRUE)[1]
-# INPUT CHECK (2026-11-19): the default folder abundance_run_2026-11-05/ is not
-# on disk. Pass the folder from your new 01_fit_btspasx.R run, or update this
-# default.
-if (is.na(fit_dir)) fit_dir <- here("data", "btspasx", "abundance_run_2026-11-05")
+if (is.na(fit_dir)) fit_dir <- forecast_config$past_btspasx_dir
+if (!file.exists(file.path(fit_dir, "fit_index.csv"))) {
+  stop("No fit_index.csv in ", fit_dir, ". Set past_btspasx_dir in config/forecast_config.R ",
+       "to the abundance_run_<date>/ folder 01_fit_btspasx.R wrote.", call. = FALSE)
+}
 run <- sub("^abundance_run_", "", basename(fit_dir))
 index <- read_csv(file.path(fit_dir, "fit_index.csv"), col_types = cols(.default = "c"))
 
