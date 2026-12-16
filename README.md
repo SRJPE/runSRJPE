@@ -113,8 +113,29 @@ The one input V1 still takes from outside this repository is PLAD's output (the 
 
 ## Setup
 
+- Windows, for WinBUGS (below). Install the Rtools version that matches your R.
 - R 4.4 or later.
-- Packages: `SRJPEdata`, `SRJPEmodel`, `cmdstanr` (with CmdStan), `posterior`, `rstan`, `R2WinBUGS`, `googledrive`, `here`, `tidyverse`. Versions are not pinned (no `renv.lock` yet).
+- Package versions for the December 17, 2026 forecast (there is no `renv.lock` yet):
+
+  | Package | Version |
+  |---|---|
+  | `SRJPEdata` | v2.1.0 (commit `8deb437`) |
+  | `SRJPEmodel` | commit `86fae08` (no release tag) |
+  | `rstan` / `StanHeaders` | 2.39.1 / 2.39.2 |
+  | `cmdstanr` / CmdStan | 0.9.0 / 2.40.0 |
+
+  `tidyverse`, `here`, `brms`, `R2WinBUGS`, `googledrive` and `posterior` are also needed; their versions are not pinned. To install everything (`SRJPEdata` before `SRJPEmodel`, so the pinned version is kept):
+
+  ```r
+  install.packages(c("remotes", "tidyverse", "here", "rstan", "brms",
+                     "R2WinBUGS", "googledrive", "posterior"))
+  install.packages("cmdstanr", repos = c("https://stan-dev.r-universe.dev", getOption("repos")))
+  cmdstanr::install_cmdstan(version = "2.40.0")
+  remotes::install_github("SRJPE/SRJPEdata@v2.1.0")
+  remotes::install_github("SRJPE/SRJPEmodel@86fae08", upgrade = "never")
+  ```
+
+  Update the `SRJPEdata` pin when a later forecast date uses a newer release.
 - Google Drive: requires access to the `jpe-model-output-storage` folder. Add two lines to `~/.Renviron` and restart R:
   - `GDRIVE_EMAIL=<your Google account>`, so `Rscript` runs pick the account without a prompt.
   - `GDRIVE_ROOT_ID=<folder ID>`, the ID of the `jpe-model-output-storage` folder: open the folder in Google Drive and copy the part of its URL after `/folders/`. The scripts find every subfolder from this ID, so a shortcut in "My Drive" is not needed (it is still handy for browsing).
