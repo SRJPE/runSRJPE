@@ -1,0 +1,82 @@
+---
+title: "Fit diagnostics: what is in place and what is left"
+date: 2026-12-16
+format: html
+---
+
+Every submodel refit for WY 2027 is now checked by one function, `SRJPEmodel::compute_diagnostics()`. Plots and the survival model are still to do.
+
+## How model fits are checked
+
+`compute_diagnostics(fit, engine, variables = NULL, thresholds = NULL)` runs after a model is fit. It returns two tables:
+
+- `fit`: a table with one row per fit, containing the worst value of each check, the parameter it came from, `pass`, and `flag_reasons`.
+- `parameters`: a table with one row per screened parameter, with `rhat`, `ess_bulk`, and `ess_tail`.
+
+R-hat and ESS come from the `posterior` package for every engine, so WinBUGS and Stan fits are scored the same way.
+
+| Check | Stan | WinBUGS |
+|---|---|---|
+| Max R-hat | 1.01 | 1.05 |
+| Min ESS per chain, bulk and tail | 100 | 100 |
+| Divergences | 0 | not applicable |
+| Max-treedepth hits | 0 | not applicable |
+| Min E-BFMI | 0.3 | not applicable |
+
+WinBUGS gets a looser R-hat because its chains mix more slowly than Stan's. Sources for R-hat thresholds, from strictest to loosest:
+
+- **1.01 (used for Stan):** [Vehtari et al. 2021](https://doi.org/10.1214/20-BA1221), which introduced the rank-normalized R-hat used here, and [Gelman et al. 2020](https://arxiv.org/abs/2011.01808), *Bayesian workflow*.
+- **1.05 (used for WinBUGS):** the [rstan documentation](https://mc-stan.org/rstan/reference/Rhat.html) and [Mimnagh et al. 2022](https://doi.org/10.1007/s10651-022-00542-7), N-mixture models fit in JAGS.
+- **1.1 (not used, too loose):** [Gelman et al. 2013](http://www.stat.columbia.edu/~gelman/book/), *Bayesian Data Analysis*, 3rd ed., section 11.4; [Brooks and Gelman 1998](https://doi.org/10.1080/10618600.1998.10474787); and [Walden and Som 2026](https://doi.org/10.1093/najfmt/vqag005), rotary screw trap efficiency models.
+
+**If a fit misses a threshold, it is flagged but the model fitting process does not stop.** The run will complete and a person will review the flags and decide whether the fit can be used.
+
+## How diagnostics are computed in the codebase
+
+| Submodel | Parameters screened | If a fit misses | Saved in |
+|---|---|---|---|
+| BT-SPAS-X capture probability (3 rstan fits) | all | flagged | `data/btspasx/pcap_run_<date>/pcap_diagnostics.csv` |
+| BT-SPAS-X abundance (WinBUGS) | `Ntot`, `N`, `lt_pCap_U`, `sd.N`, `sd.Ne`, `Usp` | flagged | `data/btspasx/abundance_run_<date>/`: `fit_index.csv` (by fit), `parameter_diagnostics.csv` (by parameter) |
+| Stock-recruit (cmdstanr) | all | refit with stricter sampler settings, up to 4 tiers, then flagged | `data/stockrecruit/`: `stock_recruit_diagnostics.csv` (every tier tried), `stock_recruit_fits.csv` (the fit used) |
+| In-season timing (cmdstanr) | all | refit if R-hat or divergences miss, then flagged. ESS, treedepth and E-BFMI flag only | `data/inseason/checkpoint_diagnostics_<year>.csv` |
+| JPE forecast (cmdstanr) | all | flagged | the run's results folder: `fit_diagnostics.csv` (by scenario), `diagnostics.csv` (by chain), `run_metadata.json` |
+| Survival and travel time | not checked with this function | | The refit scripts print or save their own R-hat and ESS |
+
+Every fit also uses the one seed in `config/forecast_config.R`.
+
+## Results: WY 2027 preseason run (2026-12-15)
+
+| Submodel | Fits flagged | Why |
+|---|---|---|
+| Capture probability | 3 of 3 | All sites: 134 divergences in 15,000 draws. Tisdale: 39 divergences. Knights Landing: R-hat 1.024, ESS 78 per chain |
+| Abundance | 197 of 225 | ESS in all 197; R-hat also in 101 |
+| Stock-recruit | 0 of 7 | 4 of the 7 needed the second sampler tier |
+| In-season timing | 0 of 210 | |
+
+**Most abundance flags do not come from the season totals.** The share of each parameter's values that miss a threshold:
+
+| Abundance parameter | R-hat above 1.05 | ESS below 100 per chain |
+|---|---|---|
+| Season total (`Ntot`) | 1 of 225 | 9 of 225 |
+| Weekly abundance (`N`), weeks with catch | 2% | 5% |
+| Weekly abundance (`N`), weeks without catch | 25% | 66% |
+| Spline (`Usp`) | 15% | 45% |
+| Capture probability (`lt_pCap_U`) | 0% | 0% |
+
+- **Weakest totals:** lower Clear Creek 2020 (R-hat 1.07, ESS 12 per chain) and Sunset Pumps 2009 (ESS 18 per chain).
+- **Weeks without catch can still matter.** Eye Riffle 2024 has no catch in weeks 45-48. The long upper tail of those weeks moved the Feather River's mean juvenile estimate for brood year 2023 by 29% between the 12-09 and 12-15 runs, and the median by 5%.
+
+## Next steps
+
+1. **Abundance run length.** Currently, the abundance model fits use 3 chains of 2,000 iterations, 500 burn-in, thinned by 2: 750 draws per chain. The median fit's lowest ESS is 22 per chain, so reaching 100 would take roughly 5 times the draws. `fit_abundance_model_BUGS()` now takes `n_chains`, `n_iter`, `n_burnin` and `n_thin`. A good next step would be to test extending the iterations on some of the site-year combinations with the most flags.
+2. **Capture probability divergences.** Refit all sites and Tisdale with a higher `adapt_delta`, and compare capture probability with the current fits. This would need a new argument in `fit_pCap_model()`.
+3. **Survival.** Run `compute_diagnostics()` once on the fits in use, and commit the tables to `data/survival/`.
+4. **Flags in the forecast.** `run_metadata.json` records flags for the JPE fit only. Add the flags of the submodel fits each forecast reads.
+5. **Plots, one PDF per submodel run:**
+    - Scorecard heatmap: fits by checks, colored pass, near the threshold or fail.
+    - Histograms of R-hat and ESS over the screened parameters, with the thresholds marked.
+    - Rank and trace plots of the 6 worst parameters in each flagged fit.
+    - Diagnostics by forecast date, for BT-SPAS-X and the JPE forecast.
+    - Energy and divergence plots, Stan fits only.
+
+Rank, trace, energy and divergence plots need the fit objects, which are on the model output Google Drive. The rest can be made from the saved CSVs, though R-hat and ESS by parameter are saved only for the abundance fits.
