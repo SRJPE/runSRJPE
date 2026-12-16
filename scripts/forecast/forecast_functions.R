@@ -980,7 +980,8 @@ scenario_flows <- function(before, quantiles = scenario_quantiles) {
 # Weekly mean log discharge at the three gauges from the start of the water
 # year; one distance per past year (root mean square difference over gauges and
 # weeks); a Gaussian kernel whose sd is the distance to the analog_k-th
-# nearest year. Returns (water_year, weight), weights summing to one.
+# nearest year. Past years missing a monthly maximum at any gauge are left out.
+# Returns (water_year, weight), weights summing to one.
 analog_year_weights <- function(run_year, as_of) {
   weekly <- SRJPEdata::flow_data |>
     filter(parameter == "flow", statistic == "mean", site_group %in% analog_gauge_groups$site_group, value > 0) |>
@@ -1001,8 +1002,16 @@ analog_year_weights <- function(run_year, as_of) {
   enough <- all(gauges %in% this_year$gauge) && all(count(this_year, gauge)$n >= analog_min_cover * n_weeks)
   if (!enough) stop("analog_year_weights(): water year ", run_year, " is short of weekly discharge through ", as_of)
 
+  # only past years with every month's maximum at every gauge: season_flows()
+  # needs them all (e.g. Knights Landing has none for February 1993)
+  complete_years <- monthly_max_flow() |>
+    filter(is.finite(q)) |>
+    count(water_year) |>
+    filter(n == length(season_months) * n_distinct(gauge_series)) |>
+    pull(water_year)
+
   to_date |>
-    filter(water_year %in% analog_first_year:(run_year - 1)) |>
+    filter(water_year %in% intersect(analog_first_year:(run_year - 1), complete_years)) |>
     inner_join(select(this_year, gauge, wy_week, now = log_flow), by = c("gauge", "wy_week")) |>
     group_by(water_year) |>
     filter(n_distinct(gauge) == length(gauges), all(table(gauge) >= analog_min_cover * n_weeks)) |>
