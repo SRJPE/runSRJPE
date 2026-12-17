@@ -1,0 +1,4 @@
+pcap_fit,engine,n_chains,n_draws_per_chain,n_variables,max_rhat,rhat_variable,min_ess_bulk,min_ess_tail,min_ess_per_chain,ess_variable,n_divergent,n_max_treedepth,min_ebfmi,pass,flag_reasons
+pcapall,stan,3,5000,1480,1.0037207905853973,yr_re[116],1338.7034172740268,1043.7451316750103,347.9150438916701,yr_sd_P[2],62,0,0.8843303330633957,FALSE,62 divergences
+pcapkl,stan,3,5000,168,1.0037822196722974,lp__,246.94548595250816,875.6323997149781,82.315161984169393,alpha,0,0,0.43051028374063965,FALSE,min ESS/chain 82 < 100
+pcaptis,stan,3,5000,61,1.0091383410963661,yr_sd_P,234.38699082601772,45.61206326558054,15.204021088526845,yr_sd_P,141,0,0.3595936885009198,FALSE,min ESS/chain 15 < 100; 141 divergences
