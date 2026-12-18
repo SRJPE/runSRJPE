@@ -10,18 +10,20 @@
 #      known spawner count.
 #   3. The timing prior: the share of the run passed by the data week, from
 #      the timing curve of past years alone.
-#   4. The abundance to date and its standard deviation, four versions on
-#      every forecast date:
+#   4. The abundance to date and its standard deviation, four versions
+#      (capture probability scenarios):
 #        low, medium, high  catch to date x PLAD spring-run share, divided by
 #                           the low, medium and high capture probability
 #                           scenarios (past years' efficiency trials)
 #        btspasx            the season's pCap + abundance fit to date x PLAD
 #                           share (step 1 of scripts/forecast/run_forecast.R)
-#   5. Fit JPE.stan once per version (cmdstanr). A trap with no abundance
+#   5. Fit JPE.stan once per version named in
+#      forecast_config$capture_probability_scenarios (cmdstanr). A trap with no abundance
 #      to date in a version (no catch; for btspasx, no fit) is forecast from
 #      its priors alone in that version.
 #   6. The Delta step: survival by week applied to the posterior draws, under
-#      each discharge assumption (dry, average, wet, similar past years), and
+#      each discharge scenario in forecast_config$discharge_lines (dry,
+#      average, wet, similar past years), and
 #      the Delta JPE by week of arrival (travel time).
 #   7. Save the posterior draws, a summary table, the sampler diagnostics, the
 #      forecasts at the traps and at the Delta, and a record of the inputs.
@@ -1447,6 +1449,16 @@ data_through <- function(run_year, tribs) {
   list(rst_catch = rst_catch, discharge_monthly = discharge_monthly, discharge_weekly = discharge_weekly)
 }
 
+# Stops if a config setting names a scenario that does not exist, or none.
+check_scenarios <- function(chosen, allowed, setting) {
+  if (!length(chosen)) stop("run_jpe_forecast(): forecast_config$", setting, " is empty")
+  unknown <- setdiff(chosen, allowed)
+  if (length(unknown)) {
+    stop("run_jpe_forecast(): forecast_config$", setting, " has ", paste0('"', unknown, '"', collapse = ", "),
+         "; choose from ", paste0('"', allowed, '"', collapse = ", "))
+  }
+}
+
 #' Make the forecast of one forecast date
 #'
 #' @param forecast_config A forecast configuration (config/forecast_config.R).
@@ -1462,6 +1474,9 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
   forecast_date <- as.Date(forecast_config$forecast_issue_date)
   tributaries <- forecast_config$tributaries
   tribs <- tributaries$trib
+  cp_scenarios <- forecast_config$capture_probability_scenarios %||% c("low", "medium", "high", "btspasx")
+  check_scenarios(cp_scenarios, c("low", "medium", "high", "btspasx"), "capture_probability_scenarios")
+  check_scenarios(forecast_config$discharge_lines, c(names(scenario_quantiles), "similar past years"), "discharge_lines")
   dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
 
   # ── 1. The schedule ───────────────────────────────────────────────────────
@@ -1522,6 +1537,9 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
   no_fit <- cells$trib[!cells$has_btspasx_fit]
   if (length(no_fit)) message("No BT-SPAS-X fit; forecast from priors alone in the btspasx version: ", paste(no_fit, collapse = ", "))
   abundance_to_date$btspasx <- list(mu = cells$btspasx_mu, sd = cells$btspasx_sd)
+  # fit only the capture probability scenarios the config names (all four
+  # are still computed and written to model_inputs.csv)
+  abundance_to_date <- abundance_to_date[cp_scenarios]
   # weekly cumulative passage to date by version, where it differs from the catch's (step 6)
   cumulative_by_version <- list(btspasx = from_fit$cumulative)
   # A trap is "observed" in a version if it has an abundance to date in that
@@ -1728,7 +1746,7 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
     seed = forecast_config$seed, chains = forecast_config$chains, iter_warmup = forecast_config$iter_warmup, iter_sampling = forecast_config$iter_sampling,
     fit_diagnostics = select(fit_diagnostics, capture_probability_scenario, pass, flag_reasons),
     run_at = Sys.time(), r_version = as.character(getRversion()),
-    package_versions = map_chr(c(cmdstanr = "cmdstanr", SRJPEdata = "SRJPEdata", SRJPEmodel = "SRJPEmodel"), \(p) as.character(utils::packageVersion(p))),
+    package_versions = map(c(cmdstanr = "cmdstanr", SRJPEdata = "SRJPEdata", SRJPEmodel = "SRJPEmodel"), \(p) as.character(utils::packageVersion(p))),
     cmdstan_version = cmdstanr::cmdstan_version(),
     runsrjpe_git_commit = tryCatch(system("git rev-parse HEAD", intern = TRUE), error = function(e) NA_character_),
     jpe_version = forecast_config$jpe_version, drive_dir = drive_dir %||% NA_character_)
