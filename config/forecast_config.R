@@ -62,17 +62,18 @@ forecast_config <- list(
     "05-14"    , 18L
   ),
 
-  # Capture probability scenarios. On every forecast date the abundance to
-  # date is given four ways, and the forecast is made once for each (README,
-  # "Forecast scenarios"). Three are a capture probability from the trap's
-  # past efficiency trials (earlier run years, from SRJPEdata), rescaled to
-  # match past BT-SPAS-X abundance fits. Named by the capture probability, so
-  # "low" gives the MOST fish:
-  #   low      the efficiency_low_quantile of the trap's past trials
-  #   medium   the mean of the trap's past trials
-  #   high     the efficiency_high_quantile of the trap's past trials
-  # The fourth, btspasx, is the season's pCap + abundance fit (decided
-  # 2026-11-30): see inseason_fit_dir.
+  # Capture probability scenarios: how the abundance to date at each trap is
+  # estimated. JPE.stan is fit once for each one listed (README, "Forecast
+  # scenarios"). Any of:
+  #   btspasx  the season's pCap + abundance fit to date (see
+  #            inseason_fit_dir). A fitted estimate, not a scenario.
+  #   low      catch to date / the efficiency_low_quantile of the trap's past
+  #            efficiency trials (earlier run years), rescaled to past
+  #            BT-SPAS-X abundance. Low capture probability gives the MOST fish
+  #   medium   the same with the mean of the trap's past trials
+  #   high     the same with the efficiency_high_quantile
+  # WY 2027 reports btspasx only (decided 2026-12-18).
+  capture_probability_scenarios = c("btspasx"),
   efficiency_low_quantile = 0.1,
   efficiency_high_quantile = 0.9,
 
@@ -81,12 +82,13 @@ forecast_config <- list(
   # NULL = data/btspasx/abundance_run_<forecast date>, where that script writes it.
   inseason_fit_dir = NULL,
 
-  # Discharge assumptions for the months ahead, each giving its own Delta JPE.
-  # Dry, average and wet are the 0.16, 0.5 and 0.84 quantiles of each gauge's
-  # monthly maximum over past complete seasons (SRJPEdata); similar past years
-  # samples past seasons weighted by how closely their discharge to date
-  # matches this season's.
-  discharge_lines = c("dry", "average", "wet", "similar past years"),
+  # Discharge scenarios for the months ahead, each giving its own Delta JPE.
+  # Any of: "dry", "average", "wet" (the 0.16, 0.5 and 0.84 quantiles of each
+  # gauge's monthly maximum over past complete seasons, SRJPEdata) and
+  # "similar past years" (past seasons sampled, weighted by how closely their
+  # discharge to date matches this season's). WY 2027 reports dry, similar
+  # past years and wet (decided 2026-12-18).
+  discharge_lines = c("dry", "similar past years", "wet"),
   # Survival of fish smaller than the tagged fish (70 mm): "lorenzen" (decided
   # 2026-11-19), "extrapolate" or "clamp" (see section 2 of scripts/forecast/forecast_functions.R)
   survival_small_fish = "lorenzen",
