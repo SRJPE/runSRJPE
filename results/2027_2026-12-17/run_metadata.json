@@ -2,15 +2,12 @@
   "run_year": 2027,
   "forecast_date": "2026-12-17",
   "data_week": 49,
-  "versions": ["low", "medium", "high", "btspasx"],
-  "discharge_lines": ["dry", "average", "wet", "similar past years"],
-  "inseason_fit_dir": "C:/Users/avaisvil/OneDrive - California Department of Water Resources/Documents/R/runSRJPE/data/btspasx/abundance_run_2026-12-17",
+  "versions": "btspasx",
+  "discharge_lines": ["dry", "similar past years", "wet"],
+  "inseason_fit_dir": "C:/Users/Liz/Documents/runSRJPE/data/btspasx/abundance_run_2026-12-17",
   "tributaries": ["ucc", "ubc", "mill creek", "deer creek", "butte creek", "hallwood", "lfc"],
   "delta_tributaries": ["ucc", "ubc", "mill creek", "deer creek", "butte creek", "hallwood", "lfc"],
   "prior_only_tributaries": {
-    "low": ["mill creek", "deer creek", "lfc"],
-    "medium": ["mill creek", "deer creek", "lfc"],
-    "high": ["mill creek", "deer creek", "lfc"],
     "btspasx": ["mill creek", "deer creek", "lfc"]
   },
   "spawners": [
@@ -50,12 +47,12 @@
       "spawners": 4169
     }
   ],
-  "timing_source": "C:/Users/avaisvil/OneDrive - California Department of Water Resources/Documents/R/runSRJPE/data/inseason/timing_2027.csv.gz",
+  "timing_source": "C:/Users/Liz/Documents/runSRJPE/data/inseason/timing_2027.csv.gz",
   "discharge_as_of": "2026-12-17",
-  "plad_share_dir": "C:/Users/avaisvil/OneDrive - California Department of Water Resources/Documents/R/runSRJPE/data/plad",
-  "past_btspasx_dir": "C:/Users/avaisvil/OneDrive - California Department of Water Resources/Documents/R/runSRJPE/data/btspasx/abundance_run_2026-12-15",
-  "stock_recruit_dir": "C:/Users/avaisvil/OneDrive - California Department of Water Resources/Documents/R/runSRJPE/data/stockrecruit",
-  "survival_export_dir": "C:/Users/avaisvil/OneDrive - California Department of Water Resources/Documents/R/runSRJPE/data/survival",
+  "plad_share_dir": "C:/Users/Liz/Documents/runSRJPE/data/plad",
+  "past_btspasx_dir": "C:/Users/Liz/Documents/runSRJPE/data/btspasx/abundance_run_2026-12-15",
+  "stock_recruit_dir": "C:/Users/Liz/Documents/runSRJPE/data/stockrecruit",
+  "survival_export_dir": "C:/Users/Liz/Documents/runSRJPE/data/survival",
   "survival_small_fish": "lorenzen",
   "travel_time_small_fish": "clamp",
   "release_group_effect": "month",
@@ -549,31 +546,20 @@
   "iter_sampling": 2000,
   "fit_diagnostics": [
     {
-      "capture_probability_scenario": "low",
-      "pass": true,
-      "flag_reasons": ""
-    },
-    {
-      "capture_probability_scenario": "medium",
-      "pass": true,
-      "flag_reasons": ""
-    },
-    {
-      "capture_probability_scenario": "high",
-      "pass": true,
-      "flag_reasons": ""
-    },
-    {
       "capture_probability_scenario": "btspasx",
       "pass": true,
       "flag_reasons": ""
     }
   ],
-  "run_at": "2026-12-17T10:43:59",
+  "run_at": "2026-12-18T15:48:38",
   "r_version": "4.6.2",
-  "package_versions": ["0.9.0.9002", "2.1.0", "0.1.0"],
+  "package_versions": {
+    "cmdstanr": "0.9.0",
+    "SRJPEdata": "2.1.0",
+    "SRJPEmodel": "0.1.0"
+  },
   "cmdstan_version": "2.40.0",
-  "runsrjpe_git_commit": "0143339637b2661ba3489417d99d3f456a585e02",
+  "runsrjpe_git_commit": "e7c5a8c105e409a01cba75432686f2331066239c",
   "jpe_version": "0.0.0",
-  "drive_dir": null
+  "drive_dir": "jpe-model-output-storage/0.0.0/dec/jpe"
 }

@@ -1,292 +1,4 @@
 capture_probability_scenario,discharge_scenario,forecast_date,trib,share_arrived,median,lo80,hi80
-low,dry,Dec 17,butte creek,0.1,2027-02-04,2026-12-30,2027-02-25
-low,dry,Dec 17,deer creek,0.1,2027-02-18,2027-01-28,2027-03-11
-low,dry,Dec 17,hallwood,0.1,2026-12-30,2026-12-16,2027-01-07
-low,dry,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-low,dry,Dec 17,mill creek,0.1,2027-02-18,2027-01-28,2027-03-11
-low,dry,Dec 17,total,0.1,2027-01-07,2026-12-30,2027-01-21
-low,dry,Dec 17,ubc,0.1,2027-01-21,2026-12-23,2027-02-11
-low,dry,Dec 17,ucc,0.1,2026-12-16,2026-11-25,2026-12-31
-low,dry,Dec 17,butte creek,0.5,2027-03-04,2027-02-04,2027-04-29
-low,dry,Dec 17,deer creek,0.5,2027-03-25,2027-02-25,2027-04-29
-low,dry,Dec 17,hallwood,0.5,2027-01-21,2026-12-31,2027-02-18
-low,dry,Dec 17,lfc,0.5,2027-02-11,2027-01-07,2027-02-25
-low,dry,Dec 17,mill creek,0.5,2027-03-18,2027-02-25,2027-04-01
-low,dry,Dec 17,total,0.5,2027-02-11,2027-01-07,2027-02-25
-low,dry,Dec 17,ubc,0.5,2027-02-11,2026-12-31,2027-04-01
-low,dry,Dec 17,ucc,0.5,2027-01-07,2026-12-02,2027-01-28
-low,dry,Dec 17,butte creek,0.9,2027-05-06,2027-03-18,2027-06-10
-low,dry,Dec 17,deer creek,0.9,2027-05-06,2027-04-08,2027-06-03
-low,dry,Dec 17,hallwood,0.9,2027-03-11,2027-02-04,2027-04-01
-low,dry,Dec 17,lfc,0.9,2027-03-11,2027-02-04,2027-03-25
-low,dry,Dec 17,mill creek,0.9,2027-04-15,2027-03-18,2027-05-06
-low,dry,Dec 17,total,0.9,2027-03-25,2027-02-25,2027-04-22
-low,dry,Dec 17,ubc,0.9,2027-04-15,2027-02-04,2027-05-20
-low,dry,Dec 17,ucc,0.9,2027-02-11,2026-12-30,2027-04-08
-low,average,Dec 17,butte creek,0.1,2027-02-04,2027-01-07,2027-02-25
-low,average,Dec 17,deer creek,0.1,2027-02-11,2027-01-28,2027-02-18
-low,average,Dec 17,hallwood,0.1,2026-12-31,2026-12-23,2027-01-14
-low,average,Dec 17,lfc,0.1,2027-01-14,2026-12-23,2027-02-04
-low,average,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-02-18
-low,average,Dec 17,total,0.1,2027-01-14,2026-12-30,2027-01-28
-low,average,Dec 17,ubc,0.1,2027-01-14,2026-12-23,2027-01-21
-low,average,Dec 17,ucc,0.1,2026-12-23,2026-12-02,2027-01-07
-low,average,Dec 17,butte creek,0.5,2027-02-25,2027-02-04,2027-03-25
-low,average,Dec 17,deer creek,0.5,2027-03-11,2027-02-18,2027-03-18
-low,average,Dec 17,hallwood,0.5,2027-01-28,2026-12-30,2027-02-18
-low,average,Dec 17,lfc,0.5,2027-02-11,2027-01-14,2027-03-04
-low,average,Dec 17,mill creek,0.5,2027-03-11,2027-02-25,2027-03-18
-low,average,Dec 17,total,0.5,2027-02-25,2027-02-04,2027-03-11
-low,average,Dec 17,ubc,0.5,2027-02-04,2027-01-14,2027-02-18
-low,average,Dec 17,ucc,0.5,2027-01-14,2026-12-30,2027-01-28
-low,average,Dec 17,butte creek,0.9,2027-04-08,2027-02-25,2027-05-13
-low,average,Dec 17,deer creek,0.9,2027-04-15,2027-04-01,2027-05-06
-low,average,Dec 17,hallwood,0.9,2027-03-11,2027-02-11,2027-04-01
-low,average,Dec 17,lfc,0.9,2027-03-11,2027-02-11,2027-03-25
-low,average,Dec 17,mill creek,0.9,2027-04-08,2027-04-01,2027-04-15
-low,average,Dec 17,total,0.9,2027-04-01,2027-03-11,2027-04-15
-low,average,Dec 17,ubc,0.9,2027-03-11,2027-02-04,2027-04-15
-low,average,Dec 17,ucc,0.9,2027-02-18,2027-01-07,2027-03-18
-low,wet,Dec 17,butte creek,0.1,2027-01-21,2026-12-30,2027-02-11
-low,wet,Dec 17,deer creek,0.1,2027-02-11,2027-01-28,2027-02-25
-low,wet,Dec 17,hallwood,0.1,2026-12-31,2026-12-16,2027-01-07
-low,wet,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-low,wet,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-02-25
-low,wet,Dec 17,total,0.1,2027-01-07,2026-12-23,2027-01-21
-low,wet,Dec 17,ubc,0.1,2027-01-07,2026-12-23,2027-01-21
-low,wet,Dec 17,ucc,0.1,2026-12-23,2026-12-16,2026-12-31
-low,wet,Dec 17,butte creek,0.5,2027-02-18,2027-01-28,2027-03-11
-low,wet,Dec 17,deer creek,0.5,2027-03-25,2027-02-18,2027-04-08
-low,wet,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
-low,wet,Dec 17,lfc,0.5,2027-02-11,2027-01-21,2027-02-25
-low,wet,Dec 17,mill creek,0.5,2027-03-18,2027-03-04,2027-03-25
-low,wet,Dec 17,total,0.5,2027-02-18,2027-01-28,2027-03-04
-low,wet,Dec 17,ubc,0.5,2027-01-28,2026-12-30,2027-02-18
-low,wet,Dec 17,ucc,0.5,2026-12-31,2026-12-30,2027-01-21
-low,wet,Dec 17,butte creek,0.9,2027-03-18,2027-02-11,2027-04-08
-low,wet,Dec 17,deer creek,0.9,2027-05-20,2027-04-29,2027-06-03
-low,wet,Dec 17,hallwood,0.9,2027-03-04,2027-02-04,2027-03-18
-low,wet,Dec 17,lfc,0.9,2027-03-04,2027-02-18,2027-03-18
-low,wet,Dec 17,mill creek,0.9,2027-04-22,2027-04-08,2027-05-06
-low,wet,Dec 17,total,0.9,2027-04-01,2027-02-25,2027-04-29
-low,wet,Dec 17,ubc,0.9,2027-04-01,2027-01-28,2027-05-20
-low,wet,Dec 17,ucc,0.9,2027-01-28,2026-12-31,2027-02-25
-low,similar past years,Dec 17,butte creek,0.1,2027-02-04,2026-12-31,2027-02-18
-low,similar past years,Dec 17,deer creek,0.1,2027-02-11,2027-01-21,2027-02-25
-low,similar past years,Dec 17,hallwood,0.1,2026-12-31,2026-12-23,2027-01-14
-low,similar past years,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-low,similar past years,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-03-04
-low,similar past years,Dec 17,total,0.1,2027-01-14,2026-12-30,2027-01-28
-low,similar past years,Dec 17,ubc,0.1,2027-01-14,2026-12-23,2027-01-28
-low,similar past years,Dec 17,ucc,0.1,2026-12-23,2026-11-25,2027-01-07
-low,similar past years,Dec 17,butte creek,0.5,2027-02-25,2027-01-28,2027-03-25
-low,similar past years,Dec 17,deer creek,0.5,2027-03-18,2027-02-25,2027-04-08
-low,similar past years,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
-low,similar past years,Dec 17,lfc,0.5,2027-02-11,2027-01-14,2027-02-25
-low,similar past years,Dec 17,mill creek,0.5,2027-03-11,2027-02-25,2027-03-25
-low,similar past years,Dec 17,total,0.5,2027-02-18,2027-01-14,2027-03-04
-low,similar past years,Dec 17,ubc,0.5,2027-02-04,2026-12-31,2027-03-04
-low,similar past years,Dec 17,ucc,0.5,2027-01-07,2026-12-16,2027-02-04
-low,similar past years,Dec 17,butte creek,0.9,2027-04-01,2027-02-11,2027-05-13
-low,similar past years,Dec 17,deer creek,0.9,2027-05-06,2027-04-08,2027-05-27
-low,similar past years,Dec 17,hallwood,0.9,2027-03-11,2027-02-11,2027-04-01
-low,similar past years,Dec 17,lfc,0.9,2027-03-04,2027-02-04,2027-03-18
-low,similar past years,Dec 17,mill creek,0.9,2027-04-15,2027-04-01,2027-05-06
-low,similar past years,Dec 17,total,0.9,2027-04-01,2027-02-18,2027-04-22
-low,similar past years,Dec 17,ubc,0.9,2027-04-01,2027-02-04,2027-05-13
-low,similar past years,Dec 17,ucc,0.9,2027-02-18,2027-01-07,2027-04-01
-medium,dry,Dec 17,butte creek,0.1,2027-02-04,2026-12-30,2027-02-25
-medium,dry,Dec 17,deer creek,0.1,2027-02-18,2027-01-28,2027-03-11
-medium,dry,Dec 17,hallwood,0.1,2026-12-31,2026-12-16,2027-01-07
-medium,dry,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-medium,dry,Dec 17,mill creek,0.1,2027-02-18,2027-01-28,2027-03-11
-medium,dry,Dec 17,total,0.1,2027-01-07,2026-12-30,2027-01-21
-medium,dry,Dec 17,ubc,0.1,2027-01-21,2026-12-30,2027-02-11
-medium,dry,Dec 17,ucc,0.1,2026-12-23,2026-11-25,2027-01-14
-medium,dry,Dec 17,butte creek,0.5,2027-03-04,2027-02-04,2027-04-29
-medium,dry,Dec 17,deer creek,0.5,2027-03-25,2027-02-25,2027-04-29
-medium,dry,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
-medium,dry,Dec 17,lfc,0.5,2027-02-11,2027-01-07,2027-02-25
-medium,dry,Dec 17,mill creek,0.5,2027-03-18,2027-02-25,2027-04-01
-medium,dry,Dec 17,total,0.5,2027-02-11,2027-01-14,2027-03-04
-medium,dry,Dec 17,ubc,0.5,2027-02-11,2026-12-31,2027-04-01
-medium,dry,Dec 17,ucc,0.5,2027-01-14,2026-12-02,2027-02-04
-medium,dry,Dec 17,butte creek,0.9,2027-05-06,2027-03-18,2027-06-10
-medium,dry,Dec 17,deer creek,0.9,2027-05-06,2027-04-08,2027-06-03
-medium,dry,Dec 17,hallwood,0.9,2027-03-11,2027-02-04,2027-04-01
-medium,dry,Dec 17,lfc,0.9,2027-03-11,2027-02-04,2027-03-25
-medium,dry,Dec 17,mill creek,0.9,2027-04-15,2027-03-18,2027-05-06
-medium,dry,Dec 17,total,0.9,2027-03-25,2027-02-18,2027-04-22
-medium,dry,Dec 17,ubc,0.9,2027-04-15,2027-02-04,2027-05-20
-medium,dry,Dec 17,ucc,0.9,2027-02-18,2027-01-07,2027-04-15
-medium,average,Dec 17,butte creek,0.1,2027-02-04,2027-01-07,2027-02-25
-medium,average,Dec 17,deer creek,0.1,2027-02-11,2027-01-28,2027-02-18
-medium,average,Dec 17,hallwood,0.1,2026-12-31,2026-12-23,2027-01-14
-medium,average,Dec 17,lfc,0.1,2027-01-14,2026-12-23,2027-02-04
-medium,average,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-02-18
-medium,average,Dec 17,total,0.1,2027-01-14,2026-12-31,2027-02-04
-medium,average,Dec 17,ubc,0.1,2027-01-14,2026-12-23,2027-01-21
-medium,average,Dec 17,ucc,0.1,2026-12-23,2026-12-23,2027-01-14
-medium,average,Dec 17,butte creek,0.5,2027-02-25,2027-02-04,2027-03-25
-medium,average,Dec 17,deer creek,0.5,2027-03-11,2027-02-18,2027-03-18
-medium,average,Dec 17,hallwood,0.5,2027-01-28,2026-12-30,2027-02-18
-medium,average,Dec 17,lfc,0.5,2027-02-11,2027-01-14,2027-03-04
-medium,average,Dec 17,mill creek,0.5,2027-03-11,2027-02-25,2027-03-18
-medium,average,Dec 17,total,0.5,2027-02-25,2027-02-04,2027-03-11
-medium,average,Dec 17,ubc,0.5,2027-02-04,2027-01-14,2027-02-18
-medium,average,Dec 17,ucc,0.5,2027-01-14,2026-12-30,2027-01-28
-medium,average,Dec 17,butte creek,0.9,2027-04-08,2027-02-25,2027-05-13
-medium,average,Dec 17,deer creek,0.9,2027-04-15,2027-04-01,2027-05-06
-medium,average,Dec 17,hallwood,0.9,2027-03-11,2027-02-11,2027-04-01
-medium,average,Dec 17,lfc,0.9,2027-03-11,2027-02-11,2027-03-25
-medium,average,Dec 17,mill creek,0.9,2027-04-08,2027-04-01,2027-04-15
-medium,average,Dec 17,total,0.9,2027-04-01,2027-03-11,2027-04-15
-medium,average,Dec 17,ubc,0.9,2027-03-11,2027-02-04,2027-04-15
-medium,average,Dec 17,ucc,0.9,2027-02-18,2027-01-21,2027-03-25
-medium,wet,Dec 17,butte creek,0.1,2027-01-21,2026-12-30,2027-02-11
-medium,wet,Dec 17,deer creek,0.1,2027-02-11,2027-01-28,2027-02-25
-medium,wet,Dec 17,hallwood,0.1,2026-12-31,2026-12-16,2027-01-07
-medium,wet,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-medium,wet,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-02-25
-medium,wet,Dec 17,total,0.1,2027-01-14,2026-12-30,2027-01-28
-medium,wet,Dec 17,ubc,0.1,2027-01-07,2026-12-23,2027-01-21
-medium,wet,Dec 17,ucc,0.1,2026-12-23,2026-12-23,2026-12-31
-medium,wet,Dec 17,butte creek,0.5,2027-02-18,2027-01-28,2027-03-11
-medium,wet,Dec 17,deer creek,0.5,2027-03-25,2027-02-18,2027-04-08
-medium,wet,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
-medium,wet,Dec 17,lfc,0.5,2027-02-11,2027-01-21,2027-02-25
-medium,wet,Dec 17,mill creek,0.5,2027-03-18,2027-03-04,2027-03-25
-medium,wet,Dec 17,total,0.5,2027-02-18,2027-01-28,2027-03-04
-medium,wet,Dec 17,ubc,0.5,2027-01-28,2026-12-30,2027-02-18
-medium,wet,Dec 17,ucc,0.5,2026-12-31,2026-12-30,2027-01-21
-medium,wet,Dec 17,butte creek,0.9,2027-03-18,2027-02-11,2027-04-08
-medium,wet,Dec 17,deer creek,0.9,2027-05-20,2027-04-29,2027-06-03
-medium,wet,Dec 17,hallwood,0.9,2027-03-04,2027-02-04,2027-03-18
-medium,wet,Dec 17,lfc,0.9,2027-03-04,2027-02-18,2027-03-18
-medium,wet,Dec 17,mill creek,0.9,2027-04-22,2027-04-08,2027-05-06
-medium,wet,Dec 17,total,0.9,2027-04-01,2027-03-04,2027-05-06
-medium,wet,Dec 17,ubc,0.9,2027-04-01,2027-01-28,2027-05-20
-medium,wet,Dec 17,ucc,0.9,2027-01-28,2026-12-31,2027-02-25
-medium,similar past years,Dec 17,butte creek,0.1,2027-02-04,2026-12-31,2027-02-18
-medium,similar past years,Dec 17,deer creek,0.1,2027-02-11,2027-01-21,2027-02-25
-medium,similar past years,Dec 17,hallwood,0.1,2026-12-31,2026-12-23,2027-01-14
-medium,similar past years,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-medium,similar past years,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-03-04
-medium,similar past years,Dec 17,total,0.1,2027-01-14,2026-12-23,2027-01-28
-medium,similar past years,Dec 17,ubc,0.1,2027-01-14,2026-12-23,2027-01-28
-medium,similar past years,Dec 17,ucc,0.1,2026-12-23,2026-12-16,2027-01-21
-medium,similar past years,Dec 17,butte creek,0.5,2027-02-25,2027-01-28,2027-03-25
-medium,similar past years,Dec 17,deer creek,0.5,2027-03-18,2027-02-25,2027-04-08
-medium,similar past years,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
-medium,similar past years,Dec 17,lfc,0.5,2027-02-11,2027-01-14,2027-02-25
-medium,similar past years,Dec 17,mill creek,0.5,2027-03-11,2027-02-25,2027-03-25
-medium,similar past years,Dec 17,total,0.5,2027-02-18,2027-01-28,2027-03-11
-medium,similar past years,Dec 17,ubc,0.5,2027-02-04,2026-12-31,2027-03-04
-medium,similar past years,Dec 17,ucc,0.5,2027-01-14,2026-12-30,2027-02-11
-medium,similar past years,Dec 17,butte creek,0.9,2027-04-01,2027-02-11,2027-05-13
-medium,similar past years,Dec 17,deer creek,0.9,2027-05-06,2027-04-08,2027-05-27
-medium,similar past years,Dec 17,hallwood,0.9,2027-03-11,2027-02-11,2027-04-01
-medium,similar past years,Dec 17,lfc,0.9,2027-03-04,2027-02-04,2027-03-18
-medium,similar past years,Dec 17,mill creek,0.9,2027-04-15,2027-04-01,2027-05-06
-medium,similar past years,Dec 17,total,0.9,2027-04-01,2027-02-25,2027-04-29
-medium,similar past years,Dec 17,ubc,0.9,2027-04-01,2027-02-04,2027-05-13
-medium,similar past years,Dec 17,ucc,0.9,2027-02-18,2027-01-07,2027-04-01
-high,dry,Dec 17,butte creek,0.1,2027-02-04,2026-12-30,2027-02-25
-high,dry,Dec 17,deer creek,0.1,2027-02-18,2027-01-28,2027-03-11
-high,dry,Dec 17,hallwood,0.1,2026-12-31,2026-12-16,2027-01-07
-high,dry,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-high,dry,Dec 17,mill creek,0.1,2027-02-18,2027-01-28,2027-03-11
-high,dry,Dec 17,total,0.1,2027-01-07,2026-12-23,2027-01-21
-high,dry,Dec 17,ubc,0.1,2027-01-21,2026-12-23,2027-02-04
-high,dry,Dec 17,ucc,0.1,2026-12-23,2026-11-25,2027-01-14
-high,dry,Dec 17,butte creek,0.5,2027-03-04,2027-02-04,2027-04-29
-high,dry,Dec 17,deer creek,0.5,2027-03-25,2027-02-25,2027-04-29
-high,dry,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
-high,dry,Dec 17,lfc,0.5,2027-02-11,2027-01-07,2027-02-25
-high,dry,Dec 17,mill creek,0.5,2027-03-18,2027-02-25,2027-04-01
-high,dry,Dec 17,total,0.5,2027-02-11,2027-01-14,2027-03-04
-high,dry,Dec 17,ubc,0.5,2027-02-11,2026-12-31,2027-04-01
-high,dry,Dec 17,ucc,0.5,2027-01-14,2026-12-02,2027-02-04
-high,dry,Dec 17,butte creek,0.9,2027-05-06,2027-03-18,2027-06-10
-high,dry,Dec 17,deer creek,0.9,2027-05-06,2027-04-08,2027-06-03
-high,dry,Dec 17,hallwood,0.9,2027-03-11,2027-02-04,2027-04-01
-high,dry,Dec 17,lfc,0.9,2027-03-11,2027-02-04,2027-03-25
-high,dry,Dec 17,mill creek,0.9,2027-04-15,2027-03-18,2027-05-06
-high,dry,Dec 17,total,0.9,2027-04-01,2027-02-25,2027-04-29
-high,dry,Dec 17,ubc,0.9,2027-04-15,2027-02-04,2027-05-20
-high,dry,Dec 17,ucc,0.9,2027-02-18,2027-01-07,2027-04-08
-high,average,Dec 17,butte creek,0.1,2027-02-04,2027-01-07,2027-02-25
-high,average,Dec 17,deer creek,0.1,2027-02-11,2027-01-28,2027-02-18
-high,average,Dec 17,hallwood,0.1,2026-12-31,2026-12-23,2027-01-14
-high,average,Dec 17,lfc,0.1,2027-01-14,2026-12-23,2027-02-04
-high,average,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-02-18
-high,average,Dec 17,total,0.1,2027-01-21,2026-12-31,2027-02-04
-high,average,Dec 17,ubc,0.1,2027-01-14,2026-12-23,2027-01-21
-high,average,Dec 17,ucc,0.1,2026-12-30,2026-12-23,2027-01-14
-high,average,Dec 17,butte creek,0.5,2027-02-25,2027-02-04,2027-03-25
-high,average,Dec 17,deer creek,0.5,2027-03-11,2027-02-18,2027-03-18
-high,average,Dec 17,hallwood,0.5,2027-01-28,2026-12-30,2027-02-18
-high,average,Dec 17,lfc,0.5,2027-02-11,2027-01-14,2027-03-04
-high,average,Dec 17,mill creek,0.5,2027-03-11,2027-02-25,2027-03-18
-high,average,Dec 17,total,0.5,2027-02-25,2027-02-04,2027-03-11
-high,average,Dec 17,ubc,0.5,2027-02-04,2027-01-14,2027-02-18
-high,average,Dec 17,ucc,0.5,2027-01-14,2026-12-30,2027-01-28
-high,average,Dec 17,butte creek,0.9,2027-04-08,2027-02-25,2027-05-13
-high,average,Dec 17,deer creek,0.9,2027-04-15,2027-04-01,2027-05-06
-high,average,Dec 17,hallwood,0.9,2027-03-11,2027-02-11,2027-04-01
-high,average,Dec 17,lfc,0.9,2027-03-11,2027-02-11,2027-03-25
-high,average,Dec 17,mill creek,0.9,2027-04-08,2027-04-01,2027-04-15
-high,average,Dec 17,total,0.9,2027-04-08,2027-03-11,2027-04-15
-high,average,Dec 17,ubc,0.9,2027-03-11,2027-02-04,2027-04-15
-high,average,Dec 17,ucc,0.9,2027-02-18,2027-01-21,2027-03-25
-high,wet,Dec 17,butte creek,0.1,2027-01-21,2026-12-30,2027-02-11
-high,wet,Dec 17,deer creek,0.1,2027-02-11,2027-01-28,2027-02-25
-high,wet,Dec 17,hallwood,0.1,2026-12-31,2026-12-16,2027-01-07
-high,wet,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-high,wet,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-02-25
-high,wet,Dec 17,total,0.1,2027-01-14,2026-12-31,2027-02-04
-high,wet,Dec 17,ubc,0.1,2027-01-07,2026-12-23,2027-01-21
-high,wet,Dec 17,ucc,0.1,2026-12-23,2026-12-23,2026-12-31
-high,wet,Dec 17,butte creek,0.5,2027-02-18,2027-01-28,2027-03-11
-high,wet,Dec 17,deer creek,0.5,2027-03-25,2027-02-18,2027-04-08
-high,wet,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
-high,wet,Dec 17,lfc,0.5,2027-02-11,2027-01-21,2027-02-25
-high,wet,Dec 17,mill creek,0.5,2027-03-18,2027-03-04,2027-03-25
-high,wet,Dec 17,total,0.5,2027-02-18,2027-01-28,2027-03-04
-high,wet,Dec 17,ubc,0.5,2027-01-28,2026-12-30,2027-02-18
-high,wet,Dec 17,ucc,0.5,2026-12-31,2026-12-30,2027-01-21
-high,wet,Dec 17,butte creek,0.9,2027-03-18,2027-02-11,2027-04-08
-high,wet,Dec 17,deer creek,0.9,2027-05-20,2027-04-29,2027-06-03
-high,wet,Dec 17,hallwood,0.9,2027-03-04,2027-02-04,2027-03-18
-high,wet,Dec 17,lfc,0.9,2027-03-04,2027-02-18,2027-03-18
-high,wet,Dec 17,mill creek,0.9,2027-04-22,2027-04-08,2027-05-06
-high,wet,Dec 17,total,0.9,2027-04-08,2027-03-11,2027-05-13
-high,wet,Dec 17,ubc,0.9,2027-04-01,2027-01-28,2027-05-20
-high,wet,Dec 17,ucc,0.9,2027-01-28,2026-12-31,2027-02-25
-high,similar past years,Dec 17,butte creek,0.1,2027-02-04,2026-12-31,2027-02-18
-high,similar past years,Dec 17,deer creek,0.1,2027-02-11,2027-01-21,2027-02-25
-high,similar past years,Dec 17,hallwood,0.1,2026-12-31,2026-12-23,2027-01-14
-high,similar past years,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-high,similar past years,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-03-04
-high,similar past years,Dec 17,total,0.1,2027-01-14,2026-12-30,2027-02-04
-high,similar past years,Dec 17,ubc,0.1,2027-01-14,2026-12-23,2027-01-28
-high,similar past years,Dec 17,ucc,0.1,2026-12-23,2026-12-23,2027-01-21
-high,similar past years,Dec 17,butte creek,0.5,2027-02-25,2027-01-28,2027-03-25
-high,similar past years,Dec 17,deer creek,0.5,2027-03-18,2027-02-25,2027-04-08
-high,similar past years,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
-high,similar past years,Dec 17,lfc,0.5,2027-02-11,2027-01-14,2027-02-25
-high,similar past years,Dec 17,mill creek,0.5,2027-03-11,2027-02-25,2027-03-25
-high,similar past years,Dec 17,total,0.5,2027-02-18,2027-01-28,2027-03-11
-high,similar past years,Dec 17,ubc,0.5,2027-02-04,2026-12-31,2027-03-04
-high,similar past years,Dec 17,ucc,0.5,2027-01-14,2026-12-23,2027-02-04
-high,similar past years,Dec 17,butte creek,0.9,2027-04-01,2027-02-11,2027-05-13
-high,similar past years,Dec 17,deer creek,0.9,2027-05-06,2027-04-08,2027-05-27
-high,similar past years,Dec 17,hallwood,0.9,2027-03-11,2027-02-11,2027-04-01
-high,similar past years,Dec 17,lfc,0.9,2027-03-04,2027-02-04,2027-03-18
-high,similar past years,Dec 17,mill creek,0.9,2027-04-15,2027-04-01,2027-05-06
-high,similar past years,Dec 17,total,0.9,2027-04-01,2027-03-04,2027-05-06
-high,similar past years,Dec 17,ubc,0.9,2027-04-01,2027-02-04,2027-05-13
-high,similar past years,Dec 17,ucc,0.9,2027-02-18,2027-01-07,2027-04-01
 btspasx,dry,Dec 17,butte creek,0.1,2027-02-04,2026-12-30,2027-02-25
 btspasx,dry,Dec 17,deer creek,0.1,2027-02-18,2027-01-28,2027-03-11
 btspasx,dry,Dec 17,hallwood,0.1,2026-12-31,2026-12-16,2027-01-07
@@ -294,7 +6,7 @@ btspasx,dry,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
 btspasx,dry,Dec 17,mill creek,0.1,2027-02-18,2027-01-28,2027-03-11
 btspasx,dry,Dec 17,total,0.1,2027-01-07,2026-12-23,2027-01-21
 btspasx,dry,Dec 17,ubc,0.1,2027-01-21,2026-12-30,2027-02-11
-btspasx,dry,Dec 17,ucc,0.1,2026-12-23,2026-11-25,2027-01-07
+btspasx,dry,Dec 17,ucc,0.1,2026-12-23,2026-11-25,2026-12-31
 btspasx,dry,Dec 17,butte creek,0.5,2027-03-04,2027-02-04,2027-04-29
 btspasx,dry,Dec 17,deer creek,0.5,2027-03-25,2027-02-25,2027-04-29
 btspasx,dry,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
@@ -308,33 +20,33 @@ btspasx,dry,Dec 17,deer creek,0.9,2027-05-06,2027-04-08,2027-06-03
 btspasx,dry,Dec 17,hallwood,0.9,2027-03-11,2027-02-04,2027-04-01
 btspasx,dry,Dec 17,lfc,0.9,2027-03-11,2027-02-04,2027-03-25
 btspasx,dry,Dec 17,mill creek,0.9,2027-04-15,2027-03-18,2027-05-06
-btspasx,dry,Dec 17,total,0.9,2027-03-25,2027-02-11,2027-04-15
+btspasx,dry,Dec 17,total,0.9,2027-03-25,2027-02-18,2027-04-22
 btspasx,dry,Dec 17,ubc,0.9,2027-04-15,2027-02-04,2027-05-20
-btspasx,dry,Dec 17,ucc,0.9,2027-02-18,2026-12-31,2027-04-08
-btspasx,average,Dec 17,butte creek,0.1,2027-02-04,2027-01-07,2027-02-25
-btspasx,average,Dec 17,deer creek,0.1,2027-02-11,2027-01-28,2027-02-18
-btspasx,average,Dec 17,hallwood,0.1,2026-12-31,2026-12-23,2027-01-14
-btspasx,average,Dec 17,lfc,0.1,2027-01-14,2026-12-23,2027-02-04
-btspasx,average,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-02-18
-btspasx,average,Dec 17,total,0.1,2027-01-14,2026-12-31,2027-02-04
-btspasx,average,Dec 17,ubc,0.1,2027-01-14,2026-12-23,2027-01-21
-btspasx,average,Dec 17,ucc,0.1,2026-12-23,2026-12-16,2027-01-14
-btspasx,average,Dec 17,butte creek,0.5,2027-02-25,2027-02-04,2027-03-25
-btspasx,average,Dec 17,deer creek,0.5,2027-03-11,2027-02-18,2027-03-18
-btspasx,average,Dec 17,hallwood,0.5,2027-01-28,2026-12-30,2027-02-18
-btspasx,average,Dec 17,lfc,0.5,2027-02-11,2027-01-14,2027-03-04
-btspasx,average,Dec 17,mill creek,0.5,2027-03-11,2027-02-25,2027-03-18
-btspasx,average,Dec 17,total,0.5,2027-02-25,2027-02-04,2027-03-11
-btspasx,average,Dec 17,ubc,0.5,2027-02-04,2027-01-14,2027-02-18
-btspasx,average,Dec 17,ucc,0.5,2027-01-14,2026-12-30,2027-01-28
-btspasx,average,Dec 17,butte creek,0.9,2027-04-08,2027-02-25,2027-05-13
-btspasx,average,Dec 17,deer creek,0.9,2027-04-15,2027-04-01,2027-05-06
-btspasx,average,Dec 17,hallwood,0.9,2027-03-11,2027-02-11,2027-04-01
-btspasx,average,Dec 17,lfc,0.9,2027-03-11,2027-02-11,2027-03-25
-btspasx,average,Dec 17,mill creek,0.9,2027-04-08,2027-04-01,2027-04-15
-btspasx,average,Dec 17,total,0.9,2027-04-01,2027-03-11,2027-04-15
-btspasx,average,Dec 17,ubc,0.9,2027-03-11,2027-02-04,2027-04-15
-btspasx,average,Dec 17,ucc,0.9,2027-02-18,2027-01-07,2027-03-18
+btspasx,dry,Dec 17,ucc,0.9,2027-02-11,2026-12-31,2027-04-08
+btspasx,similar past years,Dec 17,butte creek,0.1,2027-02-04,2026-12-31,2027-02-18
+btspasx,similar past years,Dec 17,deer creek,0.1,2027-02-11,2027-01-21,2027-02-25
+btspasx,similar past years,Dec 17,hallwood,0.1,2026-12-31,2026-12-23,2027-01-14
+btspasx,similar past years,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
+btspasx,similar past years,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-03-04
+btspasx,similar past years,Dec 17,total,0.1,2027-01-14,2026-12-23,2027-01-28
+btspasx,similar past years,Dec 17,ubc,0.1,2027-01-14,2026-12-23,2027-01-28
+btspasx,similar past years,Dec 17,ucc,0.1,2026-12-23,2026-12-09,2027-01-14
+btspasx,similar past years,Dec 17,butte creek,0.5,2027-02-25,2027-01-28,2027-03-25
+btspasx,similar past years,Dec 17,deer creek,0.5,2027-03-18,2027-02-25,2027-04-08
+btspasx,similar past years,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
+btspasx,similar past years,Dec 17,lfc,0.5,2027-02-11,2027-01-14,2027-02-25
+btspasx,similar past years,Dec 17,mill creek,0.5,2027-03-11,2027-02-25,2027-03-25
+btspasx,similar past years,Dec 17,total,0.5,2027-02-18,2027-01-28,2027-03-11
+btspasx,similar past years,Dec 17,ubc,0.5,2027-02-04,2026-12-31,2027-03-04
+btspasx,similar past years,Dec 17,ucc,0.5,2027-01-07,2026-12-23,2027-02-04
+btspasx,similar past years,Dec 17,butte creek,0.9,2027-04-01,2027-02-11,2027-05-13
+btspasx,similar past years,Dec 17,deer creek,0.9,2027-05-06,2027-04-08,2027-05-27
+btspasx,similar past years,Dec 17,hallwood,0.9,2027-03-11,2027-02-11,2027-04-01
+btspasx,similar past years,Dec 17,lfc,0.9,2027-03-04,2027-02-04,2027-03-18
+btspasx,similar past years,Dec 17,mill creek,0.9,2027-04-15,2027-04-01,2027-05-06
+btspasx,similar past years,Dec 17,total,0.9,2027-04-01,2027-02-25,2027-04-29
+btspasx,similar past years,Dec 17,ubc,0.9,2027-04-01,2027-02-04,2027-05-13
+btspasx,similar past years,Dec 17,ucc,0.9,2027-02-11,2026-12-31,2027-03-25
 btspasx,wet,Dec 17,butte creek,0.1,2027-01-21,2026-12-30,2027-02-11
 btspasx,wet,Dec 17,deer creek,0.1,2027-02-11,2027-01-28,2027-02-25
 btspasx,wet,Dec 17,hallwood,0.1,2026-12-31,2026-12-16,2027-01-07
@@ -359,27 +71,3 @@ btspasx,wet,Dec 17,mill creek,0.9,2027-04-22,2027-04-08,2027-05-06
 btspasx,wet,Dec 17,total,0.9,2027-04-01,2027-03-04,2027-05-06
 btspasx,wet,Dec 17,ubc,0.9,2027-04-01,2027-01-28,2027-05-20
 btspasx,wet,Dec 17,ucc,0.9,2027-01-28,2026-12-31,2027-02-25
-btspasx,similar past years,Dec 17,butte creek,0.1,2027-02-04,2026-12-31,2027-02-18
-btspasx,similar past years,Dec 17,deer creek,0.1,2027-02-11,2027-01-21,2027-02-25
-btspasx,similar past years,Dec 17,hallwood,0.1,2026-12-31,2026-12-23,2027-01-14
-btspasx,similar past years,Dec 17,lfc,0.1,2027-01-14,2026-12-30,2027-02-04
-btspasx,similar past years,Dec 17,mill creek,0.1,2027-02-11,2027-01-28,2027-03-04
-btspasx,similar past years,Dec 17,total,0.1,2027-01-14,2026-12-23,2027-01-28
-btspasx,similar past years,Dec 17,ubc,0.1,2027-01-14,2026-12-23,2027-01-28
-btspasx,similar past years,Dec 17,ucc,0.1,2026-12-23,2026-12-09,2027-01-14
-btspasx,similar past years,Dec 17,butte creek,0.5,2027-02-25,2027-01-28,2027-03-25
-btspasx,similar past years,Dec 17,deer creek,0.5,2027-03-18,2027-02-25,2027-04-08
-btspasx,similar past years,Dec 17,hallwood,0.5,2027-01-28,2026-12-31,2027-02-18
-btspasx,similar past years,Dec 17,lfc,0.5,2027-02-11,2027-01-14,2027-02-25
-btspasx,similar past years,Dec 17,mill creek,0.5,2027-03-11,2027-02-25,2027-03-25
-btspasx,similar past years,Dec 17,total,0.5,2027-02-18,2027-01-28,2027-03-11
-btspasx,similar past years,Dec 17,ubc,0.5,2027-02-04,2026-12-31,2027-03-04
-btspasx,similar past years,Dec 17,ucc,0.5,2027-01-07,2026-12-23,2027-02-04
-btspasx,similar past years,Dec 17,butte creek,0.9,2027-04-01,2027-02-11,2027-05-13
-btspasx,similar past years,Dec 17,deer creek,0.9,2027-05-06,2027-04-08,2027-05-27
-btspasx,similar past years,Dec 17,hallwood,0.9,2027-03-11,2027-02-11,2027-04-01
-btspasx,similar past years,Dec 17,lfc,0.9,2027-03-04,2027-02-04,2027-03-18
-btspasx,similar past years,Dec 17,mill creek,0.9,2027-04-15,2027-04-01,2027-05-06
-btspasx,similar past years,Dec 17,total,0.9,2027-04-01,2027-02-25,2027-04-29
-btspasx,similar past years,Dec 17,ubc,0.9,2027-04-01,2027-02-04,2027-05-13
-btspasx,similar past years,Dec 17,ucc,0.9,2027-02-18,2026-12-31,2027-03-25
