@@ -6,7 +6,7 @@
 scripts/
 ├── preseason/
 │   ├── run_preseason_models.R   # runs every preseason step in order
-│   ├── btspasx/                 # pCap + abundance fits (historical)
+│   ├── btspasx/                 # pCap + abundance fits, preseason and each forecast date (README)
 │   ├── survival/                # survival to the Delta (README)
 │   ├── stockrecruit/            # stock-recruit prior (README)
 │   └── inseason/                # in-season timing curves (README)
@@ -42,12 +42,12 @@ Run on each forecast date. Like `run_preseason_models.R`, a switch for each step
 
 Step 1 is the `btspasx` capture probability result. It fits whatever `SRJPEdata` holds when it runs, not cut at the data week (README, "Forecast scenarios", known V1 limitation).
 
-Step 2 makes the forecast for `forecast_issue_date` in the config (January 15, February 19, March 19, April 16 or May 14) by calling `run_jpe_forecast()` (section 5 of `forecast_functions.R`):
+Step 2 makes the forecast for `forecast_issue_date` in the config (December 17, January 15, February 19, March 19, April 16 or May 14) by calling `run_jpe_forecast()` (section 5 of `forecast_functions.R`):
 
 1. Stock-recruit prior on each trap's season total and the timing prior (share of the run passed by the data week).
-2. Abundance to date with four versions on every date: catch × PLAD spring-run share ÷ the low, medium and high capture probability scenarios and the season's BT-SPAS-X fit × PLAD share (`btspasx`; a trap with no fit is forecast from its priors alone). See README, "Forecast scenarios".
-3. `JPE.stan`, fit once per version of the abundance to date.
-4. Survival to the Delta and arrival timing, applied to the draws by week under each discharge assumption.
+2. Abundance to date, four versions: the season's BT-SPAS-X fit × PLAD share (`btspasx`; a trap with no fit is forecast from its priors alone) and catch × PLAD spring-run share ÷ the low, medium and high capture probability scenarios. See README, "Forecast scenarios".
+3. `JPE.stan`, fit once for each version named in `capture_probability_scenarios` in the config (WY 2027: `btspasx`).
+4. Survival to the Delta and arrival timing, applied to the draws by week under each discharge scenario in `discharge_lines` (WY 2027: `dry`, `similar past years`, `wet`).
 
 It writes `results/<run_year>_<forecast date>/` (every file and column is described in `results/results.md`) and prints the sampler checks and the Delta JPE. All fish counts are individual spring-run juveniles.
 

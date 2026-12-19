@@ -22,7 +22,7 @@ library(here)
 # A dot name, because the survival scripts start with rm(list = ls()), which
 # leaves dot names alone.
 .run <- list(
-  btspasx         = TRUE,   # step 1: pCap + abundance fits, every past year
+  btspasx         = FALSE,   # step 1: pCap + abundance fits, every past year
   btspasx_exports = FALSE,  # step 1b: optional weekly/annual BT-SPAS-X CSVs
   survival_refit  = FALSE,  # step 2a: only when telemetry or CWT data change (~10 h)
   survival_export = FALSE,  # step 2b: fits -> data/survival/ (fits from Google Drive)
