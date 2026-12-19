@@ -135,10 +135,8 @@ forecast_config <- list(
   #   timing_file                the in-season timing curves (NULL =
   #                              data/inseason/timing_<run_year>.csv.gz, from
   #                              scripts/preseason/inseason/)
-  # INPUT CHECK (2026-11-19): each path below was checked on this branch.
-  #   past_btspasx_dir: abundance_run_2026-11-05/ is not here (only
-  #     abundance_run_2026-09-17/). Regenerate with scripts/preseason/btspasx/01_fit_btspasx.R
-  #     (refit_scope = "all_history") and update the folder date.
+  # past_btspasx_dir is the frozen WY 2027 preseason run (README, "WY 2027
+  # preseason run"); do not change it during the season.
   past_btspasx_dir = here::here("data", "btspasx", "abundance_run_2026-12-15"),
   plad_share_dir = here::here("data", "plad"),
   fork_length_dir = here::here("data", "plad"),
