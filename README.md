@@ -59,7 +59,7 @@ The [SR JPE Independent Peer Review](https://deltacouncil.ca.gov/delta-science-p
 | Stock-recruit | A no-covariate model. |
 | JPE.stan | The model that pulls it all together. Its only change is the removal of survival, which moved into R for a cleaner workflow. |
 | Forecasting covariates | For survival: wet and dry discharge scenarios plus a "similar to past years" weighting of historical years. The wet and dry scenarios are updated with actual discharge data up to the forecast date. |
-| BT-SPAS-X (pCap and abundance models) | No changes since the manuscript was submitted. pCap and abundance are fit to all past years before the season. On every forecast date, pCap is refit with the season's efficiency trials so far and abundance is fit to the season so far. |
+| BT-SPAS-X (pCap and abundance models) | pCap and abundance are fit to all past years before the season. On every forecast date, pCap is refit with the season's efficiency trials so far and abundance is fit to the season so far. |
 
 **V2** covers everything exploratory, conceptual or in progress, including:
 
