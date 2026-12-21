@@ -1,0 +1,20 @@
+mapped_to_sr,btspas_site,sr_site,skip_reason,n
+FALSE,herringer riffle,NA,site_not_mapped_to_stock_recruit_model,17
+FALSE,lcc,NA,site_not_mapped_to_stock_recruit_model,28
+FALSE,live oak,NA,site_not_mapped_to_stock_recruit_model,4
+FALSE,sunset pumps,NA,site_not_mapped_to_stock_recruit_model,4
+FALSE,tisdale,NA,site_not_mapped_to_stock_recruit_model,12
+TRUE,butte creek,butte creek,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/okie dam/propSR_1998.csv.gz,1
+TRUE,butte creek,butte creek,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/okie dam/propSR_2006.csv.gz,1
+TRUE,butte creek,butte creek,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/okie dam/propSR_2026.csv.gz,1
+TRUE,deer creek,deer creek,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/deer creek/propSR_2004.csv.gz,1
+TRUE,deer creek,deer creek,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/deer creek/propSR_2026.csv.gz,1
+TRUE,eye riffle,lfc,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/eye riffle/propSR_2025.csv.gz,1
+TRUE,eye riffle,lfc,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/eye riffle/propSR_2026.csv.gz,1
+TRUE,hallwood,hallwood,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/hallwood/propSR_2000.csv.gz,1
+TRUE,hallwood,hallwood,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/hallwood/propSR_2026.csv.gz,1
+TRUE,knights landing,knights landing,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/knights landing/propSR_2025.csv.gz,1
+TRUE,knights landing,knights landing,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/knights landing/propSR_2026.csv.gz,1
+TRUE,mill creek,mill creek,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/mill creek/propSR_2026.csv.gz,1
+TRUE,ubc,ubc,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/ubc/propSR_2015.csv.gz,1
+TRUE,ubc,ubc,missing_PLAD_file: /Users/Liz/Documents/code/JPE/runSRJPE/data/plad/ubc/propSR_2026.csv.gz,1
