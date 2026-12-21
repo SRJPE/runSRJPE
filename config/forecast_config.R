@@ -11,7 +11,7 @@ forecast_config <- list(
   # below. Step 1's BT-SPAS-X season fit folders are named by it and step 2
   # looks for them by it, so the steps can run on different days (e.g. step 1
   # the day before). Change it before each forecast date.
-  forecast_issue_date = as.Date("2027-01-15"),
+  forecast_issue_date = as.Date("2026-12-17"),
   # JPE model code version (semantic versioning: major = forecast year, minor =
   # an iteration within it, patch = fixes). 0.0.0 = WY 2027, the beta season;
   # WY 2028 = 1.0.0. Names the Google Drive folder (jpe-model-output-storage/
@@ -50,9 +50,11 @@ forecast_config <- list(
   # integrated-trap-model (3b3614f); it is not on this branch.
   #
   # Forecast dates (month-day) and the last Julian week of trap data each one
-  # uses (the week that ended 8 days earlier)
+  # uses (the week that ended 8 days earlier). December dates fall in
+  # run_year - 1 (e.g. 2026-12-17 for run_year 2027).
   schedule = tibble::tribble(
     ~month_day , ~data_week ,
+    "12-17"    , 49L        ,
     "01-15"    ,  1L        ,
     "02-19"    ,  6L        ,
     "03-19"    , 10L        ,
@@ -60,17 +62,18 @@ forecast_config <- list(
     "05-14"    , 18L
   ),
 
-  # Capture probability scenarios. On every forecast date the abundance to
-  # date is given four ways, and the forecast is made once for each (README,
-  # "Forecast scenarios"). Three are a capture probability from the trap's
-  # past efficiency trials (earlier run years, from SRJPEdata), rescaled to
-  # match past BT-SPAS-X abundance fits. Named by the capture probability, so
-  # "low" gives the MOST fish:
-  #   low      the efficiency_low_quantile of the trap's past trials
-  #   medium   the mean of the trap's past trials
-  #   high     the efficiency_high_quantile of the trap's past trials
-  # The fourth, btspasx, is the season's pCap + abundance fit (decided
-  # 2026-11-30): see inseason_fit_dir.
+  # Capture probability scenarios: how the abundance to date at each trap is
+  # estimated. JPE.stan is fit once for each one listed (README, "Forecast
+  # scenarios"). Any of:
+  #   btspasx  the season's pCap + abundance fit to date (see
+  #            inseason_fit_dir). A fitted estimate, not a scenario.
+  #   low      catch to date / the efficiency_low_quantile of the trap's past
+  #            efficiency trials (earlier run years), rescaled to past
+  #            BT-SPAS-X abundance. Low capture probability gives the MOST fish
+  #   medium   the same with the mean of the trap's past trials
+  #   high     the same with the efficiency_high_quantile
+  # WY 2027 reports btspasx only (decided 2026-12-18).
+  capture_probability_scenarios = c("btspasx"),
   efficiency_low_quantile = 0.1,
   efficiency_high_quantile = 0.9,
 
@@ -79,12 +82,13 @@ forecast_config <- list(
   # NULL = data/btspasx/abundance_run_<forecast date>, where that script writes it.
   inseason_fit_dir = NULL,
 
-  # Discharge assumptions for the months ahead, each giving its own Delta JPE.
-  # Dry, average and wet are the 0.16, 0.5 and 0.84 quantiles of each gauge's
-  # monthly maximum over past complete seasons (SRJPEdata); similar past years
-  # samples past seasons weighted by how closely their discharge to date
-  # matches this season's.
-  discharge_lines = c("dry", "average", "wet", "similar past years"),
+  # Discharge scenarios for the months ahead, each giving its own Delta JPE.
+  # Any of: "dry", "average", "wet" (the 0.16, 0.5 and 0.84 quantiles of each
+  # gauge's monthly maximum over past complete seasons, SRJPEdata) and
+  # "similar past years" (past seasons sampled, weighted by how closely their
+  # discharge to date matches this season's). WY 2027 reports dry, similar
+  # past years and wet (decided 2026-12-18).
+  discharge_lines = c("dry", "similar past years", "wet"),
   # Survival of fish smaller than the tagged fish (70 mm): "lorenzen" (decided
   # 2026-11-19), "extrapolate" or "clamp" (see section 2 of scripts/forecast/forecast_functions.R)
   survival_small_fish = "lorenzen",
@@ -131,10 +135,8 @@ forecast_config <- list(
   #   timing_file                the in-season timing curves (NULL =
   #                              data/inseason/timing_<run_year>.csv.gz, from
   #                              scripts/preseason/inseason/)
-  # INPUT CHECK (2026-11-19): each path below was checked on this branch.
-  #   past_btspasx_dir: abundance_run_2026-11-05/ is not here (only
-  #     abundance_run_2026-09-17/). Regenerate with scripts/preseason/btspasx/01_fit_btspasx.R
-  #     (refit_scope = "all_history") and update the folder date.
+  # past_btspasx_dir is the frozen WY 2027 preseason run (README, "WY 2027
+  # preseason run"); do not change it during the season.
   past_btspasx_dir = here::here("data", "btspasx", "abundance_run_2026-12-15"),
   plad_share_dir = here::here("data", "plad"),
   fork_length_dir = here::here("data", "plad"),

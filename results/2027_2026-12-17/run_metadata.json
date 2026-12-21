@@ -1,0 +1,565 @@
+{
+  "run_year": 2027,
+  "forecast_date": "2026-12-17",
+  "data_week": 49,
+  "versions": "btspasx",
+  "discharge_lines": ["dry", "similar past years", "wet"],
+  "inseason_fit_dir": "C:/Users/Liz/Documents/runSRJPE/data/btspasx/abundance_run_2026-12-17",
+  "tributaries": ["ucc", "ubc", "mill creek", "deer creek", "butte creek", "hallwood", "lfc"],
+  "delta_tributaries": ["ucc", "ubc", "mill creek", "deer creek", "butte creek", "hallwood", "lfc"],
+  "prior_only_tributaries": {
+    "btspasx": ["mill creek", "deer creek", "lfc"]
+  },
+  "spawners": [
+    {
+      "trib": "ucc",
+      "brood_year_used": 2026,
+      "spawners": 27
+    },
+    {
+      "trib": "ubc",
+      "brood_year_used": 2026,
+      "spawners": 35
+    },
+    {
+      "trib": "mill creek",
+      "brood_year_used": 2026,
+      "spawners": 151
+    },
+    {
+      "trib": "deer creek",
+      "brood_year_used": 2026,
+      "spawners": 681
+    },
+    {
+      "trib": "butte creek",
+      "brood_year_used": 2026,
+      "spawners": 3514
+    },
+    {
+      "trib": "hallwood",
+      "brood_year_used": 2024,
+      "spawners": 668
+    },
+    {
+      "trib": "lfc",
+      "brood_year_used": 2026,
+      "spawners": 4169
+    }
+  ],
+  "timing_source": "C:/Users/Liz/Documents/runSRJPE/data/inseason/timing_2027.csv.gz",
+  "discharge_as_of": "2026-12-17",
+  "plad_share_dir": "C:/Users/Liz/Documents/runSRJPE/data/plad",
+  "past_btspasx_dir": "C:/Users/Liz/Documents/runSRJPE/data/btspasx/abundance_run_2026-12-15",
+  "stock_recruit_dir": "C:/Users/Liz/Documents/runSRJPE/data/stockrecruit",
+  "survival_export_dir": "C:/Users/Liz/Documents/runSRJPE/data/survival",
+  "survival_small_fish": "lorenzen",
+  "travel_time_small_fish": "clamp",
+  "release_group_effect": "month",
+  "discharge_scenarios": [
+    {
+      "series": "knights landing",
+      "month": 1,
+      "line": "dry",
+      "q": 11547.375
+    },
+    {
+      "series": "knights landing",
+      "month": 1,
+      "line": "average",
+      "q": 24863.1578947368
+    },
+    {
+      "series": "knights landing",
+      "month": 1,
+      "line": "wet",
+      "q": 27817.8252688172
+    },
+    {
+      "series": "knights landing",
+      "month": 2,
+      "line": "dry",
+      "q": 9674.86666666666
+    },
+    {
+      "series": "knights landing",
+      "month": 2,
+      "line": "average",
+      "q": 25398.9583333333
+    },
+    {
+      "series": "knights landing",
+      "month": 2,
+      "line": "wet",
+      "q": 27700.029455081
+    },
+    {
+      "series": "knights landing",
+      "month": 3,
+      "line": "dry",
+      "q": 11511.7113402062
+    },
+    {
+      "series": "knights landing",
+      "month": 3,
+      "line": "average",
+      "q": 25497.8494623656
+    },
+    {
+      "series": "knights landing",
+      "month": 3,
+      "line": "wet",
+      "q": 27653.625
+    },
+    {
+      "series": "knights landing",
+      "month": 4,
+      "line": "dry",
+      "q": 7836.61666666667
+    },
+    {
+      "series": "knights landing",
+      "month": 4,
+      "line": "average",
+      "q": 15303.125
+    },
+    {
+      "series": "knights landing",
+      "month": 4,
+      "line": "wet",
+      "q": 24707.9938596491
+    },
+    {
+      "series": "knights landing",
+      "month": 5,
+      "line": "dry",
+      "q": 6039.24583333333
+    },
+    {
+      "series": "knights landing",
+      "month": 5,
+      "line": "average",
+      "q": 9509.16666666667
+    },
+    {
+      "series": "knights landing",
+      "month": 5,
+      "line": "wet",
+      "q": 21578.1202749141
+    },
+    {
+      "series": "knights landing",
+      "month": 11,
+      "line": "dry",
+      "q": 5008.38041237113
+    },
+    {
+      "series": "knights landing",
+      "month": 11,
+      "line": "average",
+      "q": 7250.52083333333
+    },
+    {
+      "series": "knights landing",
+      "month": 11,
+      "line": "wet",
+      "q": 12595.5083333333
+    },
+    {
+      "series": "knights landing",
+      "month": 12,
+      "line": "dry",
+      "q": 7867.57916666667
+    },
+    {
+      "series": "knights landing",
+      "month": 12,
+      "line": "average",
+      "q": 16750
+    },
+    {
+      "series": "knights landing",
+      "month": 12,
+      "line": "wet",
+      "q": 26838.3333333333
+    },
+    {
+      "series": "butte creek",
+      "month": 1,
+      "line": "dry",
+      "q": 391.502083333333
+    },
+    {
+      "series": "butte creek",
+      "month": 1,
+      "line": "average",
+      "q": 1122.93229166667
+    },
+    {
+      "series": "butte creek",
+      "month": 1,
+      "line": "wet",
+      "q": 3682.28333333333
+    },
+    {
+      "series": "butte creek",
+      "month": 2,
+      "line": "dry",
+      "q": 391.311666666667
+    },
+    {
+      "series": "butte creek",
+      "month": 2,
+      "line": "average",
+      "q": 1446.71354166667
+    },
+    {
+      "series": "butte creek",
+      "month": 2,
+      "line": "wet",
+      "q": 5295.56785714286
+    },
+    {
+      "series": "butte creek",
+      "month": 3,
+      "line": "dry",
+      "q": 487.12625
+    },
+    {
+      "series": "butte creek",
+      "month": 3,
+      "line": "average",
+      "q": 1602.29166666667
+    },
+    {
+      "series": "butte creek",
+      "month": 3,
+      "line": "wet",
+      "q": 3488.92916666667
+    },
+    {
+      "series": "butte creek",
+      "month": 4,
+      "line": "dry",
+      "q": 404.149583333333
+    },
+    {
+      "series": "butte creek",
+      "month": 4,
+      "line": "average",
+      "q": 783.4375
+    },
+    {
+      "series": "butte creek",
+      "month": 4,
+      "line": "wet",
+      "q": 1533.63333333333
+    },
+    {
+      "series": "butte creek",
+      "month": 5,
+      "line": "dry",
+      "q": 288.515416666667
+    },
+    {
+      "series": "butte creek",
+      "month": 5,
+      "line": "average",
+      "q": 466.552083333333
+    },
+    {
+      "series": "butte creek",
+      "month": 5,
+      "line": "wet",
+      "q": 1268.6575
+    },
+    {
+      "series": "butte creek",
+      "month": 11,
+      "line": "dry",
+      "q": 166.29375
+    },
+    {
+      "series": "butte creek",
+      "month": 11,
+      "line": "average",
+      "q": 314.729166666667
+    },
+    {
+      "series": "butte creek",
+      "month": 11,
+      "line": "wet",
+      "q": 625.344166666667
+    },
+    {
+      "series": "butte creek",
+      "month": 12,
+      "line": "dry",
+      "q": 257.38625
+    },
+    {
+      "series": "butte creek",
+      "month": 12,
+      "line": "average",
+      "q": 921.416666666667
+    },
+    {
+      "series": "butte creek",
+      "month": 12,
+      "line": "wet",
+      "q": 3164.10416666666
+    },
+    {
+      "series": "feather river",
+      "month": 1,
+      "line": "dry",
+      "q": 1375
+    },
+    {
+      "series": "feather river",
+      "month": 1,
+      "line": "average",
+      "q": 4397.91666666667
+    },
+    {
+      "series": "feather river",
+      "month": 1,
+      "line": "wet",
+      "q": 14509.5
+    },
+    {
+      "series": "feather river",
+      "month": 2,
+      "line": "dry",
+      "q": 1511.12
+    },
+    {
+      "series": "feather river",
+      "month": 2,
+      "line": "average",
+      "q": 6048.45833333333
+    },
+    {
+      "series": "feather river",
+      "month": 2,
+      "line": "wet",
+      "q": 27677.96
+    },
+    {
+      "series": "feather river",
+      "month": 3,
+      "line": "dry",
+      "q": 1566.96
+    },
+    {
+      "series": "feather river",
+      "month": 3,
+      "line": "average",
+      "q": 14131
+    },
+    {
+      "series": "feather river",
+      "month": 3,
+      "line": "wet",
+      "q": 38757.5333333333
+    },
+    {
+      "series": "feather river",
+      "month": 4,
+      "line": "dry",
+      "q": 1628
+    },
+    {
+      "series": "feather river",
+      "month": 4,
+      "line": "average",
+      "q": 6734.25
+    },
+    {
+      "series": "feather river",
+      "month": 4,
+      "line": "wet",
+      "q": 24211.605
+    },
+    {
+      "series": "feather river",
+      "month": 5,
+      "line": "dry",
+      "q": 2828.73333333333
+    },
+    {
+      "series": "feather river",
+      "month": 5,
+      "line": "average",
+      "q": 4612.0625
+    },
+    {
+      "series": "feather river",
+      "month": 5,
+      "line": "wet",
+      "q": 17188.0716666667
+    },
+    {
+      "series": "feather river",
+      "month": 11,
+      "line": "dry",
+      "q": 1693.08
+    },
+    {
+      "series": "feather river",
+      "month": 11,
+      "line": "average",
+      "q": 2464
+    },
+    {
+      "series": "feather river",
+      "month": 11,
+      "line": "wet",
+      "q": 3535.79166666667
+    },
+    {
+      "series": "feather river",
+      "month": 12,
+      "line": "dry",
+      "q": 1902.4
+    },
+    {
+      "series": "feather river",
+      "month": 12,
+      "line": "average",
+      "q": 3758.125
+    },
+    {
+      "series": "feather river",
+      "month": 12,
+      "line": "wet",
+      "q": 15402.6233333333
+    }
+  ],
+  "data_through": {
+    "rst_catch": [
+      {
+        "trib": "ucc",
+        "site": "ucc",
+        "last_catch_date": "2026-11-23",
+        "run_year_last_week": 47,
+        "run_year_last_week_ends": "2026-11-25"
+      },
+      {
+        "trib": "ubc",
+        "site": "ubc",
+        "last_catch_date": "2026-11-23",
+        "run_year_last_week": 47,
+        "run_year_last_week_ends": "2026-11-25"
+      },
+      {
+        "trib": "mill creek",
+        "site": "mill creek",
+        "last_catch_date": "2026-06-26",
+        "run_year_last_week": null,
+        "run_year_last_week_ends": null
+      },
+      {
+        "trib": "deer creek",
+        "site": "deer creek",
+        "last_catch_date": "2026-11-04",
+        "run_year_last_week": null,
+        "run_year_last_week_ends": null
+      },
+      {
+        "trib": "butte creek",
+        "site": "butte creek",
+        "last_catch_date": "2026-12-07",
+        "run_year_last_week": 49,
+        "run_year_last_week_ends": "2026-12-09"
+      },
+      {
+        "trib": "hallwood",
+        "site": "hallwood",
+        "last_catch_date": "2026-12-12",
+        "run_year_last_week": 50,
+        "run_year_last_week_ends": "2026-12-16"
+      },
+      {
+        "trib": "lfc",
+        "site": "eye riffle",
+        "last_catch_date": "2026-06-05",
+        "run_year_last_week": null,
+        "run_year_last_week_ends": null
+      }
+    ],
+    "discharge_monthly": [
+      {
+        "series": "knights landing",
+        "last_month": "2026-12"
+      },
+      {
+        "series": "butte creek",
+        "last_month": "2026-12"
+      },
+      {
+        "series": "feather river",
+        "last_month": "2026-12"
+      }
+    ],
+    "discharge_weekly": [
+      {
+        "gauge": "butte creek",
+        "site_group": "butte creek",
+        "last_week": 50,
+        "year": 2026,
+        "week_ends": "2026-12-16"
+      },
+      {
+        "gauge": "knights landing",
+        "site_group": "knights landing",
+        "last_week": 50,
+        "year": 2026,
+        "week_ends": "2026-12-16"
+      },
+      {
+        "gauge": "feather river",
+        "site_group": "upper feather hfc",
+        "last_week": 35,
+        "year": 2026,
+        "week_ends": "2026-09-02"
+      },
+      {
+        "gauge": "feather river",
+        "site_group": "upper feather lfc",
+        "last_week": 49,
+        "year": 2026,
+        "week_ends": "2026-12-09"
+      },
+      {
+        "gauge": "feather river",
+        "site_group": "lower feather river",
+        "last_week": 50,
+        "year": 2026,
+        "week_ends": "2026-12-16"
+      }
+    ]
+  },
+  "seed": 123,
+  "chains": 4,
+  "iter_warmup": 1000,
+  "iter_sampling": 2000,
+  "fit_diagnostics": [
+    {
+      "capture_probability_scenario": "btspasx",
+      "pass": true,
+      "flag_reasons": ""
+    }
+  ],
+  "run_at": "2026-12-18T15:48:38",
+  "r_version": "4.6.2",
+  "package_versions": {
+    "cmdstanr": "0.9.0",
+    "SRJPEdata": "2.1.0",
+    "SRJPEmodel": "0.1.0"
+  },
+  "cmdstan_version": "2.40.0",
+  "runsrjpe_git_commit": "e7c5a8c105e409a01cba75432686f2331066239c",
+  "jpe_version": "0.0.0",
+  "drive_dir": "jpe-model-output-storage/0.0.0/dec/jpe"
+}

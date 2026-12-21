@@ -1,0 +1,5 @@
+capture_probability_scenario,chain,num_divergent,num_max_treedepth,ebfmi
+btspasx,1,0,0,0.9492249695902572
+btspasx,2,0,0,1.0440904011773506
+btspasx,3,0,0,1.028214126071353
+btspasx,4,0,0,1.0696353610705112
