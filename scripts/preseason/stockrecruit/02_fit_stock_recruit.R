@@ -2,15 +2,16 @@
 # -----------------------------------------------------------------------------
 # Fits the stock-recruit model (mu or null, data/stockrecruit/model_choice.csv)
 # for each tributary in the config, with cmdstanr, escalating the sampler until
-# the fit is clean (stock_recruit_functions.R). Stops if any series has fewer
-# than 4 brood years or never gets a clean fit.
+# the fit is clean (stock_recruit_functions.R). A series that never gets a clean
+# fit uses its last one and is flagged in stock_recruit_fits.csv. Stops if any
+# series has fewer than 4 brood years.
 #
 # Reads:  data/stockrecruit/juvenile_estimates/juv_estimates.csv (step 01)
 #         data/stockrecruit/model_choice.csv; SRJPEdata::annual_adult;
 #         config/forecast_config.R (tributaries and their adult series)
 # Writes (data/stockrecruit/), the files the forecast reads (stock_recruit_prior()):
 #   stock_recruit_draws.csv        trib, am, model, draw, alpha, beta (NA for mu), sd_pro
-#   stock_recruit_fits.csv         one row per series: model, adult series, years, sampler tier
+#   stock_recruit_fits.csv         one row per series: model, adult series, years, sampler tier, pass and flag_reasons
 #   stock_recruit_diagnostics.csv  every sampler tier tried, with the diagnostic screen
 #   stock_recruit_data.csv         the stock-recruit pairs each fit used
 # Uploads each fit (.rds) to the model output Google Drive, stockrecruit/,
@@ -51,7 +52,8 @@ fits <- pmap(select(series, trib, am, adult_stream, adult_data_type, model), fun
   label <- paste0(trib, "_", am, " (", model, ", ", nrow(d), " brood years)")
   message(label)
   res <- fit_with_escalation(build_model_spec(d, model), seed_from_key(trib, am, model, "v1"), label)
-  if (!res$clean) stop(label, ": no clean fit after the last sampler tier")
+  if (is.null(res$fit)) stop(label, ": every sampler tier failed to sample")
+  if (!res$clean) message("  ", label, " FLAGGED, using the ", res$tier, " fit: ", res$flag_reasons)
   drive_file <- gd_file_name(Sys.Date(), "stockrecruit", paste0("ricker", model), stream = adult_stream, site = trib)
   gd_upload(res$fit, file.path(gd_sr_dir, drive_file))
   pars <- c("alpha", if (model == "null") "beta", "sd_pro")
@@ -66,7 +68,7 @@ fits <- pmap(select(series, trib, am, adult_stream, adult_data_type, model), fun
                    sd_pro = signif(draws$sd_pro, 10)),
     fit = tibble(trib = trib, am = am, adult_stream = adult_stream, adult_data_type = adult_data_type, model = model,
                  n_draws = nrow(draws), n_years = nrow(d), brood_years = paste0(min(d$brood_year), "-", max(d$brood_year)),
-                 sampler_tier = res$tier, drive_file = drive_file),
+                 sampler_tier = res$tier, pass = res$clean, flag_reasons = res$flag_reasons, drive_file = drive_file),
     attempts = mutate(res$attempts, trib = trib, am = am, model = model, .before = 1),
     data = mutate(d, am = am, .after = site)
   )

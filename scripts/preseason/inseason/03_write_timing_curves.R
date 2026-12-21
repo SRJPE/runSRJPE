@@ -32,8 +32,9 @@ curves <- map(set_names(tribs), function(trib) {
     pivot_wider(id_cols = draw, names_from = model_week, values_from = share) |>
     select(all_of(as.character(issue_weeks))) |>
     as.matrix()
-  # same seed as the in-season repo's hand-off: run year x 100 + the tributary's position
-  m <- timing_curves(week_draws, seed = as.integer(run_year) * 100L + match(trib, tribs))
+  # the config's seed + the tributary's position, so each tributary's curves are
+  # shuffled into a different order
+  m <- timing_curves(week_draws, seed = forecast_config$seed + match(trib, tribs))
   check_timing_curve(m, trib)
   m
 })

@@ -24,6 +24,7 @@
 
 library(tidyverse)
 library(here)
+source(here("config", "forecast_config.R")) # seed
 source(here("scripts", "forecast", "forecast_functions.R")) # predict_survival(), predict_travel_time(), draw_re() (section 2)
 
 n_draws <- 2000
@@ -39,7 +40,7 @@ walk(c(tab_dir, fig_dir), \(d) dir.create(d, recursive = TRUE, showWarnings = FA
 tt_pars  <- read_csv(file.path(ex, "travel_time_pars.csv.gz"), show_col_types = FALSE)
 tt_sites <- read_csv(file.path(ex, "travel_time_sites.csv"), show_col_types = FALSE)
 
-set.seed(20261119)
+set.seed(forecast_config$seed)
 draws <- sort(sample(tt_pars$draw, min(n_draws, nrow(tt_pars))))
 
 site_order <- c("ucc", "ubc", "mill creek", "deer creek", "okie dam", "hallwood", "lfc")

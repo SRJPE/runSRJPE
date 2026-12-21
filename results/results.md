@@ -1,14 +1,15 @@
 # results/
 
-Results are written by `scripts/forecast/run_forecast.R` and are structured to have one folder per forecast date. These folders should not be edited by hand but produced by running with the same config. `run_metadata.json` records the inputs used. The JPE.stan fits and the Delta JPE draws are also uploaded as `.rds` to the model output Google Drive (`<month>/jpe/<capture_probability_scenario>/`; see `scripts/forecast/run_forecast.R`).
+Results are written by `scripts/forecast/run_forecast.R` and are structured to have one folder per forecast date. Each folder holds the scenarios named in `config/forecast_config.R` (`capture_probability_scenarios`, `discharge_lines`); for WY 2027 that is `btspasx` with `dry`, `similar past years` and `wet` (README, "Forecast scenarios"). These folders should not be edited by hand but produced by running with the same config. `run_metadata.json` records the inputs used. The JPE.stan fits and the Delta JPE draws are also uploaded as `.rds` to the model output Google Drive (`<month>/jpe/<capture_probability_scenario>/`; see `scripts/forecast/run_forecast.R`).
 
 ```
 results/
 ├── <run_year>_<forecast_issue_date>/
-│   ├── draws_<capture_probability_scenario>.csv.gz  # posterior draws, by scenario (low, medium, high, btspasx)
+│   ├── draws_<capture_probability_scenario>.csv.gz  # posterior draws, one file per capture probability scenario run (WY 2027: btspasx)
 │   ├── stan_data_<capture_probability_scenario>.json # the data each fit was given (Stan JSON)
 │   ├── summary.csv               # median, 80% interval, R-hat, ESS
 │   ├── diagnostics.csv           # divergences, tree-depth hits, E-BFMI by chain
+│   ├── fit_diagnostics.csv       # one row per fit: worst R-hat and ESS, sampler checks, pass or flagged
 │   ├── trap_forecasts.csv        # season total at each trap (fish)
 │   ├── delta_jpe.csv             # Delta JPE by capture probability scenario, discharge scenario and tributary
 │   ├── delta_draws.csv.gz        # draws of the Delta JPE total
@@ -31,8 +32,8 @@ Fish counts are **spring-run juveniles (individual fish)**. Every `median`, `lo8
 
 | Column | Meaning |
 |---|---|
-| `capture_probability_scenario` | How abundance to date was estimated, all four on every forecast date (README, "Forecast scenarios"). `low`, `medium`, `high`: catch to date divided by the low (10th percentile), mean, or high (90th percentile) trap efficiency of past mark-recapture trials (so `low` capture probability gives the **highest** abundance). `btspasx`: the season's BT-SPAS-X capture probability and abundance fit to date (a fitted estimate, not a scenario); a trap with no fit is forecast from its priors alone. |
-| `discharge_scenario` | Monthly maximum discharge assumed for the months ahead in the survival model: `dry`, `average`, `wet` (the 16th, 50th and 84th percentile of each gauge's monthly maximum over past complete seasons) or `similar past years` (a past season sampled per draw, weighted by how closely its discharge to date matches this season's). Months before the forecast month use the run year's observed discharge; the forecast month uses the larger of observed and assumed. |
+| `capture_probability_scenario` | How abundance to date was estimated (README, "Forecast scenarios"). `btspasx` (reported for WY 2027): the season's BT-SPAS-X capture probability and abundance fit to date (a fitted estimate, not a scenario); a trap with no fit is forecast from its priors alone. Available when added to `capture_probability_scenarios`: `low`, `medium`, `high`, catch to date divided by the low (10th percentile), mean, or high (90th percentile) trap efficiency of past mark-recapture trials (so `low` capture probability gives the **highest** abundance). |
+| `discharge_scenario` | Monthly maximum discharge assumed for the months ahead in the survival model: `dry`, `average`, `wet` (the 16th, 50th and 84th percentile of each gauge's monthly maximum over past complete seasons) or `similar past years` (a past season sampled per draw, weighted by how closely its discharge to date matches this season's). WY 2027 reports `dry`, `similar past years` and `wet`. Months before the forecast month use the run year's observed discharge; the forecast month uses the larger of observed and assumed. |
 | `forecast_date` | The forecast's schedule date, as month and day (`Jan 15`). The year is the folder's run year. |
 | `trib` | Tributary (rotary screw trap): `ucc` Upper Clear Creek, `ubc` Upper Battle Creek, `lfc` Feather River (Eye Riffle trap), `hallwood` Yuba River (Hallwood trap), `butte creek`, `deer creek`, `mill creek`. `total` is the sum over tributaries, computed draw by draw. |
 
@@ -73,11 +74,13 @@ One row per scenario pair, for the headline numbers. `jpe_median`, `jpe_lo80`, `
 | `marked_weeks` | `btspasx` rows only: weeks where BT-SPAS-X abundance sits at the model's upper bound. |
 | `marked_share` | `btspasx` rows only: share of the abundance to date in those weeks. |
 
-### summary.csv, diagnostics.csv
+### summary.csv, diagnostics.csv, fit_diagnostics.csv
 
 `summary.csv`: one row per scenario, model parameter and tributary. `parameter`: `pred_lgNtot` log season total at the trap (log fish), `lt_cp` logit share of the run passed by the trap by the data week. `rhat`, `ess_bulk`, `ess_tail`: convergence (R-hat should be under 1.01) and effective sample sizes. `observed` as in `trap_forecasts.csv` (by scenario).
 
 `diagnostics.csv`: one row per scenario and MCMC chain. `num_divergent` divergent transitions, `num_max_treedepth` iterations that hit the maximum tree depth (both should be 0), `ebfmi` energy Bayesian fraction of missing information (under 0.3 is a problem).
+
+`fit_diagnostics.csv`: one row per scenario, from `SRJPEmodel::compute_diagnostics()`, over every parameter of the fit. `max_rhat` and `min_ess_per_chain` are the worst values (`rhat_variable` and `ess_variable` name the parameter), `n_divergent`, `n_max_treedepth` and `min_ebfmi` the sampler checks. `pass` is TRUE if R-hat is at most 1.01, ESS at least 100 per chain, there are no divergences or tree-depth hits, and E-BFMI is at least 0.3; otherwise `flag_reasons` says why. A flagged fit does not stop the run.
 
 ### survival_flags.csv
 

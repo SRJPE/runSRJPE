@@ -34,7 +34,7 @@ library(loo)
 source(here("scripts", "gdrive_functions.R")) # gd_write_rds(), gd_path(), gd_file_name()
 
 runs_to_fit <- c("G1")          # add "G0" for the comparison
-nchains <- 4; nwarmup <- 1000; nsamp <- 1000; adapt_delta <- 0.95; seed <- 123
+nchains <- 4; nwarmup <- 1000; nsamp <- 1000; adapt_delta <- 0.95; seed <- forecast_config$seed
 gamma_prior <- c(mu = 1, sd = 0.5)
 
 ow_file <- here("results", "survival", "fit_CWT_oneway_Hmed.Rdata")

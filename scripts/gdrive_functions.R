@@ -65,11 +65,11 @@ gd_file_name <- function(date, model, component, run_year = NULL, stream = NULL,
   paste0(paste(vapply(parts, field, ""), collapse = "-"), ext)
 }
 
-# The month folder of a forecast date: jan, feb, mar, apr or may
+# The month folder of a forecast date: dec, jan, feb, mar, apr or may
 gd_month_folder <- function(forecast_date) {
   month <- tolower(format(as.Date(forecast_date), "%b"))
-  if (!month %in% c("jan", "feb", "mar", "apr", "may")) {
-    stop("no Google Drive month folder for forecast date ", forecast_date, " (jan-may only)")
+  if (!month %in% c("dec", "jan", "feb", "mar", "apr", "may")) {
+    stop("no Google Drive month folder for forecast date ", forecast_date, " (dec-may only)")
   }
   month
 }
