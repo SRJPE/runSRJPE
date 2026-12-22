@@ -77,7 +77,7 @@ forecast_config <- list(
   efficiency_low_quantile = 0.1,
   efficiency_high_quantile = 0.9,
 
-  # The season's pCap + abundance fit (fit_index.csv and <site>_<run year>.csv.gz),
+  # The season's pCap + abundance fit (fit_index.csv and one draws .csv.gz per site),
   # made on every forecast date by step 1 of scripts/forecast/run_forecast.R.
   # NULL = data/btspasx/abundance_run_<forecast date>, where that script writes it.
   inseason_fit_dir = NULL,

@@ -41,8 +41,8 @@ The December 17, 2026 forecast utilized trap data through Julian week 49 (ends 2
 | `similar past years` | 1,083,000 | 80,000 – 2,402,000 | 2027-02-18 |
 | `wet` | 2,055,000 | 546,000 – 3,967,000 | 2027-02-18 |
 
-- **Season fits:** BT-SPAS-X produced abundance estimates for Clear (`ucc`), Battle (`ubc`), Butte and Yuba (`hallwood`). Mill Creek, Deer Creek and the Feather River had no catch yet this season, and no WY 2027 BT-SPAS-X fit; forecasts for these tribs were forecast from their stock-recruit and timing priors alone.
-- **Diagnostics:** the JPE.stan fit passed every check (`fit_diagnostics.csv`). All 5 BT-SPAS-X season abundance fits were flagged for low ESS (and 4 for R-hat), mostly in the spline and in weeks without catch.
+- **Season fits:** BT-SPAS-X produced abundance estimates for Clear (`ucc`), Battle (`ubc`), Butte and Yuba (`hallwood`), plus Lower Clear Creek (`lcc`), which is not forecast. Mill Creek, Deer Creek and the Feather River had no catch yet this season, and no WY 2027 BT-SPAS-X fit; forecasts for these tribs were forecast from their stock-recruit and timing priors alone.
+- **Diagnostics:** the JPE.stan fit passed every check (`fit_diagnostics.csv`). All 5 BT-SPAS-X season abundance fits (`fit_index.csv`) were flagged for low ESS (and 4 for R-hat), mostly in the spline and in weeks without catch. All 3 pCap fits were flagged (`pcap_diagnostics.csv`): `pcapall` 134 divergences, `pcapkl` R-hat 1.024 and min ESS 78 per chain, `pcaptis` 39 divergences.
 - **Rerun.** The forecast was first run on 2026-12-17 (commit `25e45ae`) with all four capture probability and four discharge scenarios, and was not uploaded to Google Drive. It was rerun on 2026-12-18 with the WY 2027 reported scenarios and uploaded; the rerun also refit the BT-SPAS-X season fit on a different machine. Delta JPE medians moved 1–3% and arrival dates did not change. The 2026-12-18 results replace the first run's.
 
 ## V1: the WY 2027 modeling suite
@@ -106,10 +106,10 @@ Months before the forecast month use the season's observed discharge.
 |---|---|---|
 | `btspasx` | The season's BT-SPAS-X fit to date × PLAD spring-run share. The pCap models are refit with the season's efficiency trials so far, and abundance is fit to the season so far, by step 1 of `scripts/forecast/run_forecast.R` on each forecast date. A fitted estimate using real-time data, not a "scenario". | reported |
 | `low` | Catch to date × PLAD spring-run share, divided by the 10th percentile of the trap's past efficiency trials (`efficiency_low_quantile`). The lowest capture probability produces the **most** fish. | available |
-| `medium` | The same, divided by the mean efficiency of the trap's past trials. | available |
+| `medium` | The same, divided by the trap's pooled past efficiency (all recaptures / all releases). | available |
 | `high` | The same, divided by the 90th percentile of the trap's past trials (`efficiency_high_quantile`). The highest capture probability produces the **fewest** fish. | available |
 
-`low`, `medium` and `high` use only earlier run years' efficiency trials. The season's own trials enter only through `btspasx`. All four are computed on every run and written to `model_inputs.csv`; only those named in `capture_probability_scenarios` are fit.
+`low`, `medium` and `high` use only earlier run years' efficiency trials. The season's own trials enter only through `btspasx`. The inputs of all four (efficiencies, past ratios, BT-SPAS-X abundance to date) are written to `model_inputs.csv` on every run; only the scenarios named in `capture_probability_scenarios` are fit.
 
 A trap with no abundance to date is forecast from its stock-recruit and timing priors alone. In `btspasx` this means no BT-SPAS-X fit for the trap this season (for example no catch, or too few weeks or efficiency trials early in the season); `btspasx` never borrows a number from the other three, so it is purely the fit (decided 2026-11-30). In `low`, `medium` and `high` it means no catch yet. `observed` in `trap_forecasts.csv` and `summary.csv` says which traps were forecast from priors alone.
 
@@ -121,8 +121,8 @@ Two control scripts run everything, and the settings for each run are in `config
 
 **Preseason: once before the season** (when the season's adult counts are available):
 
-1. Run `source("scripts/preseason/run_preseason_models.R")`. It fits pCap and abundance to every past year, then the stock-recruit and in-season timing models, and writes their draws to `data/`. Survival is switched off by default: `data/survival/` already holds the WY 2027 model fit by Bill Pine in November 2026.
-2. The script stops after the pCap and abundance fits. Set `past_btspasx_dir` in the config to the new `data/btspasx/abundance_run_<date>/` folder, set `.run$btspasx <- FALSE` at the top of the script, and run it again.
+1. Set `.run$btspasx <- TRUE` at the top of `scripts/preseason/run_preseason_models.R` (it is `FALSE` in the repository, because the WY 2027 run is frozen) and run `source("scripts/preseason/run_preseason_models.R")`. It fits pCap and abundance to every past year, then the stock-recruit and in-season timing models, and writes their draws to `data/`. Survival is switched off by default: `data/survival/` already holds the WY 2027 model fit by Bill Pine in November 2026.
+2. The script stops after the pCap and abundance fits. Set `past_btspasx_dir` in the config to the new `data/btspasx/abundance_run_<date>/` folder, set `.run$btspasx <- FALSE` again, and rerun the script.
 
 **For each forecast date:**
 
@@ -131,7 +131,7 @@ Two control scripts run everything, and the settings for each run are in `config
 
 Outputs go to `results/<run_year>_<forecast_issue_date>/` (see `results/results.md`). `scripts/scripts.md` gives an overview of the scripts, and each `scripts/preseason/` folder's README describes its steps.
 
-**Model fits and Google Drive (WY 2027).** Each time a script fits a model it uploads the fit as an `.rds` file to the model output Google Drive (`jpe-model-output-storage/0.0.0/`) and writes what the next step needs as `.csv`, committed to git. Later steps read the CSVs; nothing is saved as `.rds` or `.Rdata` in the repository. Done for BT-SPAS-X (`preseason-btspasx/`, or `<month>/btspasx/` for a season fit), stock-recruit (`stockrecruit/`) and the in-season timing model (`inseason/`), with `scripts/gdrive_functions.R`. File names are `date-model-component[-runyear][-stream-site][-scenario]-version.rds`, dated by the forecast date for season fits and by the fit date for preseason models. A failed upload warns, and the script stops at the end listing it. The JPE forecast uploads its fits, Delta JPE draws and metadata to `<month>/jpe/` (step 2 of `scripts/forecast/run_forecast.R`). Still marked `# TODO (Google Drive)`: the survival downloads (survival was not refit in V1; its fits were uploaded by hand).
+**Model fits and Google Drive (WY 2027).** Each time a script fits a model it uploads the fit as an `.rds` file to the model output Google Drive (`jpe-model-output-storage/0.0.0/`) and writes what the next step needs as `.csv`, committed to git. Later steps read the CSVs; no model fit is saved as `.rds` or `.Rdata` in the repository (the only `.Rdata` files in git are the reference outputs in `results/original_results/`). Done for BT-SPAS-X (`preseason-btspasx/`, or `<month>/btspasx/` for a season fit), stock-recruit (`stockrecruit/`), the in-season timing model (`inseason/`) and the survival refit scripts (`survivaltt/`), with `scripts/gdrive_functions.R`. File names are `date-model-component[-runyear][-stream-site][-scenario]-version.rds`, dated by the forecast date for season fits and by the fit date for preseason models. A failed upload warns, and the script stops at the end listing it. The JPE forecast uploads its fits, Delta JPE draws and metadata to `<month>/jpe/` (step 2 of `scripts/forecast/run_forecast.R`). Still marked `# TODO (Google Drive)`: the survival downloads (survival was not refit in V1; its fits were uploaded by hand).
 
 ## Inputs from other repositories
 

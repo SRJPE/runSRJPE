@@ -2,9 +2,9 @@
 *.Rhistory
 *.DS_Store
 
-# BT-SPAS-X run folders (scripts/preseason/btspasx/01_fit_btspasx.R): the
-# draws CSVs and indexes - regenerable, large. The fit objects themselves go to
-# the WY 2027 model fits Google Drive. See data/data.md.
+# BT-SPAS-X run folders (scripts/preseason/btspasx/01_fit_btspasx.R): the fit
+# objects (.rds) go to the WY 2027 model fits Google Drive; the draws CSVs and
+# indexes are committed. See data/data.md.
 data/btspasx/abundance_run_*/*.rds
 data/btspasx/pcap_run_*/*.rds
 
