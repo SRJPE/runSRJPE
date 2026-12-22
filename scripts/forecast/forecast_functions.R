@@ -30,8 +30,8 @@
 #
 # Inputs and where each comes from:
 #   catch and efficiency trials   SRJPEdata
-#   PLAD spring-run share draws   forecast_config$plad_share_dir (data/plad/;
-#                                 local, not in git)
+#   PLAD spring-run share draws   forecast_config$plad_share_dir (data/plad/,
+#                                 CSV copies in git)
 #   past abundance fits           forecast_config$past_btspasx_dir (rescales the
 #                                 capture probability scenarios)
 #   the season's pCap + abundance forecast_config$inseason_fit_dir (every forecast
@@ -1733,12 +1733,12 @@ run_jpe_forecast <- function(forecast_config, results_dir, drive_dir = NULL) {
   run_metadata <- list(
     run_year = run_year, forecast_date = forecast_date, data_week = data_week,
     versions = names(abundance_to_date), discharge_lines = forecast_config$discharge_lines,
-    inseason_fit_dir = fit_dir,
+    inseason_fit_dir = repo_path(fit_dir), # paths are relative to the repository
     tributaries = tribs, delta_tributaries = delta_tribs,
     prior_only_tributaries = map(observed_by_version, \(observed) tribs[!observed]),
-    spawners = spawners, timing_source = timing$source, discharge_as_of = discharge_as_of,
-    plad_share_dir = forecast_config$plad_share_dir, past_btspasx_dir = forecast_config$past_btspasx_dir,
-    stock_recruit_dir = forecast_config$stock_recruit_dir, survival_export_dir = forecast_config$survival_export_dir,
+    spawners = spawners, timing_source = repo_path(timing$source), discharge_as_of = discharge_as_of,
+    plad_share_dir = repo_path(forecast_config$plad_share_dir), past_btspasx_dir = repo_path(forecast_config$past_btspasx_dir),
+    stock_recruit_dir = repo_path(forecast_config$stock_recruit_dir), survival_export_dir = repo_path(forecast_config$survival_export_dir),
     survival_small_fish = forecast_config$survival_small_fish,
     travel_time_small_fish = forecast_config$travel_time_small_fish,
     release_group_effect = forecast_config$release_group_effect, discharge_scenarios = scenarios,

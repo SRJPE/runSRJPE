@@ -1,7 +1,7 @@
 # gdrive_functions.R
 # -----------------------------------------------------------------------------
 # Push and pull model fits (.rds) to and from the WY 2027 model output Google
-# Drive (model_output_storage_wy2027.md). Fits are too large for git: a script
+# Drive (README, "Model fits and Google Drive"). Fits are too large for git: a script
 # that fits a model pushes the fit here, then writes the CSVs the next step
 # reads (committed to git).
 #
@@ -9,7 +9,7 @@
 #   preseason-btspasx/        all-history BT-SPAS-X fits
 #   inseason/                 in-season timing model fits
 #   survivaltt/, stockrecruit/, plad/
-#   jan/ feb/ mar/ apr/ may/  btspasx/ (the season's fits) and jpe/
+#   dec/ jan/ feb/ mar/ apr/ may/  btspasx/ (the season's fits) and jpe/
 #
 # File names: date-modelname-modelcomponent[-runyear][-stream-site][-scenario]-version,
 # fields separated by "-", spaces within a field written as "_"

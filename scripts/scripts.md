@@ -14,7 +14,8 @@ scripts/
 │   ├── run_forecast.R           # season's BT-SPAS-X fit + one forecast
 │   ├── forecast_functions.R     # every forecast function, by step
 │   └── stan/JPE.stan
-├── shared_functions.R
+├── shared_functions.R           # used by preseason/ and forecast/
+└── gdrive_functions.R           # Google Drive uploads and downloads of model fits
 ```
 
 ## `preseason/run_preseason_models.R`
@@ -23,7 +24,7 @@ Run once before the season, when the season's adult counts are available. It sou
 
 | Step | Default | Writes |
 |---|---|---|
-| 1. BT-SPAS-X (`btspasx/01`) for all historical record. This needs WinBUGS installed and `WINBUGS_DIR` set (README "Setup") | on | `data/btspasx/abundance_run_<date>/`, `pcap_run_<date>/` |
+| 1. BT-SPAS-X (`btspasx/01`) for all historical record. This needs WinBUGS installed and `WINBUGS_DIR` set (README "Setup") | off (the WY 2027 run is frozen; set it on for a new preseason run) | `data/btspasx/abundance_run_<date>/`, `pcap_run_<date>/` |
 | 1b. BT-SPAS-X summary CSVs (`btspasx/02`) | off | `btspasx_{weekly,annual}_<run>.csv` |
 | 2. Survival refit and export (`survival/refit/`, `survival/export/`), only if the model or its data change | off | `data/survival/` |
 | 3. Stock-recruit (`stockrecruit/01`, `02`) | on | `data/stockrecruit/` |
@@ -53,4 +54,6 @@ It writes `results/<run_year>_<forecast date>/` (every file and column is descri
 
 > **`forecast/forecast_functions.R`** holds every forecast function, in sections: 1. abundance to date and priors, 2. survival and travel time prediction (also used by `preseason/survival/export/`), 3. the Delta step, 4. the `JPE.stan` fit, 5. `run_jpe_forecast()`.
 
-> **`shared_functions.R`** is used by both `preseason/` and `forecast/`: week lookups (`calendar_weeks`, `julian_weeks`, `plad_weeks`), the timing-curve reader (`read_timing_curves()`), and the PLAD fork-length reader.
+> **`shared_functions.R`** is used by both `preseason/` and `forecast/`: week lookups (`calendar_weeks`, `julian_weeks`, `plad_weeks`, `julian_week_end_date()`), the BT-SPAS-X draws writer and readers (`write_btspasx_draws()`, `read_btspasx_draws()`, `read_btspasx_index()`), the timing-curve reader (`read_timing_curves()`), and the PLAD spring-run share and fork-length readers.
+
+> **`gdrive_functions.R`** pushes model fits to and pulls them from the model output Google Drive (`gd_auth()`, `gd_upload()`, `gd_file_name()`, `gd_path()`); see README, "Model fits and Google Drive".

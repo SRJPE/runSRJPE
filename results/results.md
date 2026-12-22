@@ -1,6 +1,6 @@
 # results/
 
-Results are written by `scripts/forecast/run_forecast.R` and are structured to have one folder per forecast date. Each folder holds the scenarios named in `config/forecast_config.R` (`capture_probability_scenarios`, `discharge_lines`); for WY 2027 that is `btspasx` with `dry`, `similar past years` and `wet` (README, "Forecast scenarios"). These folders should not be edited by hand but produced by running with the same config. `run_metadata.json` records the inputs used. The JPE.stan fits and the Delta JPE draws are also uploaded as `.rds` to the model output Google Drive (`<month>/jpe/<capture_probability_scenario>/`; see `scripts/forecast/run_forecast.R`).
+Results are written by `scripts/forecast/run_forecast.R` and are structured to have one folder per forecast date. Each folder holds the scenarios named in `config/forecast_config.R` (`capture_probability_scenarios`, `discharge_lines`); for WY 2027 that is `btspasx` with `dry`, `similar past years` and `wet` (README, "Forecast scenarios"). These folders should not be edited by hand but produced by running with the same config. `run_metadata.json` records the inputs used. The JPE.stan fits and the Delta JPE draws are also uploaded as `.rds` to the model output Google Drive (`<month>/jpe/<capture_probability_scenario>/`), and the run metadata to `<month>/jpe/` (see `scripts/forecast/run_forecast.R`).
 
 ```
 results/
@@ -20,7 +20,7 @@ results/
 │   ├── survival_flags.csv        # share of weeks with discharge clamped or fish under 70 mm
 │   ├── model_inputs.csv          # the model's inputs by tributary
 │   ├── btspasx_weeks.csv         # the season's BT-SPAS-X fit by week, marked at the upper bound
-│   └── run_metadata.json         # config, input folders and files, seed, version
+│   └── run_metadata.json         # config, input folders and files, seed, version (its discharge_scenarios lists the dry, average and wet quantiles whichever lines were run)
 └── original_results/             # outputs of Josh's original pipeline (reference only)
 ```
 
@@ -76,7 +76,7 @@ One row per scenario pair, for the headline numbers. `jpe_median`, `jpe_lo80`, `
 
 ### summary.csv, diagnostics.csv, fit_diagnostics.csv
 
-`summary.csv`: one row per scenario, model parameter and tributary. `parameter`: `pred_lgNtot` log season total at the trap (log fish), `lt_cp` logit share of the run passed by the trap by the data week. `rhat`, `ess_bulk`, `ess_tail`: convergence (R-hat should be under 1.01) and effective sample sizes. `observed` as in `trap_forecasts.csv` (by scenario).
+`summary.csv`: one row per scenario, model parameter and tributary. `parameter`: `pred_lgNtot` log season total at the trap (log fish), `lt_cp` logit share of the run passed by the trap by the data week. `posterior::rhat`, `posterior::ess_bulk`, `posterior::ess_tail`: convergence (R-hat should be under 1.01) and effective sample sizes. `observed` as in `trap_forecasts.csv` (by scenario).
 
 `diagnostics.csv`: one row per scenario and MCMC chain. `num_divergent` divergent transitions, `num_max_treedepth` iterations that hit the maximum tree depth (both should be 0), `ebfmi` energy Bayesian fraction of missing information (under 0.3 is a problem).
 
@@ -97,7 +97,7 @@ The JPE model's inputs. These are structured to have one row per tributary.
 | `cp_usable` | TRUE if the timing curve gives a usable prior on the share passed by the data week. |
 | `cp_mu`, `cp_sd` | Prior on the logit share of the run passed by the data week (timing curves of past years). |
 | `srNtot_mu`, `srNtot_sd` | Stock-recruit prior on the log season total (log fish). |
-| `n_trials`, `p_mean`, `p_low`, `p_high` | Past efficiency trials: count, pooled efficiency (recaptures / releases), and the 10th and 90th percentile of single-trial efficiency (the `medium`, `high` and `low` abundance scenarios divide by these). |
+| `n_trials`, `p_mean`, `p_low`, `p_high` | Past efficiency trials: count, pooled efficiency (recaptures / releases), and the 10th and 90th percentile of single-trial efficiency (the `medium`, `low` and `high` abundance scenarios divide by these, in that order). |
 | `jweek`, `n_years`, `log_ratio_median`, `log_ratio_sd` | Data week (Julian), and the rescaling of catch / efficiency to past BT-SPAS-X abundance at that week: years used, median and sd of the log ratio. |
 | `observed` | `has_catch` and `cp_usable`: the `low`, `medium` and `high` fits use the trap's abundance to date. |
 | `btspasx_mu`, `btspasx_sd`, `marked_weeks`, `marked_share` | Log BT-SPAS-X spring-run abundance to date (fish) and its sd (NA with no fit), and the marked-week columns of `trap_forecasts.csv`. |

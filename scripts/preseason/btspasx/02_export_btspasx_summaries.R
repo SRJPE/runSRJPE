@@ -1,7 +1,8 @@
 # 02_export_btspasx_summaries.R
 # -----------------------------------------------------------------------------
 # BT-SPAS-X abundance as two summary CSVs everyone can work from. Reads the
-# weekly abundance draws (<site>_<run_year>.csv.gz) in one fit folder written
+# weekly abundance draws (one .csv.gz per site and run year, listed in
+# fit_index.csv) in one fit folder written
 # by 01_fit_btspasx.R and writes beside it, in data/btspasx/:
 #
 #   btspasx_weekly_<run>.csv   one row per site, run year and Julian week:

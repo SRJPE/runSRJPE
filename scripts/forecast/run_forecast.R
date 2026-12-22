@@ -21,8 +21,10 @@
 #      Stops if step 1's fit folder is missing (or the folder named by
 #      inseason_fit_dir in the config).
 #
-# On every forecast date the abundance to date is given four ways, and the
-# forecast is made once for each (README, "Forecast scenarios"):
+# The abundance to date can be given four ways (capture probability
+# scenarios); the forecast is made once for each one named in
+# forecast_config$capture_probability_scenarios (WY 2027: btspasx only;
+# README, "Forecast scenarios"):
 #   low, medium, high  the catch (x PLAD spring-run share) divided by the
 #                      low, medium and high capture probability scenarios
 #   btspasx            the season's pCap + abundance fit (step 1) x PLAD share;
