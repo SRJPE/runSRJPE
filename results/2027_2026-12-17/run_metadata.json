@@ -4,7 +4,7 @@
   "data_week": 49,
   "versions": "btspasx",
   "discharge_lines": ["dry", "similar past years", "wet"],
-  "inseason_fit_dir": "C:/Users/Liz/Documents/runSRJPE/data/btspasx/abundance_run_2026-12-17",
+  "inseason_fit_dir": "data/btspasx/abundance_run_2026-12-17",
   "tributaries": ["ucc", "ubc", "mill creek", "deer creek", "butte creek", "hallwood", "lfc"],
   "delta_tributaries": ["ucc", "ubc", "mill creek", "deer creek", "butte creek", "hallwood", "lfc"],
   "prior_only_tributaries": {
@@ -47,12 +47,12 @@
       "spawners": 4169
     }
   ],
-  "timing_source": "C:/Users/Liz/Documents/runSRJPE/data/inseason/timing_2027.csv.gz",
+  "timing_source": "data/inseason/timing_2027.csv.gz",
   "discharge_as_of": "2026-12-17",
-  "plad_share_dir": "C:/Users/Liz/Documents/runSRJPE/data/plad",
-  "past_btspasx_dir": "C:/Users/Liz/Documents/runSRJPE/data/btspasx/abundance_run_2026-12-15",
-  "stock_recruit_dir": "C:/Users/Liz/Documents/runSRJPE/data/stockrecruit",
-  "survival_export_dir": "C:/Users/Liz/Documents/runSRJPE/data/survival",
+  "plad_share_dir": "data/plad",
+  "past_btspasx_dir": "data/btspasx/abundance_run_2026-12-15",
+  "stock_recruit_dir": "data/stockrecruit",
+  "survival_export_dir": "data/survival",
   "survival_small_fish": "lorenzen",
   "travel_time_small_fish": "clamp",
   "release_group_effect": "month",

@@ -2,6 +2,9 @@ library(tidyverse)
 library(SRJPEdata)
 library(SRJPEmodel)
 
+# WinBUGS folder: WINBUGS_DIR in ~/.Renviron, or data-raw/WinBUGS14 (see Setup in README.md)
+winbugs_dir <- normalizePath(Sys.getenv("WINBUGS_DIR", unset = here::here("data-raw", "WinBUGS14")), winslash = "/")
+
 some_catch <- SRJPEdata::weekly_juvenile_abundance_catch_data |>
   filter(!(site == "ubc" & run_year == 2026 & week %in% 3:44))
 
@@ -24,7 +27,7 @@ pCap_model_object = pcap_1,
 input_catch_data = some_catch,
 input_efficiency_data = some_efficiency)
 
-abundance_1 <- fit_abundance_model_BUGS(abundance_inputs_1, "C:/Users/Liz/Documents/SRJPEmodel/data-raw/WinBUGS14")
+abundance_1 <- fit_abundance_model_BUGS(abundance_inputs_1, winbugs_dir)
 
 # some catch, no pcap ----------------------------------------------------
 pcap_inputs_2 <- prepare_pCap_inputs(model_type = "all_sites",
@@ -39,7 +42,7 @@ pCap_model_object = pcap_2,
 input_catch_data = some_catch,
 input_efficiency_data = no_efficiency)
 
-abundance_2 <- fit_abundance_model_BUGS(abundance_inputs_2, "C:/Users/Liz/Documents/SRJPEmodel/data-raw/WinBUGS14")
+abundance_2 <- fit_abundance_model_BUGS(abundance_inputs_2, winbugs_dir)
 
 
 # all catch, all pcap ----------------------------------------------------
@@ -51,7 +54,7 @@ run_year = 2026,
 pCap_model_type = "all_sites",
 pCap_model_object = pcap_3)
 
-abundance_3 <- fit_abundance_model_BUGS(abundance_inputs_3, "C:/Users/Liz/Documents/SRJPEmodel/data-raw/WinBUGS14")
+abundance_3 <- fit_abundance_model_BUGS(abundance_inputs_3, winbugs_dir)
 
 
 # compare ----------------------------------------------------------------

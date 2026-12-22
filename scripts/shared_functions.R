@@ -4,16 +4,16 @@
 # the PLAD readers (spring-run share and fork length), shared by several scripts:
 #   01_fit_btspasx.R                            plad_weeks, write_btspasx_draws()
 #   02_export_btspasx_summaries.R               read_btspasx_draws(), btspasx_draw_weeks()
-#   preseason/stockrecruit/                     plad_weeks, plad_share_file(),
+#   preseason/stockrecruit/                     repo_path(), plad_weeks, plad_share_file(),
 #                                               read_plad_share(), read_btspasx_draws(),
 #                                               btspasx_draw_weeks(), read_btspasx_index()
-#   forecast_functions.R                        calendar_weeks, julian_weeks,
+#   forecast_functions.R                        repo_path(), calendar_weeks, julian_weeks,
 #                                               julian_week_end_date(),
 #                                               .read_plad_fork_length(), read_timing_curves(),
 #                                               plad_share_file(), plad_share_years(),
 #                                               read_plad_share(), read_btspasx_draws(),
 #                                               btspasx_draw_weeks()
-#   preseason/inseason/                         calendar_weeks, julian_weeks,
+#   preseason/inseason/                         repo_path(), calendar_weeks, julian_weeks,
 #                                               plad_weeks, check_timing_curve(),
 #                                               plad_share_file(), plad_share_years(),
 #                                               read_plad_share(), read_btspasx_draws(),
@@ -24,6 +24,19 @@ library(dplyr)
 library(tidyr)
 library(readr)
 library(purrr)
+
+# ── Paths ────────────────────────────────────────────────────────────────────
+
+# Paths as written to an output file: relative to the repository, never the
+# absolute path on the machine that ran it. Also takes the repository folder
+# out of longer text (e.g. an error message). A path outside the repository is
+# reduced to its file or folder name.
+repo_path <- function(x) {
+  x <- gsub(paste0(here::here(), "/"), "", x, fixed = TRUE)
+  outside <- grepl("^(/|~|[A-Za-z]:)", x)
+  x[outside] <- paste("(outside the repository)", basename(x[outside]))
+  x
+}
 
 # ── Weeks ────────────────────────────────────────────────────────────────────
 

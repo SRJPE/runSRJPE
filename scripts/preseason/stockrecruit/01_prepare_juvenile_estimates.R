@@ -58,7 +58,7 @@
 library(tidyverse)
 library(here)
 
-source(here("scripts", "shared_functions.R")) # plad_weeks, plad_share_file(), read_plad_share()
+source(here("scripts", "shared_functions.R")) # repo_path(), plad_weeks, plad_share_file(), read_plad_share()
 source(here("config", "forecast_config.R"))   # past_btspasx_dir, seed
 
 # ── User settings ─────────────────────────────────────────────────────────────
@@ -341,7 +341,7 @@ file_index <- file_index |>
   arrange(btspas_site, run_year)
 
 readr::write_csv(
-  file_index,
+  mutate(file_index, source_file = repo_path(source_file)),
   file.path(bridge_output_dir, "bridge_file_index.csv")
 )
 
@@ -563,6 +563,10 @@ for (i in seq_len(nrow(file_index))) {
 sr_weekly <- bind_rows(weekly_results)
 sr_annual <- bind_rows(annual_results)
 skipped_site_years <- bind_rows(skipped_results)
+
+# File paths are written relative to the repository
+sr_annual <- mutate(sr_annual, across(any_of(c("abundance_file", "plad_file")), repo_path))
+skipped_site_years <- mutate(skipped_site_years, across(any_of(c("source_file", "skip_reason")), repo_path))
 
 if (nrow(sr_annual) == 0) {
   readr::write_csv(

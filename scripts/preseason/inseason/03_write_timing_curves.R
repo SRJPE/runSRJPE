@@ -52,7 +52,7 @@ manifest <- inputs |>
   left_join(summarise(diagnostics, max_rhat = max(max_rhat), divergences = sum(divergences),
                       weeks_retried = sum(adapt_delta > sampler$adapt_delta), .by = trib), by = "trib") |>
   mutate(draws = map_int(trib, \(t) nrow(curves[[t]])), run_year = run_year,
-         btspasx_run = basename(forecast_config$past_btspasx_dir), plad_dir = sub(paste0("^", here(), "/"), "", forecast_config$plad_share_dir),
+         btspasx_run = basename(forecast_config$past_btspasx_dir), plad_dir = repo_path(forecast_config$plad_share_dir),
          srjpedata = as.character(packageVersion("SRJPEdata")), runsrjpe_commit = git_sha[1],
          written = format(Sys.time(), "%Y-%m-%d %H:%M"))
 write_csv(manifest, here("data", "inseason", paste0("timing_manifest_", run_year, ".csv")))
