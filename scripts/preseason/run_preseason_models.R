@@ -6,7 +6,7 @@
 # it should be run once adult count data is available for the season
 #
 # Run from the repo root. Each step reads config/forecast_config.R itself.
-# The step order follows scripts/scripts.md ("Preseason order"):
+# The steps (scripts/scripts.md, "preseason/run_preseason_models.R"):
 #   1. BT-SPAS-X, every past year (hours; needs WinBUGS and WINBUGS_DIR; see README Setup)
 #   2. survival model, only if the model or its data change (off by default)
 #   3. stock-recruit model

@@ -59,17 +59,24 @@ release_distance_km <- c(Battle = 300.443064082, RBDD = 240.3631)
 inv_logit <- function(x) exp(x) / (1 + exp(x))
 
 # Knights Landing weekly pCap, written by scripts/preseason/btspasx/01_fit_btspasx.R into its
-# abundance_run_<date>/ folder (a refit_scope = "all_history" run). The newest
-# folder is used; set kl_file to a path to pin one.
-kl_file <- tail(sort(Sys.glob(here("data", "btspasx", "abundance_run_*", "kl_weekly_pcap.csv"))), 1)
-if (!length(kl_file)) stop("No kl_weekly_pcap.csv: run scripts/preseason/btspasx/01_fit_btspasx.R with refit_scope = \"all_history\"")
+# abundance_run_<date>/ folder. Read from the all-history run the config names
+# (forecast_config$past_btspasx_dir), not the newest folder: a season fit
+# (refit_scope = "current_year") also writes kl_weekly_pcap.csv, empty because
+# Knights Landing is not fit in season. Set kl_file to a path to pin another.
+kl_file <- file.path(forecast_config$past_btspasx_dir, "kl_weekly_pcap.csv")
+if (!file.exists(kl_file) || file.size(kl_file) == 0) {
+  stop("No kl_weekly_pcap.csv with data in ", forecast_config$past_btspasx_dir,
+       ": set past_btspasx_dir to an all-history run of scripts/preseason/btspasx/01_fit_btspasx.R")
+}
 message("Knights Landing weekly pCap: ", kl_file)
 # The pooled pCap prior: mean and sd of every logit_pCap draw of the Knights
 # Landing pCap fit, written by scripts/preseason/btspasx/01_fit_btspasx.R into
-# its pcap_run_<date>/ folder. The newest folder is used; set pcap_prior_file
-# to a path to pin one.
-pcap_prior_file <- tail(sort(Sys.glob(here("data", "btspasx", "pcap_run_*", "kl_pcap_prior.csv"))), 1)
-if (!length(pcap_prior_file)) stop("No kl_pcap_prior.csv: run scripts/preseason/btspasx/01_fit_btspasx.R")
+# its pcap_run_<date>/ folder: the one made with past_btspasx_dir's
+# abundance_run_<date>/ (same date). Set pcap_prior_file to a path to pin another.
+pcap_prior_file <- file.path(dirname(forecast_config$past_btspasx_dir),
+                             sub("^abundance_run_", "pcap_run_", basename(forecast_config$past_btspasx_dir)),
+                             "kl_pcap_prior.csv")
+if (!file.exists(pcap_prior_file)) stop("No ", pcap_prior_file, ": run scripts/preseason/btspasx/01_fit_btspasx.R")
 message("Pooled pCap prior: ", pcap_prior_file)
 
 dir.create(here("results", "survival", "tables"), recursive = TRUE, showWarnings = FALSE)

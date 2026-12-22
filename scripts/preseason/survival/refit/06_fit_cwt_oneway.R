@@ -80,10 +80,15 @@ message("Telemetry fish: ", length(L_tel), "; length ", paste(range(L_tel), coll
 # ---- CWT data: exactly as 06w ----------------------------------------------------------
 release_distance_km <- c(Battle = 300.443064082, RBDD = 240.3631)
 # Knights Landing weekly pCap, written by scripts/preseason/btspasx/01_fit_btspasx.R into its
-# abundance_run_<date>/ folder (a refit_scope = "all_history" run). The newest
-# folder is used; set kl_file to a path to pin one.
-kl_file <- tail(sort(Sys.glob(here("data", "btspasx", "abundance_run_*", "kl_weekly_pcap.csv"))), 1)
-if (!length(kl_file)) stop("No kl_weekly_pcap.csv: run scripts/preseason/btspasx/01_fit_btspasx.R with refit_scope = \"all_history\"")
+# abundance_run_<date>/ folder. Read from the all-history run the config names
+# (forecast_config$past_btspasx_dir), not the newest folder: a season fit
+# (refit_scope = "current_year") also writes kl_weekly_pcap.csv, empty because
+# Knights Landing is not fit in season. Set kl_file to a path to pin another.
+kl_file <- file.path(forecast_config$past_btspasx_dir, "kl_weekly_pcap.csv")
+if (!file.exists(kl_file) || file.size(kl_file) == 0) {
+  stop("No kl_weekly_pcap.csv with data in ", forecast_config$past_btspasx_dir,
+       ": set past_btspasx_dir to an all-history run of scripts/preseason/btspasx/01_fit_btspasx.R")
+}
 message("Knights Landing weekly pCap: ", kl_file)
 
 first_finite <- function(x) {
