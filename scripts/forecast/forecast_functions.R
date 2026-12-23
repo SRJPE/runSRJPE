@@ -924,14 +924,13 @@ combine_shares <- function(past, future, season) {
 # ── Discharge ───────────────────────────────────────────────────────────────
 
 # Monthly maximum discharge at the three gauge series, all seasons on record.
-# Water year Y is the season from November Y-1 to May Y. SRJPEdata labels rows
-# by calendar year, so November and December belong to the next water year.
+# Water year Y (SRJPEdata's water_year) holds the season from November Y-1 to May Y.
 monthly_max_flow <- function() {
   SRJPEdata::forecast_covariates |>
     filter(name == "monthly_max_flow", month %in% season_months) |>
     mutate(series = coalesce(site_group, stream)) |>
     filter(series %in% gauge_series) |>
-    transmute(series, water_year = as.integer(year + (month >= 9)), month = as.integer(month), q = value)
+    transmute(series, water_year = as.integer(water_year), month = as.integer(month), q = value)
 }
 
 # The same for the water years asked. Stops if any gauge, month and season
@@ -1435,13 +1434,13 @@ data_through <- function(run_year, tribs) {
 
   discharge_monthly <- monthly_max_flow() |>
     filter(is.finite(q)) |>
-    mutate(year = if_else(month >= 9L, water_year - 1L, water_year)) |>
-    slice_max(year * 100L + month, n = 1, with_ties = FALSE, by = series) |>
+    mutate(year = if_else(month >= 10L, water_year - 1L, water_year)) |>
+    slice_max(tibble(year, month), n = 1, with_ties = FALSE, by = series) |>
     transmute(series, last_month = sprintf("%d-%02d", year, month))
 
   discharge_weekly <- SRJPEdata::flow_data |>
     filter(parameter == "flow", statistic == "mean", site_group %in% analog_gauge_groups$site_group, value > 0) |>
-    slice_max(year * 100 + week, n = 1, with_ties = FALSE, by = site_group) |>
+    slice_max(tibble(year, week), n = 1, with_ties = FALSE, by = site_group) |>
     mutate(week_ends = pmin(as.Date(paste0(year, "-01-01")) + 7 * week - 1, as.Date(paste0(year, "-12-31")))) |>
     inner_join(analog_gauge_groups, by = "site_group") |>
     transmute(gauge, site_group, last_week = as.integer(week), year = as.integer(year), week_ends)
